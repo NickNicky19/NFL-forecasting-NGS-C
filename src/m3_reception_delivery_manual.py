@@ -147,37 +147,48 @@ def check_run(window, mode):
     return server_proof(window, run, commit, (window.work / "ORIGINAL_READBACK.xz").read_bytes())
 
 
-def owner_file(window, slot, descriptor):
+def owner_file(window, slot, descriptor, *, reopen=False):
     repo = CHECKER if slot == "b_result" else SITE
     require(descriptor["repository"] == repo and re.fullmatch("[a-f0-9]{40}", descriptor["commit"]),
             "An immutable owner file is required")
     clean = Path(descriptor["path"])
     require(not clean.is_absolute() and ".." not in clean.parts and len(clean.parts) > 0,
             "Unbound owner artifact location")
-    body = github_read(window, slot, f"repos/{repo}/contents/{quote(clean.as_posix())}?ref={descriptor['commit']}")
+    endpoint = f"repos/{repo}/contents/{quote(clean.as_posix())}?ref={descriptor['commit']}"
+    if reopen:
+        from m3_reception_producer import read_reserved
+        body = read_reserved(window, slot, endpoint)
+    else:
+        body = github_read(window, slot, endpoint)
     require(sha(body) == descriptor["sha256"], "Owner's actual bytes differ from the handoff")
     return body
 
 
-def consume_registration(window, handoff):
+def consume_registration(window, handoff, *, cohort=None):
     from m3_reception_delivery import verify_owner_admission
-    window.check(30, "2026-11-27T19:28:00Z")
-    require(handoff["game"] == EVENT and handoff["product"] == PRODUCT, "Wrong website handoff")
+    window.check(30, cohort.admitted_by if cohort else "2026-11-27T19:28:00Z")
+    event = cohort.event["native_event_id"] if cohort else EVENT
+    require(handoff["game"] == event and handoff["product"] == PRODUCT, "Wrong website handoff")
     def body(slot):
         ref = handoff[slot]
         if "inline" not in ref:
-            return owner_file(window, slot, ref)
+            return owner_file(window, slot, ref, reopen=cohort is not None)
         # Inline owner documents use the actual PR1 response already retrieved.
         wire = load(window.work / "website_preissue-body.json")
         comments = wire if isinstance(wire, list) else [wire]
         matches = [c for c in comments if c.get("html_url") == handoff["owner_verification"]["locator"]]
-        require(len(matches) == 1 and ref["inline"] in matches[0]["body"], "Inline admission body outside owner receipt")
+        require(len(matches) == 1, "Inline admission lacks the original owner receipt")
+        posted = matches[0]["body"]
+        encodings = [ref["inline"]]
+        if cohort is not None:
+            encodings += [json.dumps(ref["inline"], ensure_ascii=ascii_only) for ascii_only in (True, False)]
+        require(any(value in posted for value in encodings), "Inline admission body outside owner receipt")
         raw = ref["inline"].encode()
         require(sha(raw) == ref["sha256"], "Inline owner body binding")
         return raw
     registry = body("registry")
     catalog = body("catalog")
-    return verify_owner_admission(window, registry, catalog, handoff["owner_verification"])
+    return verify_owner_admission(window, registry, catalog, handoff["owner_verification"], cohort=cohort)
 
 
 def account_totals(window):

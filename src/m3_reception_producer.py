@@ -42,6 +42,100 @@ def received_body(window, slot):
     return response_body(wire)
 
 
+def read_reserved(window, slot, endpoint):
+    from m3_reception_delivery_io import github_read
+    if slot not in window.state()['reads']:
+        github_read(window, slot, endpoint)
+    return received_body(window, slot)
+
+
+def website_admission(window, cohort):
+    from m3_reception_delivery_io import SITE
+    from m3_reception_delivery_manual import consume_registration
+    from m3_reception_delivery_window import load
+    from urllib.parse import urlencode
+
+    window.check(30, cohort.admitted_by)
+    site = load(window.work / 'ATTENDED_HANDOFF.json')['website']
+    comment_id = site.get('website_preissue_comment_id')
+    if comment_id:
+        endpoint = f'repos/{SITE}/issues/comments/{int(comment_id)}'
+    else:
+        query = urlencode({'since': window.amendment['window_UTC']['open'], 'per_page': 8})
+        endpoint = f'repos/{SITE}/issues/1/comments?{query}'
+    body = read_reserved(window, 'website_preissue', endpoint)
+    write_once(window.work / 'website_preissue-body.json', body)
+    comments = json.loads(body)
+    comments = comments if isinstance(comments, list) else [comments]
+    handed_off = window.work / 'WEBSITE_REGISTRATION_HANDOFF.json'
+    supplied = load(handed_off) if handed_off.exists() else None
+    matches = []
+    for comment in comments:
+        if comment.get('author_association') not in ('OWNER', 'MEMBER', 'COLLABORATOR'):
+            continue
+        locator = comment.get('html_url', '')
+        if not re.fullmatch(r'https://github\.com/' + re.escape(SITE) + r'/pull/1#issuecomment-\d+', locator):
+            continue
+        documents = [supplied] if supplied is not None else []
+        if supplied is None:
+            text = comment['body'].strip()
+            for candidate in [text, *re.findall(r'```(?:json)?\s*(\{.*?\})\s*```', text, re.I | re.S)]:
+                try:
+                    documents.append(json.loads(candidate))
+                except ValueError:
+                    continue
+        for document in documents:
+            if (not isinstance(document, dict) or str(document.get('game')) != str(cohort.event['native_event_id'])
+                    or document.get('product') != PRODUCT):
+                continue
+            review = document.get('owner_verification', {})
+            if (not review.get('owner_statement') or review['owner_statement'] not in comment['body']
+                    or review.get('locator', locator) != locator):
+                continue
+            if not {'registry', 'catalog'} <= document.keys():
+                continue
+            wire_hash = window.state()['reads']['website_preissue']['SHA256']
+            if review.get('owner_wire_sha256', wire_hash) != wire_hash:
+                raise ValueError('Website handoff wire disagrees with the metered receipt')
+            matches.append(dict(document, game=cohort.event['native_event_id'],
+                                owner_verification=dict(review, locator=locator, owner_wire_sha256=wire_hash)))
+    if len(matches) != 1:
+        raise ValueError('One matching website preissue admission is required on the attended route')
+    return consume_registration(window, matches[0], cohort=cohort)
+
+
+def capture_proof(window, cohort):
+    from m3_reception_delivery import server_proof
+    from m3_reception_delivery_io import BRANCH, REPO
+    from urllib.parse import urlencode
+
+    window.check(completion=True, before=cohort.issue_by)
+    original = window.state()['publications']['original']
+    if original['state'] != 'ACCEPTED':
+        raise ValueError('The original forecast publication must be acknowledged')
+    commit = original['commit']
+    query = urlencode({'event': 'pull_request', 'branch': BRANCH,
+                       'created': '>=' + original['started_UTC'][:10], 'per_page': 6})
+    finder = 'find_capture_run'
+    first_find = finder not in window.state()['reads']
+    body = read_reserved(window, finder, f'repos/{REPO}/actions/workflows/c-checks-pages.yml/runs?{query}')
+    runs = [run for run in json.loads(body)['workflow_runs'] if run['head_sha'] == commit
+            or any(p['number'] == 65 and p['head']['sha'] == commit for p in run.get('pull_requests', []))]
+    if len(runs) != 1:
+        raise ValueError('No unique normal capture check under the reserved lookup')
+    run = runs[0]
+    if run['status'] != 'completed' and not first_find:
+        endpoint = f"repos/{REPO}/actions/runs/{int(run['id'])}"
+        for slot in ('capture_completed', 'same_run_terminal'):
+            earlier = slot in window.state()['reads']
+            run = json.loads(read_reserved(window, slot, endpoint))
+            if run['status'] == 'completed' or not earlier:
+                break
+    if run['status'] != 'completed':
+        return {'status': 'WAITING_FOR_CAPTURE_CHECK', 'workflow_run_id': run['id']}
+    return server_proof(window, run, commit, received_body(window, 'original'), cohort=cohort)
+
+
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
@@ -262,8 +356,7 @@ def produce(window, stage, *, registration, **evidence):
                     source_body(window,key,cohort=cohort)
             return delivery.draft(window,evidence['previous_work'],cohort=cohort,persist_fit_claim=persist_claim)
         if stage=='admit':
-            return delivery.verify_owner_admission(window,received_body(window,'registry'),
-                    received_body(window,'catalog'),evidence['verifier_receipt'],cohort=cohort)
+            return website_admission(window,cohort)
         if stage=='issue':
             if (cohort.folder/'FORECASTS.json.xz').exists():
                 raise ValueError('Originals already persisted; resume publication or recovery')
@@ -272,11 +365,7 @@ def produce(window, stage, *, registration, **evidence):
                 source_body(window,'native',cohort=cohort)
             return delivery.issue(window,cohort=cohort)
         if stage=='proof':
-            receipt_slot=evidence.get('receipt_slot','capture_completed')
-            if receipt_slot not in ('capture_completed','same_run_terminal'):
-                raise ValueError('Unexpected capture proof operation')
-            return delivery.server_proof(window,json.loads(received_body(window,receipt_slot)),
-                    evidence['capture_commit'],received_body(window,'original'),cohort=cohort)
+            return capture_proof(window,cohort)
         if stage=='packet':
             return delivery.envelope(window,cohort=cohort)
         if stage in ('publish-draft','publish-original','publish-envelope'):
@@ -325,14 +414,10 @@ def main():
             evidence={}
             if args.stage=='draft':
                 evidence['previous_work']=window.work/'verified-weekly-design'
-            elif args.stage=='admit':
-                evidence['verifier_receipt']=json.loads((window.work/'WEBSITE_VERIFIER_RECEIPT.json').read_bytes())
-            elif args.stage=='proof':
-                evidence['capture_commit']=window.state()['publications']['original']['commit']
-                if 'same_run_terminal' in window.state()['reads']:
-                    evidence['receipt_slot']='same_run_terminal'
-            produce(window,args.stage,registration=active,**evidence)
+            output=produce(window,args.stage,registration=active,**evidence)
             result={'run':window.cohort['run'],'stage':args.stage,'exit':'completed'}
+            if isinstance(output,dict) and output.get('status')=='WAITING_FOR_CAPTURE_CHECK':
+                result.update(exit='pending', **output)
     print(json.dumps(result,sort_keys=True))
 
 
