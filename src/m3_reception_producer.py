@@ -6,6 +6,7 @@ account and a C-bound cohort; it cannot create either.
 """
 import argparse
 from dataclasses import dataclass
+from contextlib import nullcontext
 import gzip
 import hashlib
 import io
@@ -14,6 +15,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCT = 'C-M3-v1.1::rec::M3-0::base::MEAN_POINT'
@@ -29,6 +31,15 @@ def git_body(revision, path):
     if not re.fullmatch('[a-f0-9]{40}',revision):
         raise ValueError('An exact Git revision is required')
     return subprocess.check_output(['git','show',revision+':'+path],cwd=ROOT)
+
+
+def received_body(window, slot):
+    from m3_reception_delivery_window import response_body
+    record=window.state()['reads'][slot]
+    wire=(window.work/(slot+'.http')).read_bytes()
+    if record['state']!='RECEIVED' or sha(wire)!=record['SHA256'] or len(wire)!=record['received_bytes']:
+        raise ValueError('Missing metered receipt for '+slot)
+    return response_body(wire)
 
 
 def sha(raw):
@@ -83,6 +94,8 @@ def accounting_checkpoint(window, phase, previous=None):
                 previous_sha256=previous,fit_attempts=len(state['fit_attempts']),
                 CPU_s=str(window.charged_cpu(state)),active_elapsed_s=str(window.active_elapsed(state)),
                 prior_totals=state['prior'],prior_logical=state['prior_source_logical'],prior_wire=state['prior_source_wire'],
+                new_source_wire=sum(len(v.get('wire',[])) for v in state['source'].values()),
+                new_source_wire_bytes=sum(w.get('bytes',0) for v in state['source'].values() for w in v.get('wire',[])),
                 debited_source_slots=sources,debited_read_slots=reads,publication_slots=sorted(state['publications']),
                 private_account_sha256=sha(window.path.read_bytes()),
                 recovery_rule='A spent or uncertain fit is never repeated. Resume only from a verified durable output.')
@@ -108,9 +121,11 @@ def restore(revision, destination):
         raise ValueError('Recovery directory must be private')
     manifest=json.loads(git_body(revision,REPORT+'RECOVERY_MANIFEST.json'))
     receipt={'revision':revision,'controller':CONTROLLER,'closure':CLOSED,'reopened':[]}
-    for binding in manifest['restore_files']:
+    members=[(b,dest) for b in manifest['restore_files']]
+    members.extend((b,dest/'current-producer') for b in manifest.get('producer_implementation',[]))
+    for binding,folder in members:
         name=binding['path']
-        path=(dest/name).resolve()
+        path=(folder/name).resolve()
         if not path.is_relative_to(dest) or not re.fullmatch(r'[\w./+-]+',name):
             raise ValueError('Invalid recovery member')
         raw=git_body(binding.get('revision',revision),name)
@@ -118,7 +133,7 @@ def restore(revision, destination):
             raise ValueError('Immutable recovery member changed')
         write_once(path,raw)
         verified(path,binding)
-        receipt['reopened'].append({'path':name,'sha256':sha(raw),'bytes':len(raw)})
+        receipt['reopened'].append({'path':str(path.relative_to(dest)),'sha256':sha(raw),'bytes':len(raw)})
     # The feature/label arithmetic actually invoked must match the bound source files.
     for name in ('src/data_v2.py','src/contracts_v2.py','src/targeted_data_m3.py','src/forward_sources_v4.py','src/m3_reception_recovery.py'):
         if (ROOT/name).read_bytes()!=(dest/name).read_bytes():
@@ -167,6 +182,29 @@ class Cohort:
         return ROOT/'prospective/receipts'/(self.run+'-server.json')
 
 
+def active_registration():
+    head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    return json.loads(git_body(head,INDEX)).get('focused_over_policy_v1',{}).get('active_producer_registration')
+
+
+def supervisor_lock(window,stage):
+    """The numerical child must inherit a pipe from the process holding the actual writer lock."""
+    import fcntl
+    import stat
+    fd=int(os.environ.pop('M3_STAGE_PIPE','-1'))
+    if fd<0 or not stat.S_ISFIFO(os.fstat(fd).st_mode):
+        raise ValueError('Registered stage supervisor required')
+    with os.fdopen(fd,'rb') as pipe:
+        if pipe.read(96)!=f'{os.getppid()}:{stage}'.encode():
+            raise ValueError('Wrong numerical supervisor')
+    with window.lock_path.open('rb') as lock:
+        try:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            return nullcontext()
+        raise ValueError('Supervisor does not hold the registered writer lock')
+
+
 def produce(window, stage, *, registration, **evidence):
     """One manual entry for an authorized metered controller. Acquire its writer lock.
 
@@ -176,8 +214,7 @@ def produce(window, stage, *, registration, **evidence):
     from m3_reception_delivery_window import instant, utc
     import m3_reception_delivery as delivery
 
-    index=json.loads(git_body(subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),INDEX))
-    active=index.get('focused_over_policy_v1',{}).get('active_producer_registration')
+    active=active_registration()
     if not active or active!=registration:
         raise ValueError('No matching active producer registration')
     raw=git_body(active['revision'],active['path'])
@@ -193,7 +230,8 @@ def produce(window, stage, *, registration, **evidence):
     times=[instant(t) for t in (cohort.draft_by,cohort.admitted_by,cohort.native_by,cohort.issue_by,cohort.envelope_by,cohort.expiry,event['kickoff_UTC'])]
     if times!=sorted(times) or utc()>=instant(cohort.expiry):
         raise ValueError('Invalid producer window')
-    with window.locked():
+    guard=supervisor_lock(window,stage) if stage in ('draft','issue') else window.locked()
+    with guard:
         state=window.state()
         if (state['state']!='OPEN' or state['run']!=cohort.run or state['approval']!=authorized['account_approval']
                 or state['product']!=PRODUCT or cohort.run=='C-M3-REC-MEAN-20261127-DEN-PIT-01'):
@@ -207,7 +245,7 @@ def produce(window, stage, *, registration, **evidence):
             raise ValueError('Cohort differs from authorized account')
         window.check(completion=stage in ('proof','packet','publish-envelope'))
         if stage=='draft':
-            from m3_reception_delivery_io import commit_files, push_once, read_c_file
+            from m3_reception_delivery_io import commit_files, push_once, read_c_file, source_body
             def persist_claim():
                 binding=accounting_checkpoint(window,'fit-claim')
                 path=ROOT/binding['path']
@@ -218,15 +256,27 @@ def produce(window, stage, *, registration, **evidence):
             claim=ROOT/'prospective/receipts'/cohort.run/'account'/'fit-claim.json'
             if claim.exists() or window.state()['fit_attempts']:
                 raise ValueError('Fit claimed; recover existing output or preserve the interruption')
+            delivery.check_storage(window,evidence['previous_work'],cohort.folder)
+            for key in ('schedule','roster','weekly'):
+                if key not in window.state()['source']:
+                    source_body(window,key,cohort=cohort)
             return delivery.draft(window,evidence['previous_work'],cohort=cohort,persist_fit_claim=persist_claim)
         if stage=='admit':
-            return delivery.verify_owner_admission(window,evidence['registry_body'],evidence['catalog_body'],evidence['verifier_receipt'],cohort=cohort)
+            return delivery.verify_owner_admission(window,received_body(window,'registry'),
+                    received_body(window,'catalog'),evidence['verifier_receipt'],cohort=cohort)
         if stage=='issue':
             if (cohort.folder/'FORECASTS.json.xz').exists():
                 raise ValueError('Originals already persisted; resume publication or recovery')
+            if 'native' not in window.state()['source']:
+                from m3_reception_delivery_io import source_body
+                source_body(window,'native',cohort=cohort)
             return delivery.issue(window,cohort=cohort)
         if stage=='proof':
-            return delivery.server_proof(window,evidence['run_metadata'],evidence['capture_commit'],evidence['original_readback'],cohort=cohort)
+            receipt_slot=evidence.get('receipt_slot','capture_completed')
+            if receipt_slot not in ('capture_completed','same_run_terminal'):
+                raise ValueError('Unexpected capture proof operation')
+            return delivery.server_proof(window,json.loads(received_body(window,receipt_slot)),
+                    evidence['capture_commit'],received_body(window,'original'),cohort=cohort)
         if stage=='packet':
             return delivery.envelope(window,cohort=cohort)
         if stage in ('publish-draft','publish-original','publish-envelope'):
@@ -237,16 +287,52 @@ def produce(window, stage, *, registration, **evidence):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=['restore','status'])
+    parser.add_argument('action',choices=['restore','status','run','worker'])
     parser.add_argument('--revision',required=True)
     parser.add_argument('--destination',type=Path)
+    parser.add_argument('--stage',choices=['draft','admit','issue','proof','packet','publish-draft','publish-original','publish-envelope'])
+    parser.add_argument('--work',type=Path)
     args=parser.parse_args()
     if args.action=='restore':
         if args.destination is None:
             parser.error('restore needs a private --destination')
         result=restore(args.revision,args.destination)
-    else:
+    elif args.action=='status':
         result=json.loads(git_body(args.revision,REPORT+'PRODUCER_CHECKPOINT.json'))
+    else:
+        from m3_reception_account import RegisteredRun
+        from m3_reception_delivery_manual import monitor_stage
+        active=active_registration()
+        if not active or active['revision']!=args.revision:
+            raise SystemExit('No active producer account at this revision')
+        if not args.work or not args.stage:
+            parser.error('run needs the private --work and registered --stage')
+        raw=git_body(active['revision'],active['path'])
+        if sha(raw)!=active['sha256']:
+            raise ValueError('Active registration hash mismatch')
+        binding=json.loads(raw)
+        window=RegisteredRun(args.work,binding)
+        if args.action=='worker' and args.stage not in ('draft','issue'):
+            raise ValueError('Unregistered numerical child stage')
+        if args.stage in ('draft','issue') and args.action=='run':
+            with window.locked():
+                command=[sys.executable,str(Path(__file__).resolve()),'worker','--revision',args.revision,
+                         '--work',str(window.work),'--stage',args.stage]
+                cutoff=window.cohort['draft_by' if args.stage=='draft' else 'native_by']
+                monitor_stage(window,args.stage,None,command=command,cutoff=cutoff,rss_limit=window.limits['RSS_bytes'])
+            result={'run':window.cohort['run'],'stage':args.stage,'exit':'completed'}
+        else:
+            evidence={}
+            if args.stage=='draft':
+                evidence['previous_work']=window.work/'verified-weekly-design'
+            elif args.stage=='admit':
+                evidence['verifier_receipt']=json.loads((window.work/'WEBSITE_VERIFIER_RECEIPT.json').read_bytes())
+            elif args.stage=='proof':
+                evidence['capture_commit']=window.state()['publications']['original']['commit']
+                if 'same_run_terminal' in window.state()['reads']:
+                    evidence['receipt_slot']='same_run_terminal'
+            produce(window,args.stage,registration=active,**evidence)
+            result={'run':window.cohort['run'],'stage':args.stage,'exit':'completed'}
     print(json.dumps(result,sort_keys=True))
 
 

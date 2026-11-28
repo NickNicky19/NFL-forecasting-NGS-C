@@ -23,20 +23,25 @@ class DeclineAutomaticRedirect(request.HTTPRedirectHandler):
         return None
 
 
-def source_body(window, key):
+def source_body(window, key, *, cohort=None):
     require(key in SOURCES, "Unregistered football source")
     if key == "native":
-        require(utc() > instant("2026-11-27T19:25:00Z") and (window.work / "PREISSUE_ADMISSION.json").exists(),
+        from datetime import timedelta
+        earliest = instant("2026-11-27T19:25:00Z") if cohort is None else instant(cohort.expiry) - timedelta(minutes=30)
+        require(utc() > earliest and (window.work / "PREISSUE_ADMISSION.json").exists(),
                 "Native observation requires actual preissue admission and a viable expiry")
-        window.check(30, "2026-11-27T19:34:00Z", 15)
+        window.check(30, cohort.native_by if cohort else "2026-11-27T19:34:00Z", 15)
     else:
-        window.check(150, "2026-11-27T19:10:00Z", 185)
+        window.check(150, cohort.draft_by if cohort else "2026-11-27T19:10:00Z", 185)
     state = window.state()
     require(key not in state["source"], "Source already attempted")
     limits = window.amendment["C_limits"]["sources"]
     idx = SOURCES.index(key)
     spec = load(REPORT / "REC_MEAN_CURRENT_DELIVERY_REQUEST_V1.json")
     url = limits["native_URL"] if key == "native" else spec["inputs"]["fresh_route"][idx]["url"]
+    if key == "native":
+        require(re.fullmatch(r"https://site\.api\.espn\.com/apis/site/v2/sports/football/nfl/scoreboard\?dates=\d{8}&limit=100",url),
+                "Unregistered native status route")
     _, wire_limit, byte_limit = limits["next_purposes_and_wire_byte_caps"][idx]
     rec = dict(url=url, state="ENTERED", started_UTC=stamp(), wire=[])
     state["source"][key] = rec
@@ -46,8 +51,12 @@ def source_body(window, key):
         for hop in range(wire_limit):
             wire_count = sum(len(s["wire"]) for s in state["source"].values())
             all_bytes = sum(r["bytes"] for s in state["source"].values() for r in s["wire"])
-            require(wire_count + 5 < 11 and len(state["source"]) + 3 <= 7, "Source count cap")
-            limit = min(byte_limit - sum(r["bytes"] for r in rec["wire"]), 4470283 - all_bytes, 4194304)
+            logical_cap, wire_cap = limits["new_cumulative_logical_wire_caps"]
+            require(wire_count + state["prior_source_wire"] < wire_cap and
+                    len(state["source"]) + state["prior_source_logical"] <= logical_cap, "Source count cap")
+            limit = min(byte_limit - sum(r["bytes"] for r in rec["wire"]),
+                        limits["next_bytes"] - all_bytes, limits["cumulative_bytes"] - state["prior"][2] - all_bytes,
+                        limits["single_body_bytes"])
             require(limit > 0, "Source byte cap")
             wire = dict(host=parse.urlsplit(url).hostname, started_UTC=stamp(), bytes=0)
             rec["wire"].append(wire)

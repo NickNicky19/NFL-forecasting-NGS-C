@@ -150,7 +150,7 @@ class Window:
 
     @contextlib.contextmanager
     def locked(self):
-        with (self.work / "DEN_PIT_WRITER.lock").open("a+b") as stream:
+        with getattr(self, "lock_path", self.work / "DEN_PIT_WRITER.lock").open("a+b") as stream:
             fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
             yield
 

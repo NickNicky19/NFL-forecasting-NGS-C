@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
@@ -32,3 +33,15 @@ class ProducerTest(unittest.TestCase):
                          ('CLOSED_UNOPENED',0,0))
         self.assertIsNone(record['active_run'])
         self.assertIsNone(record['immutable_current_envelope'])
+
+    def test_proof_reopens_the_actual_received_wire(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'capture_completed.http'
+            wire=b'HTTP/1.1 200 OK\r\n\r\n{"id":1}'
+            path.write_bytes(wire)
+            slot={'state':'RECEIVED','SHA256':producer.sha(wire),'received_bytes':len(wire)}
+            window=SimpleNamespace(work=path.parent,state=lambda:{'reads':{'capture_completed':slot}})
+            self.assertEqual(producer.received_body(window,'capture_completed'),b'{"id":1}')
+            path.write_bytes(wire.replace(b'1}',b'2}'))
+            with self.assertRaisesRegex(ValueError,'Missing metered receipt'):
+                producer.received_body(window,'capture_completed')

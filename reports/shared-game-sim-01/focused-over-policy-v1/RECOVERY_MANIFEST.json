@@ -190,9 +190,46 @@
     },
     {
       "path": "src/m3_reception_producer.py",
-      "bytes": 12971,
-      "sha256": "fd0ecf13696cc1e016f3f3aef93e47494dfc9ff1d9abddad74510317a4e3d91c"
+      "bytes": 17773,
+      "sha256": "a7131a62d3d04fe6319fcd04e2bcd50d18c14de2d08e480e669c3ec17d289552"
     }
   ],
-  "original_parked_ledger": "No original body found at the registered locations, in applicable C-owned working recovery roots, or as an identified Git object. The terminal projection is sufficient to prevent re-entry."
+  "original_parked_ledger": "No original body found at the registered locations, in applicable C-owned working recovery roots, or as an identified Git object. The terminal projection is sufficient to prevent re-entry.",
+  "producer_implementation": [
+    {
+      "path": "src/m3_reception_producer.py",
+      "bytes": 17773,
+      "sha256": "a7131a62d3d04fe6319fcd04e2bcd50d18c14de2d08e480e669c3ec17d289552"
+    },
+    {
+      "path": "src/m3_reception_account.py",
+      "bytes": 5216,
+      "sha256": "0de7f7d04e760d307a5ac703e894c68c35697c5628e82538d5e4f060268990bd"
+    },
+    {
+      "path": "src/m3_reception_delivery.py",
+      "bytes": 22413,
+      "sha256": "86e6d71e44eb19badf496ec1a0d49c534f9b100514d0a540095e87af22fd74ef"
+    },
+    {
+      "path": "src/m3_reception_delivery_inputs.py",
+      "bytes": 11584,
+      "sha256": "8e64cd8d79091a1e36d375cfeab1bae2aa3e8b6d827f406edd4370a0b2fbd7a1"
+    },
+    {
+      "path": "src/m3_reception_delivery_window.py",
+      "bytes": 17500,
+      "sha256": "439255befe2a31453aaebf453e7334a152ee4d4727561b2362561f3e515c273c"
+    },
+    {
+      "path": "src/m3_reception_delivery_io.py",
+      "bytes": 14712,
+      "sha256": "8c8a081b881090497c4e858c60e00b9030202947b394d4618b673d9ccfab3db7"
+    },
+    {
+      "path": "src/m3_reception_delivery_manual.py",
+      "bytes": 19414,
+      "sha256": "9311ea933df48a252bea334a49fa6529ce4f2b75bc1cb58aecd41e57e923d255"
+    }
+  ]
 }

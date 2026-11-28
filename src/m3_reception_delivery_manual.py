@@ -27,11 +27,11 @@ def source_and_fit(window, previous):
     return draft(window, previous)
 
 
-def monitor_stage(window, phase, prior):
+def monitor_stage(window, phase, prior, *, command=None, cutoff=None, rss_limit=1288490188):
     """A single numerical worker. The parent only enforces this account's hard limits."""
-    cutoff = "2026-11-27T19:10:00Z" if phase == "draft" else "2026-11-27T19:34:00Z"
+    cutoff = cutoff or ("2026-11-27T19:10:00Z" if phase == "draft" else "2026-11-27T19:34:00Z")
     window.check(150 if phase == "draft" else 30, cutoff)
-    argv = [sys.executable, str(Path(__file__).resolve()), "--work", str(window.work),
+    argv = command or [sys.executable, str(Path(__file__).resolve()), "--work", str(window.work),
             "--prior", str(prior), "_child", phase]
     env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", OMP_THREAD_LIMIT="1", MKL_NUM_THREADS="1",
                NUMEXPR_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1", BLIS_NUM_THREADS="1", ARROW_NUM_THREADS="1")
@@ -55,7 +55,7 @@ def monitor_stage(window, phase, prior):
                     match = re.search(r"^VmRSS:\s+(\d+) kB", fields, re.M)
                     if match:
                         largest = max(largest, int(match[1]) * 1024)
-                        require(largest <= 1288490188, "Worker RSS cap")
+                        require(largest <= rss_limit, "Worker RSS cap")
                     threads = re.search(r"^Threads:\s+(\d+)", fields, re.M)
                     if threads:
                         require(int(threads[1]) <= 1, "Single-thread worker limit")
