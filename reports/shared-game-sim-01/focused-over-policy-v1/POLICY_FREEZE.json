@@ -1,0 +1,102 @@
+{
+  "id": "C-FOCUSED-OVER-RETAINED-v1",
+  "frozen_utc": "2026-11-28T19:11:51.926873+00:00",
+  "parent": "da04664cef34635aa1e8a9385f8707e09ec0667b",
+  "scope": "Exposed 2026 W4–9 website statistical frame. W1–3 have no cases on this frame. No new forecast, football fit, optimizer, current event or activation.",
+  "targets": {
+    "rec": "Receptions, including native WR/TE-only products and their missing role coverage on the full category frame.",
+    "pass_td": "Quarterback passing TDs, full-game retained offer contract."
+  },
+  "nominations": {
+    "C": {
+      "rec": [
+        "C-M3-v1.1::rec::M3-0::base",
+        "C-ALL12-LAW-THRESHOLD-v2.1::rec::H-MULTI::P3_HGB::E0_OP",
+        "C::PLAYER-CONTEXT-MATCHUP-01::v1.1::P1"
+      ],
+      "pass_td": [
+        "C-ALL12-LAW-THRESHOLD-v2.1::pass_td::H-MULTI::P2_LEAF::E0_OP",
+        "C-ALL12-LAW-THRESHOLD-v2.1::pass_td::H-MULTI::P3_HGB::E0_OP",
+        "C-ALL12-LAW-THRESHOLD-v2.1::pass_td::H-MULTI::P3_LOGIT::E0_OP"
+      ]
+    },
+    "A": {
+      "rec": [
+        "rec__LEAF_CDF",
+        "rec__ORDERED_CDF",
+        "rec__COUNT_A_MEAN"
+      ],
+      "pass_td": [
+        "pass_td__COUNT_A_MEAN",
+        "pass_td__CATBOOST_MEDIUM",
+        "pass_td__LEAF_CDF"
+      ]
+    },
+    "B": {
+      "rec": [
+        "B-SIM01-2d9fb1d864929a32c4",
+        "B-SIM01-c0b1b9acab53581d97",
+        "B-SIM01-f0b13c56dbdd37a2b3"
+      ],
+      "pass_td": [
+        "B-SIM-pass_td-D2_LEAF",
+        "B-SIM-pass_td-HGB",
+        "B-SIM-pass_td-EMPIRICAL"
+      ]
+    }
+  },
+  "roster_binding": {
+    "path": "reports/shared-game-sim-01/execution-v1/FROZEN_ROSTER.json",
+    "bytes": 1164,
+    "sha256": "92b23c57164afe307023526d42895af450ad588860dbf6eb24f913cfca836601"
+  },
+  "products": "Every saved product for every frozen nominee plus W0, W1 and the two constant sides. Retain blocked, unscored and dependent siblings. In particular retain C M3-0 mean, median and law separately. A broad strict-crossing aggregates are owner-local. Use only actually delivered Over-specific A supplements.",
+  "endpoint": "Own selections on actual offered lines, conditioned by the policy itself choosing OVER. Settlement/outcome-version and technical availability inherited from common grades. No conditional-on-known ranking.",
+  "policies": {
+    "OVER_ALL": "All available original OVER decisions, no new threshold. Under calls and exact ties are distinguishable abstentions for this specialist.",
+    "EXISTING_CAP_THEN_OVER": "Run the registered two-sided rank and floor(fraction * full category/game-origin cases), then retain the Overs in that list without replacing its Unders.",
+    "OVER_THEN_CAP": "Exposed new policy. Filter to available original OVER decisions, rank with the same scoring/tie rule, select at most the same full-board capacity. No forced fill or probabilities from a point.",
+    "fractions": [
+      0.5,
+      0.25,
+      0.1
+    ],
+    "ranking": "Original non-push side probability when present, otherwise absolute point-to-line gap. No-score constant controls tied at −1. Stable case_id ascending. Batches are frozen category/game-origin and ties/EQ abstain per original product.",
+    "venue_and_lines": "Retain category board, source/venue, role eligibility, ordinary/alternate/unclassified and unknown quote clocks. No main-line assumption.",
+    "matched": "For each week and ALL compare each candidate’s own lists to W0 and W1. On each game-origin take k=min(length of each own list), take each list’s first k in its original rank. Show overlap, extra picks, selected unknowns, own outcomes and difference of own decided rates. Repeat on pairwise common forecast-available cases keeping original board capacities, before outcome lookup. Never assume equal sizes imply same cases.",
+    "same_cases": "Use all candidate-selected case IDs. Compare the unchanged W0/W1 directions including their abstentions and missing outcomes. Common-decided counts and game/week bootstrap differences use existing shared_game_sim01_metrics._pair. An identical Over must settle identically.",
+    "intervals": "Existing seed 661107, 2000 game/week-cluster resamples. For different own lists, use the same cluster draws for both win/decided ratios; drop only zero-denominator draws and disclose count. Descriptive unadjusted intervals, no multiplicity or confirmation claim.",
+    "ruling": "No threshold tuning, outcome-dependent masks, cross-tier winner or historical promotion. Nominal W4–9 coverage is not a five-week admission for all products."
+  },
+  "evidence": [
+    "C retained canonical raw-grade commitment, B separately committed secondary-horizon raw grades, A owner-reviewed aggregates and earlier performed protected join. Website owner alone replays and releases ordinary margins and complete Top Picks."
+  ],
+  "input_bindings": [
+    {
+      "path": "reports/shared-game-sim-01/execution-v1/RAW_GRADE_PERSISTENCE.json",
+      "bytes": 333,
+      "sha256": "8c4d5f3975637c14bbf869148148a5b501307b09831f9f9371cadbf057a4758f"
+    },
+    {
+      "path": "reports/shared-game-sim-01/follow-through-v1/B_RAW_GRADE_BINDING.json",
+      "bytes": 266,
+      "sha256": "85eb2ce6b82bbea13f0f90ab20db39672b561a9633325fc112159e1ac7bb91d3"
+    },
+    {
+      "path": "reports/shared-game-sim-01/follow-through-v1/intake/A_RESULTS_V1.json",
+      "bytes": 85559,
+      "sha256": "ea74007b7dd914f18bd204a1541d22a207ce1ec7fd394b5022b0c8407437ed1e"
+    },
+    {
+      "path": "reports/shared-game-sim-01/execution-v1/INPUT_REBUILD_RECEIPT.json",
+      "bytes": 2188,
+      "sha256": "93581a0e575c3c32c01a51db803248ece3fd1ff9e4e0b59fd5977e183aa178f9"
+    },
+    {
+      "path": "src/shared_game_sim01_metrics.py",
+      "bytes": 18269,
+      "sha256": "352145505fbc671b2e4cfaf882420feceeb7b4bfd916c8808c5b2de548ea536d"
+    }
+  ],
+  "authority": "C existing saved-method reporting and producer recovery/correctness. Finite scope: two targets, six original weeks, six declared fractional views plus Over-all, fixed controls, existing local bodies, public-safe aggregates only. No charges to DEN–PIT, simulator, A, B or a prior pilot. No new model fit or football inference."
+}
