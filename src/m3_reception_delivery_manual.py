@@ -101,9 +101,11 @@ def child(window, phase, prior):
         issue(window)
 
 
-def publish_and_reopen(window, stage):
+def publish_and_reopen(window, stage, *, cohort=None):
     from m3_reception_delivery import FOLDER, SERVER
-    content, tip = publish_stage(window, stage)
+    if cohort is not None:
+        FOLDER, SERVER = cohort.folder, cohort.server
+    content, tip = publish_stage(window, stage, cohort=cohort)
     refs = {"draft": [("model", FOLDER / "CURRENT_MODEL.json.gz"), ("query", FOLDER / "QUERY_PROJECTION.json"),
                       ("draft", FOLDER / "INPUT_MANIFEST.json")],
             "original": [("original", FOLDER / "FORECASTS.json.xz")],

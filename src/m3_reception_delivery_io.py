@@ -90,12 +90,16 @@ def source_body(window, key):
 def github_read(window, slot, endpoint, *, graphql=None):
     """Persist one bounded response before decoding. gh supplies the existing credential."""
     cap = window.claim_read(slot)
-    require(slot in FILES + META and (
+    run = window.state()["run"] if slot == "fit_claim" else ""
+    claim = (slot == "fit_claim" and re.fullmatch(r"C-[A-Za-z0-9-]+", run)
+             and re.fullmatch(re.escape("repos/" + REPO + "/contents/prospective/receipts/" + run +
+                                        "/account/fit-claim.json?ref=") + r"[0-9a-f]{40}", endpoint))
+    require(claim or slot in FILES + META and (
         endpoint == "graphql" and graphql is not None or
         any(endpoint.startswith("repos/" + repo + "/") for repo in (REPO, SITE, CHECKER))
     ), "Unregistered GitHub route")
     args = ["gh", "api", "--include"]
-    if slot in FILES:
+    if claim or slot in FILES:
         args.extend(["-H", "Accept: application/vnd.github.raw+json"])
     args.append(endpoint)
     if graphql is not None:
@@ -139,11 +143,11 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
-def push_once(window, stage):
+def push_once(window, stage, *, cohort=None):
     require(git("branch", "--show-current") == BRANCH, "Wrong C producer branch")
     require(git("remote", "get-url", "origin") == "https://github.com/" + REPO + ".git", "Wrong C destination")
     require(not git("status", "--porcelain", "--untracked-files=no"), "Uncommitted tracked producer files")
-    validate_payload(window)
+    validate_payload(window, cohort=cohort)
     window.claim_publication(stage)
     argv = ["git", "-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential",
             "push", "origin", BRANCH]
@@ -168,9 +172,12 @@ def read_c_file(window, slot, path, commit):
     return body
 
 
-def validate_payload(window):
+def validate_payload(window, *, cohort=None):
     """Review names in every newly reachable commit, including subsequently removed files."""
-    run = "prospective/runs/" + RUN + "/"
+    name = RUN if cohort is None else cohort.run
+    base = PIN if cohort is None else cohort.publication_base
+    require(re.fullmatch(r"[0-9a-f]{40}",base) and subprocess.run(["git","merge-base","--is-ancestor",base,"HEAD"],cwd=ROOT).returncode == 0, "Invalid approved publication base")
+    run = "prospective/runs/" + name + "/"
     report = REPORT.relative_to(ROOT).as_posix() + "/"
     allowed = {run + n for n in ("CURRENT_MODEL.json.gz", "QUERY_PROJECTION.json", "INPUT_MANIFEST.json",
                                   "FORECASTS.json.xz", "RUN.json", "REC_MEAN_ENVELOPE.json")}
@@ -178,11 +185,16 @@ def validate_payload(window):
     allowed |= {"reports/abc-championship/" + n + ".json" for n in ("EXPORT_INDEX", "CURRENT_PROTOCOL", "TASK_LEDGER", "ADMISSION_LEDGER")}
     allowed |= {"prospective/receipts/" + RUN + "-server.json", report + "DEN_PIT_TERMINAL_V1.json",
                 "tests/test_m3_reception_window_control.py"}
-    commits = git("rev-list", "--reverse", PIN + "..HEAD").splitlines()
+    if cohort is not None:
+        allowed = {run + n for n in ("CURRENT_MODEL.json.gz", "QUERY_PROJECTION.json", "INPUT_MANIFEST.json",
+                                     "FORECASTS.json.xz", "RUN.json", "REC_MEAN_ENVELOPE.json")} | {
+            "reports/abc-championship/EXPORT_INDEX.json", "prospective/receipts/" + name + "-server.json",
+            "prospective/receipts/" + name + "/account/fit-claim.json"}
+    commits = git("rev-list", "--reverse", base + "..HEAD").splitlines()
     for commit in commits:
         paths = set(git("diff-tree", "-r", "--no-commit-id", "--name-only", "--no-renames", commit).splitlines())
         require(paths <= allowed, "Unreviewed path in reachable C history")
-    objects = [line.split(" ", 1)[0] for line in git("rev-list", "--objects", PIN + "..HEAD").splitlines()]
+    objects = [line.split(" ", 1)[0] for line in git("rev-list", "--objects", base + "..HEAD").splitlines()]
     result = subprocess.run(["git", "cat-file", "--batch-check=%(objecttype) %(objectsize)"], cwd=ROOT,
                             input="\n".join(objects) + "\n", text=True, capture_output=True, check=True)
     total = sum(int(line.split()[1]) for line in result.stdout.splitlines() if line.startswith("blob "))
@@ -201,28 +213,33 @@ def commit_files(paths, message):
     return git("rev-parse", "HEAD")
 
 
-def publish_stage(window, stage):
+def publish_stage(window, stage, *, cohort=None):
     from m3_reception_delivery import FOLDER, SERVER, bind
     index = ROOT / "reports/abc-championship/EXPORT_INDEX.json"
     files = {"draft": ["CURRENT_MODEL.json.gz", "QUERY_PROJECTION.json", "INPUT_MANIFEST.json"],
              "original": ["FORECASTS.json.xz", "RUN.json"], "envelope": ["REC_MEAN_ENVELOPE.json"]}[stage]
-    paths = [FOLDER / name for name in files]
+    folder, server = (FOLDER, SERVER) if cohort is None else (cohort.folder, cohort.server)
+    paths = [folder / name for name in files]
     if stage == "envelope":
-        paths.append(SERVER)
-    commit = commit_files(paths, "Preserve DEN–PIT reception mean " + stage)
+        paths.append(server)
+    commit = commit_files(paths, "Preserve original reception mean " + stage)
     if stage in ("draft", "envelope"):
         d = load(index)
         group = d["shared_game_sim_01_saved_method_followthrough"]
-        route = group.setdefault("den_pit_reception_mean_delivery", {})
+        name = RUN if cohort is None else cohort.run
+        route = (group.setdefault("den_pit_reception_mean_delivery", {}) if cohort is None else
+                 d["focused_over_policy_v1"].setdefault("runs", {}).setdefault(name, {}))
         require(stage not in route, "Stage already published")
-        route[stage] = dict(commit=commit, product=window.state()["product"], game_id=GAME,
-                            event=EVENT, run=RUN, files=[bind(p) for p in paths])
+        route[stage] = dict(commit=commit, product=window.state()["product"], game_id=GAME if cohort is None else cohort.event["game_id"],
+                            event=EVENT if cohort is None else cohort.event["native_event_id"], run=name, files=[bind(p) for p in paths])
         if stage == "envelope":
-            packet = load(FOLDER / "REC_MEAN_ENVELOPE.json")
+            packet = load(folder / "REC_MEAN_ENVELOPE.json")
             route[stage].update(original_capture_commit=packet["server"]["capture_commit"],
                                 website_verification_bundle=packet["actual_website_admission"]["review"]["locator"],
                                 github_run_proof=packet["server"]["workflow_run_url"], expires_at=packet["expires_at"])
+            if cohort is not None:
+                d["focused_over_policy_v1"]["active_envelope"] = dict(route[stage], expires_at=packet["expires_at"])
         index.write_text(json.dumps(d, indent=2, ensure_ascii=True, allow_nan=False) + "\n")
-        commit_files([index], "Bind immutable C " + stage + " files for DEN–PIT owner readback")
-    publication = push_once(window, stage)
+        commit_files([index], "Bind immutable C " + stage + " files for owner readback")
+    publication = push_once(window, stage, cohort=cohort)
     return commit, publication["commit"]

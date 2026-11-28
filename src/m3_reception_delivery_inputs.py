@@ -23,7 +23,7 @@ def numeric_features(row):
     return [float(value) if np.isfinite(value) else None for value in row]
 
 
-def validated_sources(work, records):
+def validated_sources(work, records, expiry=EXPIRY):
     for name in ("schedule", "roster", "weekly"):
         rec = records[name]
         raw = (work / (name + ".source")).read_bytes()
@@ -32,30 +32,35 @@ def validated_sources(work, records):
     roster_record = records["roster"]
     published = parsedate_to_datetime(roster_record["headers"]["Last-Modified"])
     require(published.tzinfo is not None and published <= instant(roster_record["observed_UTC"]), "Roster publication clock")
-    require(published + timedelta(hours=36) >= instant(EXPIRY), "Roster expires before registered cohort")
+    require(published + timedelta(hours=36) >= instant(expiry), "Roster expires before registered cohort")
     with gzip.open(work / "weekly.source", "rb") as f:
         weekly = f.read(33554433)
     require(len(weekly) <= 33554432, "Decoded source cap")
     return pd.read_csv(io.BytesIO(weekly), low_memory=False), published.isoformat()
 
 
-def calendar_for_game(work, cutoff):
+def calendar_for_game(work, cutoff, event=None):
+    if event is None:
+        from m3_reception_delivery import TARGET
+        event = TARGET
+    require(event["season"] == 2026 and event["week"] >= 10, "Unsupported origin for fixed 2026 prefix")
     games = kickoff_frame(pd.read_csv(work / "schedule.source", low_memory=False))
     games = games[(games.season == 2026) & (games.game_type == "REG")]
     require(games.game_id.is_unique, "Duplicate scheduled game")
-    game = games.loc[games.game_id == GAME].to_dict("records")
+    game = games.loc[games.game_id == event["game_id"]].to_dict("records")
     require(len(game) == 1, "Event missing from calendar")
     g = game[0]
-    require(g["away_team"] == "DEN" and g["home_team"] == "PIT" and int(g["espn"]) == int(EVENT) and
-            g["week"] == 12 and g["kickoff"] == instant(END).timestamp(), "Event identity or schedule changed")
-    weekly = games.loc[games.week == 12, "kickoff"].min()
-    require(weekly == instant("2026-11-26T01:00:00Z").timestamp(), "Weekly origin changed")
+    require(g["away_team"] == event["away_team"] and g["home_team"] == event["home_team"] and int(g["espn"]) == int(event["native_event_id"]) and
+            g["week"] == event["week"] and g["kickoff"] == instant(event["kickoff_UTC"]).timestamp(), "Event identity or schedule changed")
+    weekly = games.loc[games.week == event["week"], "kickoff"].min()
+    if event["week"] == 12:
+        require(weekly == instant("2026-11-26T01:00:00Z").timestamp(), "Weekly origin changed")
     def eligible(at):
         before = games[games.kickoff + 7 * 86400 < at]
         require(before[["away_score", "home_score"]].notna().all().all(), "An eligible prior lacks finality")
         return set(before.game_id)
     train, query = eligible(weekly), eligible(g["kickoff"])
-    require(eligible(cutoff) == query and not ({GAME} & (train | query)), "Seven-day query basis differs")
+    require(eligible(cutoff) == query and not ({event["game_id"]} & (train | query)), "Seven-day query basis differs")
     return games, g, weekly, train, query
 
 
@@ -65,7 +70,7 @@ def current_players(work, game):
     for r in roster:
         r["season"] = int(r["season"])
     board, potential = query_universe(roster, [game], 2026)
-    ours = [r for r in board if r["position"] in ("WR", "TE") and r["team"] in ("DEN", "PIT")]
+    ours = [r for r in board if r["position"] in ("WR", "TE") and r["team"] in (game["away_team"], game["home_team"])]
     candidates = [r for r in potential if r["position"] in ("WR", "TE")]
     ids = {r["gsis_id"]: r for r in roster if r.get("gsis_id")}
     player_ids = {q["player_id"] for q in candidates}
@@ -83,15 +88,15 @@ def current_players(work, game):
                         exclusions=dict(collections.Counter(rejected.values())))
 
 
-def input_design(work, previous_work, account):
+def input_design(work, previous_work, account, *, event=None, expiry=EXPIRY):
     records = account["source"]
-    stats, pub = validated_sources(work, records)
+    stats, pub = validated_sources(work, records, expiry)
     spec = load(REPORT / "REC_MEAN_CURRENT_DELIVERY_REQUEST_V1.json")
     for b in [*spec["inputs"]["retained_prefix"], *spec["recipe"]["code"].values(), spec["recipe"]["historical_example_binding"]]:
         data = (ROOT / b["path"]).read_bytes()
         require(len(data) == b["bytes"] and sha(data) == b["SHA256"], "Changed retained input or executable")
     cutoff = max(instant(records[k]["observed_UTC"]) for k in ("roster", "schedule", "weekly"))
-    games, game, weekly, train_games, query_games = calendar_for_game(work, cutoff.timestamp())
+    games, game, weekly, train_games, query_games = calendar_for_game(work, cutoff.timestamp(), event)
     queries, coverage = current_players(work, game)
     facts = stats[(stats.season == 2026) & (stats.season_type == "REG") & stats.game_id.isin(query_games)]
     facts, orphans = quarantine_stat_orphans(facts)
@@ -148,7 +153,7 @@ def input_design(work, previous_work, account):
     extension = [r for r in added.to_dict("records") if r["values"]["rec"] is not None]
     rows = prefix + extension
     ids = [(r["game_id"], r["player_id"]) for r in rows]
-    require(len(set(ids)) == len(ids) and all(r["available"] < weekly and r["game_id"] != GAME for r in rows),
+    require(len(set(ids)) == len(ids) and all(r["available"] < weekly and r["game_id"] != game["game_id"] for r in rows),
             "Invalid weekly training membership")
     y = np.asarray([r["values"]["rec"] for r in rows], dtype=np.float64)
     roles = np.asarray([r["position"] for r in rows], dtype="U2")
