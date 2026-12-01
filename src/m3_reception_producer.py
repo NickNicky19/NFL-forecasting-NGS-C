@@ -381,7 +381,7 @@ def produce(window, stage, *, registration, **evidence):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=['restore','status','run','worker'])
+    parser.add_argument('action',choices=['restore','status','open','run','worker'])
     parser.add_argument('--revision',required=True)
     parser.add_argument('--destination',type=Path)
     parser.add_argument('--stage',choices=['draft','admit','issue','proof','packet','publish-draft','publish-original','publish-envelope'])
@@ -399,12 +399,17 @@ def main():
         active=active_registration()
         if not active or active['revision']!=args.revision:
             raise SystemExit('No active producer account at this revision')
-        if not args.work or not args.stage:
+        if not args.work or (args.action!='open' and not args.stage):
             parser.error('run needs the private --work and registered --stage')
         raw=git_body(active['revision'],active['path'])
         if sha(raw)!=active['sha256']:
             raise ValueError('Active registration hash mismatch')
         binding=json.loads(raw)
+        if args.action=='open':
+            from m3_reception_account import open_registered
+            open_registered(args.work,binding)
+            print(json.dumps(dict(state="OPEN",run=binding["cohort"]["run"],fit_attempts=0)))
+            return
         window=RegisteredRun(args.work,binding)
         if args.action=='worker' and args.stage not in ('draft','issue'):
             raise ValueError('Unregistered numerical child stage')

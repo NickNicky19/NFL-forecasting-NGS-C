@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+from datetime import datetime, timezone
+from unittest.mock import patch
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
@@ -42,6 +44,37 @@ class WeeklyTest(unittest.TestCase):
             (work/"B").write_bytes(b"another owner's file")
             with self.assertRaises(ValueError):
                 routes(work,binding,state)
+
+    def test_successor_ledger_carries_preparation_and_cannot_reopen(self):
+        from m3_reception_account import open_registered
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); run="C-HYPOTHETICAL-TEST"; folder=root/"private"/run
+            folder.mkdir(parents=True,mode=0o700)
+            product="C-M3-v1.1::rec::M3-0::base::MEAN_POINT"
+            previous=canonical({"state":"CLOSED_UNOPENED","final_C_CPU_seconds_carry":"61.585681","remaining_spend_authority":0})
+            h=lambda raw: hashlib.sha256(raw).hexdigest()
+            old=dict(revision="1"*40,path="old",sha256=h(previous))
+            resolved="NEW_ACCOUNT_ORIGINAL_LEDGER_REMAINS_MISSING"
+            decision=canonical(dict(ledger_resolution=resolved,predecessor_sha256=h(previous),account="test-account",run=run,closed_budget_transfer=False))
+            prep=dict(run=run,account="test-account",fit_claims=[],uncertain_fit_claims=[],source_logical=1,source_wire=2,
+                meter_boot_id=Path("/proc/sys/kernel/random/boot_id").read_text().strip(),cpu_meter_baseline_usec=400,
+                prior=[9,12,512,2,1,100],precounter_CPU_provision_s=1,opened_UTC="2026-12-04T00:10Z",operations={})
+            (folder/"PREPARATION_ACCOUNT.json").write_bytes(canonical(prep))
+            binding=dict(opening=dict(decision="AUTHORIZED_SUCCESSOR",predecessor=old,ledger_resolution=resolved,
+                         resolution_binding=dict(revision="2"*40,path="decision",sha256=h(decision)),
+                         preparation_sha256=h(canonical(prep)),remaining_projection=dict(CPU_s=180,wall_s=1000)),
+                         cohort=dict(run=run,draft_by="2026-12-04T00:30Z",issue_by="2026-12-04T01:00Z"),
+                         account_approval="test-account",product=product,
+                         amendment={"window_UTC":{"open":"2026-12-04T00:15Z","close":"2026-12-04T01:15Z"}},
+                         worker=dict(completion_CPU_s=75,completion_wall_s=600,CPU_s=300,active_wall_s=3600),handoff={})
+            with patch("m3_reception_delivery_window.ROOT",root), patch("m3_reception_account.utc",return_value=datetime(2026,12,4,0,16,tzinfo=timezone.utc)), \
+                 patch("m3_reception_delivery_window.cpu_counter",return_value=500), patch("m3_weekly_handoff.routes"), \
+                 patch("m3_reception_producer.git_body",side_effect=lambda rev,path:{"old":previous,"decision":decision}[path]):
+                open_registered(folder,binding)
+                self.assertEqual(json.loads((folder/"ACCOUNT.json").read_text())["prior"],prep["prior"])
+                with self.assertRaises(FileExistsError):
+                    open_registered(folder,binding)
+                self.assertFalse((folder/"FIT_ATTEMPT.json").exists())
 
     def test_corrected_control_and_provider_do_not_cross_strata(self):
         row=dict(game="g",player="p",category="pass_int",batch="b",corrected_input_version="v",

@@ -1,9 +1,85 @@
 """Attach the manual producer to an already opened, registered C account."""
 from decimal import Decimal
+import json
 from pathlib import Path
 import resource
 
 from m3_reception_delivery_window import Window, instant, load, require, sha, stamp, utc, exclusive, canonical
+
+
+def open_registered(work, binding):
+    """Start a separately approved successor from the C owner's metered preparation record."""
+    from m3_reception_delivery_window import ROOT, cpu_counter
+    from m3_weekly_handoff import routes
+    from m3_reception_producer import git_body, PRODUCT
+    spec=binding["opening"]
+    cohort=binding["cohort"]
+    run=cohort["run"]
+    folder=Path(work).resolve()
+    require(folder==(ROOT/"private"/run).resolve() and folder.parent==(ROOT/"private").resolve() and
+            folder.is_dir() and not folder.stat().st_mode & 0o077,"Expected private registered run directory")
+    require(binding["product"]==PRODUCT and binding["account_approval"] and
+            spec["decision"]=="AUTHORIZED_SUCCESSOR" and run not in
+            {"C-M3-REC-MEAN-20261127-DEN-PIT-01","C-M3-REC-MEAN-20261126-PHI-DAL-01"},
+            "A distinct authorized successor is required")
+    # The active immutable C registration must incorporate the actual accounting/admission owner's
+    # resolution. Neither the terminal projection nor new source bytes recreate the lost ledger.
+    previous=spec["predecessor"]
+    body=git_body(previous["revision"],previous["path"])
+    old=json.loads(body)
+    require(sha(body)==previous["sha256"] and old["state"]=="CLOSED_UNOPENED" and
+            old["final_C_CPU_seconds_carry"]=="61.585681" and old["remaining_spend_authority"]==0 and
+            spec["ledger_resolution"]=="NEW_ACCOUNT_ORIGINAL_LEDGER_REMAINS_MISSING",
+            "Prior event disposition must be accounted for")
+    owner=spec["resolution_binding"]
+    decision_body=git_body(owner["revision"],owner["path"])
+    require(sha(decision_body)==owner["sha256"],"Missing immutable owner's resolution")
+    decision=json.loads(decision_body)
+    require(decision["ledger_resolution"]==spec["ledger_resolution"] and
+            decision["predecessor_sha256"]==previous["sha256"] and decision["account"]==binding["account_approval"] and
+            decision["run"]==run and decision["closed_budget_transfer"] is False,
+            "Resolution does not cover this account or closed ledger")
+    prep_file=folder/"PREPARATION_ACCOUNT.json"
+    prep=load(prep_file)
+    require(sha(prep_file.read_bytes())==spec["preparation_sha256"] and
+            prep["run"]==run and prep["account"]==binding["account_approval"] and
+            not prep["fit_claims"] and not prep["uncertain_fit_claims"],"Unbound preparation or existing fit claim")
+    wall=binding["amendment"]["window_UTC"]
+    now=utc()
+    require(instant(wall["open"])<=now<instant(cohort["draft_by"]) and
+            instant(cohort["issue_by"])<instant(wall["close"]), "Outside the approved successor window")
+    boot=Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+    meter=prep["cpu_meter_baseline_usec"]
+    require(boot==prep["meter_boot_id"] and isinstance(meter,int) and 0<=meter<=cpu_counter(),
+            "Unreconciled preparation meter")
+    prior=prep["prior"]
+    require(len(prior)==6 and all(Decimal(str(v)).is_finite() and Decimal(str(v))>=0 for v in prior)
+            and Decimal(str(prep["precounter_CPU_provision_s"]))>=0,"Invalid prior charges")
+    state=dict(approval=binding["account_approval"],run=run,product=PRODUCT,state="OPEN",opened_UTC=stamp(),
+               terminal_UTC=None,prior=prior,prior_source_logical=prep["source_logical"],prior_source_wire=prep["source_wire"],
+               source={},reads={},publications={},fit_attempts=[],cpu_segments=[],active_meter_start=meter,
+               meter_boot_id=boot,startup_provision=prep["precounter_CPU_provision_s"],
+               prep_start=prep["opened_UTC"],local_preparation_operations=prep["operations"],
+               owner_route_sha256=sha(canonical(binding["handoff"])),predecessor_sha256=previous["sha256"],
+               preparation_sha256=spec["preparation_sha256"])
+    require(type(prep["source_logical"]) is int and type(prep["source_wire"]) is int and
+            0<=prep["source_logical"]<=prep["source_wire"] and instant(prep["opened_UTC"])<=now,
+            "Invalid preparation source or clock carry")
+    routes(folder,binding,state)
+    cpu=Decimal(str(prior[0]))+Decimal(str(state["startup_provision"]))+Decimal(cpu_counter()-meter)/1000000
+    clock=Decimal(str(prior[1]))+Decimal(str((now-instant(wall["open"])).total_seconds()))
+    limits=binding["worker"]
+    cost=spec["remaining_projection"]
+    require(cost["CPU_s"]>0 and cost["wall_s"]>0 and
+            cpu+Decimal(str(cost["CPU_s"]+limits["completion_CPU_s"]))<=Decimal(str(limits["CPU_s"])) and
+            clock+Decimal(str(cost["wall_s"]+limits["completion_wall_s"]))<=Decimal(str(limits["active_wall_s"])) and
+            (instant(wall["close"])-now).total_seconds()>=cost["wall_s"]+limits["completion_wall_s"],
+            "Complete remaining path does not fit")
+    claim=ROOT/"prospective/receipts"/run/"account"/"fit-claim.json"
+    require(not claim.exists() and not (ROOT/"prospective/runs"/run).exists() and
+            not (folder/"FIT_ATTEMPT.json").exists(),"Original run or irrevocable fit claim exists")
+    exclusive(folder/"ACCOUNT.json",canonical(state)+b"\n")
+
 
 
 class RegisteredRun(Window):
