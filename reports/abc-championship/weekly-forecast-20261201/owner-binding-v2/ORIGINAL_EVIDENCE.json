@@ -563,7 +563,75 @@
         true
       ],
       "board_sha256": "5835f3f3db3ea9225f23fbb8c4ec4145c04627f2a3fa06136782011802749256",
-      "scope": "C read actual Pages JSON without starting a Website job. Browser rendering and controlled rollback of the new version are Website-owned. See SOURCE_RECEIPTS for exact server responses."
+      "scope": "Website observed eight matching Pages responses, Chromium widths 320/390/1280 and exact typed ordering/values. C separately matched three served objects. Rollback documented and unexecuted; B disposition pending in the owner release.",
+      "website_release": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/881b8de8215a3f3a792f0220fcff078e63fcfc9f/docs/verified-history-repair-v1/release-20261201/RELEASE_RECEIPT_V1.json",
+        "sha256": "05f35436117c01594d7ee3642ce755f85fe8a78b304cf8a5ceb35f884e556d07",
+        "bytes": 27813
+      },
+      "website_direct_browser": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/881b8de8215a3f3a792f0220fcff078e63fcfc9f/docs/verified-history-repair-v1/release-20261201/SERVED_CONSUMPTION_V1.json",
+        "sha256": "473369fd6e6fcb6e6ea8f0e4d725f8826fcc7870727772c461330d23244764ad",
+        "bytes": 6706
+      },
+      "representative_values": [
+        {
+          "name": "Jordan Love",
+          "player_id": "6804",
+          "category": "pass_int",
+          "forecast": 0.5,
+          "provider_projection": 0.51,
+          "forecast_base": 0.51,
+          "forecast_base_source": "provider_projection",
+          "factor": 0.977,
+          "line": 0.5,
+          "line_source": "ours",
+          "lean": null,
+          "kind": "changed_INT_provider"
+        },
+        {
+          "name": "Davis Allen",
+          "player_id": "10214",
+          "category": "rec",
+          "forecast": 2.14,
+          "provider_projection": null,
+          "forecast_base": 1.875,
+          "forecast_base_source": "qualified_history_average",
+          "factor": 1.139,
+          "line": 2.5,
+          "line_source": "ours",
+          "lean": null,
+          "kind": "history_fallback_missing_provider"
+        },
+        {
+          "name": "Gregory Desrosiers Jr.",
+          "player_id": "13603",
+          "category": "rec",
+          "forecast": 0,
+          "provider_projection": 0,
+          "forecast_base": 0,
+          "forecast_base_source": "provider_projection",
+          "factor": 1.163,
+          "line": 0.5,
+          "line_source": "ours",
+          "lean": null,
+          "kind": "genuine_zero_projection"
+        },
+        {
+          "name": "Davis Allen",
+          "player_id": "10214",
+          "category": "anytime_td",
+          "forecast": null,
+          "provider_projection": null,
+          "forecast_base": null,
+          "forecast_base_source": null,
+          "factor": null,
+          "line": 0.5,
+          "line_source": null,
+          "lean": null,
+          "kind": "unavailable_probability"
+        }
+      ]
     },
     "comparison": "Separate full-system native capture. Do not add repeated players/forecasts to EARLY_ORIGIN_SHADOW. No comparative accuracy before qualified game outcomes.",
     "count_versus_event_check": {
@@ -576,6 +644,26 @@
       "anytime_td": 430
     },
     "missing_state": "All 430 unmapped keys were anytime_td with null proj, td_chance and adj. Exact chart PPR is unsupported outside this native board.",
-    "proof_scope": "C verified the original compressed payload checksum, board checksum, served model and actual capture rows by player/event/category. Original provider and line publication remain unknown."
+    "proof_scope": "C verified the original compressed payload checksum, board checksum, served model and actual capture rows by player/event/category. Original provider and line publication remain unknown.",
+    "native_capture_ATD_semantics": {
+      "fullboard_anytime_props": 627,
+      "fullboard_uncalibrated_event_probabilities": 197,
+      "native_row_probability_field": "NULL;these are ATD-related projected-TD-count rows, not encoded probability rows",
+      "native_rows": 197,
+      "prior_v2_clarification": "Earlier v2 ATD-related native rows similarly did not encode the associated fullboard probabilities. Do not change the original packet or interpret them as actual-line wins.",
+      "probability_source": "bound fullboard input output/data/week.json; not native probability field"
+    },
+    "funding_and_runtime": {
+      "A_B_C_scientific_accounts_used": false,
+      "account": "existing Website writer/production/capture/reporting authority",
+      "full_preparation_overhead_metered": false,
+      "scheduling_reliability": "One successful push-triggered run; next configured daily trigger is not an observed unattended success",
+      "wall_measures": "153-second hosted job;158 seconds created-to-complete; not CPU charges"
+    },
+    "B_review_handoff": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/881b8de8215a3f3a792f0220fcff078e63fcfc9f/docs/verified-history-repair-v1/release-20261201/B_REVIEW_HANDOFF_V1.json",
+      "sha256": "891fbad3f27cf191ca8cc8615e6ed245d79f481d4bb2e3d53800d22dc8a15389",
+      "bytes": 5313
+    }
   }
 }

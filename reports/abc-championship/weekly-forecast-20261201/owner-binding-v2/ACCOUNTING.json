@@ -7,9 +7,9 @@
   "previous_C_measured_cpu": 22.768677,
   "previous_C_active_stage_wall": 29.997207,
   "current_C_reporting_body_operations": {
-    "count": 70,
-    "CPU_s": 9.760872924,
-    "active_wall_sum_s": 38.911569774,
+    "count": 75,
+    "CPU_s": 10.380161924,
+    "active_wall_sum_s": 41.106578195,
     "scope": "Each recorded reporting retrieval including failure. Summed active durations can overlap across owners. Git/ref/comment metadata, frozen local file checks, development, CI, publication and other overhead are separate and incompletely metered."
   },
   "current_scientific_cpu_draw": 0,
@@ -88,7 +88,14 @@
       "wall_s": 5.189,
       "rss_MB": 244.98
     },
-    "scope": "Measured component only, network/CI/browser/reporting not fully metered. No charge to research cycles."
+    "scope": "Measured component only, network/CI/browser/reporting not fully metered. No charge to research cycles.",
+    "observed_corrected_native_job": {
+      "A_B_C_scientific_accounts_used": false,
+      "account": "existing Website writer/production/capture/reporting authority",
+      "full_preparation_overhead_metered": false,
+      "scheduling_reliability": "One successful push-triggered run; next configured daily trigger is not an observed unattended success",
+      "wall_measures": "153-second hosted job;158 seconds created-to-complete; not CPU charges"
+    }
   },
   "terminal_C": {
     "revision": "da04664cef34635aa1e8a9385f8707e09ec0667b",
@@ -112,5 +119,13 @@
   "disclosed_reporting_exceptions": [
     "One remote B code body returned 503 before exact successful byte retrieval. One lookup of the separate Website M3 requirements at PR27 returned 404; the prior supplied owner-branch original had been retained and was reopened. GitHub raw-content transport of the corrected compressed capture failed; exact bytes reopened through the same approved GitHub contents API in its base64 representation.",
     "Optional Pages builds API did not identify a build (404). Verified the actual public Pages body instead. A draft-only local assembly filter did not match all filename prefixes until corrected. No fit or original was affected."
-  ]
+  ],
+  "earlier_C_package_publication_readback": {
+    "revision": "a0b1a4a9b4fc3eeee70e3a726df7df41f373122f",
+    "objects": 8,
+    "bytes": 356680,
+    "CPU_s": 1.3656125920000002,
+    "wall_s": 4.448894527002267,
+    "scope": "C reporting only. Any subsequent final publication readback is separate."
+  }
 }
