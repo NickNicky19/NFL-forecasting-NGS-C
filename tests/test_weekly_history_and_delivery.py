@@ -10,11 +10,23 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
 from m3_reception_delivery_window import canonical
 from m3_weekly_handoff import routes
-from weekly_forecast_intake import REGISTRY, timing
+from weekly_forecast_intake import REGISTRY, timing, m3_origin_state
 from weekly_matchup_acceptance import check
 
 
 class WeeklyTest(unittest.TestCase):
+    def test_native_freshness_and_expiry_at_server_persistence(self):
+        game={"cutoff_UTC":"2026-12-04T00:45Z","deadline_UTC":"2026-12-04T01:00Z",
+              "kickoff_UTC":"2026-12-04T01:15Z","maximum_M3_expiry_UTC":"2026-12-04T01:10Z"}
+        run={"native_source":{"observed_UTC":"2026-12-04T00:43Z"},"issued_UTC":"2026-12-04T00:50Z",
+             "actual_expiry_UTC":"2026-12-04T01:00Z"}
+        def state(at):
+            return m3_origin_state(game,{"common_origin_policy":REGISTRY},run,{"completed_UTC":at},"2026-12-04T00:29Z")
+        self.assertEqual(state("2026-12-04T00:59Z"),"PRIMARY_MATCHED_ELIGIBLE")
+        self.assertEqual(state("2026-12-04T01:00Z"),"DELIVERY_FAILURE")
+        run["native_source"]["observed_UTC"]="2026-12-04T00:40Z"
+        self.assertEqual(state("2026-12-04T00:59Z"),"NATIVE_ONLY")
+
     def test_three_origin_classes_preserve_late_and_native(self):
         game={"cutoff_UTC":"2026-12-04T00:45Z","deadline_UTC":"2026-12-04T01:00Z","kickoff_UTC":"2026-12-04T01:15Z"}
         def one(source="00:45",proof="01:00",policy=REGISTRY):

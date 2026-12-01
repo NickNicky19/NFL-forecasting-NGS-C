@@ -10,6 +10,7 @@ import statistics
 from types import ModuleType
 
 from weekly_history_evidence import PINS, digest
+from shared_game_sim01_metrics import _numeric
 
 
 SNAPSHOTS = (
@@ -60,6 +61,7 @@ def score(directory):
             official[side].pop("picks")
         panels = defaultdict(lambda: {"issued":0,"graded":0,"unknown":0,"native_provider":0,"fallback":0,
                                      "sum_abs_error":0.0,"sum_signed_error":0.0})
+        by_source=defaultdict(list)
         balance = Counter()
         for player in arc["players"]:
             if player["late"]:
@@ -76,6 +78,8 @@ def score(directory):
                 p["issued"] += 1
                 p["native_provider" if prop["source"] == "model" else "fallback"] += 1
                 y = grades["scoring"].stat_value(prop["key"],row["stats"]) if accepted else None
+                stratum="PROVIDER_BASE" if prop["source"]=="model" else "HISTORY_FALLBACK_BASE"
+                by_source[prop["key"],stratum].append(dict(point=value,actual=y,available=True))
                 if y is None:
                     p["unknown"] += 1
                     continue
@@ -89,7 +93,7 @@ def score(directory):
                         proof_run=run, server_persistence_upper_bound_UTC=server_by, games=len(arc["games"]),
                         final_games=len(finals & {g["id"] for g in arc["games"]}), players=len(arc["players"]),
                         counts=dict(balance), issued_numeric=sum(p["issued"] for p in panels.values()),
-                        native_numerical=panels, owner_grader_on_this_snapshot=official))
+                        native_numerical=panels, numerical_by_source={f"{k}/{s}":dict(issued=len(v),ungradeable=sum(t["actual"] is None for t in v),scores=_numeric(v)) for (k,s),v in by_source.items()}, owner_grader_on_this_snapshot=official))
     return {"season":2026,"week":12,"website_original_snapshots":out,"primary_descriptive_snapshot":SNAPSHOTS[-1][0],
             "scope":"Two distinct pre-slate native refreshes, latest pre-slate shown separately; never sum snapshots. Quote observation unavailable. Unknown outcome and participation preserved. Archived site fpts and anytime fields do not certify the inherited exact PPR or a complete binary market. The two signed lists each contain up to 12 legs; there is no authenticated first-six ticket here.",
             "labels":{"source_commit":"ab10cbe2dd3e1d3dbd20fb6d54e45902a1e5cd6f","source_sha256":LABEL_SHA,"grader_sha256":GRADER_SHA},

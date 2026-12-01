@@ -40,8 +40,14 @@ def stamp(t):
     return t.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
 
 
+def retain(path, data):
+    # Advance commitments must survive later refreshes and retries byte-for-byte.
+    from m3_reception_producer import write_once
+    write_once(path,data)
+
+
 def write_json(path, obj):
-    path.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+"\n")
+    retain(path,(json.dumps(obj,indent=2,ensure_ascii=False)+"\n").encode())
 
 
 def schedule(native_schedule):
@@ -173,6 +179,48 @@ def timing(issue, server, latest_source, game, policy):
     return "PRIMARY_MATCHED_ELIGIBLE"
 
 
+def m3_origin_state(game, binding, run, proof, last_feature):
+    issued = utc(run["issued_UTC"])
+    native = utc(run["native_source"]["observed_UTC"])
+    expiry = utc(run["actual_expiry_UTC"])
+    if expiry <= issued or expiry > utc(game["maximum_M3_expiry_UTC"]) or expiry > native+timedelta(minutes=30):
+        raise ValueError("Invalid original producer expiry")
+    state = timing(run["issued_UTC"],proof["completed_UTC"],max(last_feature,run["native_source"]["observed_UTC"],key=utc),
+                   game,binding.get("common_origin_policy"))
+    if state == "PRIMARY_MATCHED_ELIGIBLE":
+        if native <= utc(game["cutoff_UTC"])-timedelta(minutes=5):
+            return "NATIVE_ONLY"
+        if utc(proof["completed_UTC"]) >= expiry:
+            return "DELIVERY_FAILURE"
+    return state
+
+
+def record_unissued(owner, game, category, procedure, status, reason, evidence, receipt_dir):
+    """Append a coordinator receipt backed by an already retained C or admitted peer disposition."""
+    from m3_reception_producer import git_body
+    with gzip.open(REPORT/"EXPECTED.csv.gz","rt") as file:
+        rows = [r for r in csv.DictReader(file) if
+                (r["owner"], r["game"], r["category"], r["procedure"]) == (owner, game, category, procedure)]
+    if len(rows)!=1 or status not in STATES or not reason.strip():
+        raise ValueError("Unknown slot, disposition or missing reason")
+    if status=="MISSED_DEADLINE" and datetime.now(timezone.utc)<=utc(rows[0]["deadline_UTC"]):
+        raise ValueError("Deadline has not passed")
+    revision, path, expected_hash = evidence
+    if not re.fullmatch("[a-f0-9]{40}",revision) or not path.startswith(("reports/","prospective/receipts/")):
+        raise ValueError("Use an immutable existing owner receipt admitted into C")
+    if sha(git_body(revision,path))!=expected_hash:
+        raise ValueError("Evidence digest differs")
+    slot={"owner":owner,"game":game,"category":category,"procedure":procedure}
+    key=sha(json.dumps(slot,sort_keys=True).encode())
+    # The failure pertains only to this declared origin. Native and late originals retain their own records.
+    receipt=dict(slot=slot,status=status,reason=reason,recorded_by="C coordinator; original evidence retained",
+                 deadline_UTC=rows[0]["deadline_UTC"],issued_at_common_origin=0,
+                 selected=None,graded=0,owned_evidence={"revision":revision,"path":path,"sha256":expected_hash})
+    receipt_dir.mkdir(exist_ok=True,parents=True)
+    write_json(receipt_dir/(key+".json"),receipt)
+    return receipt
+
+
 def m3_intake(proof_revision, run_id, server_wire):
     """Reopen actual native originals, the real preissue registration and independent GitHub evidence."""
     import lzma
@@ -218,14 +266,25 @@ def m3_intake(proof_revision, run_id, server_wire):
         raise ValueError("Wrong registered account")
     reopened(manifest["model"],"CURRENT_MODEL.json.gz")
     query=json.loads(reopened(manifest["query"],"QUERY_PROJECTION.json"))
+    admission=run["registry"]
+    if (admission["review"]["model_bytes_sha256"]!=manifest["model"]["SHA256"] or
+            admission["review"]["query_sha256"]!=manifest["query"]["SHA256"] or
+            max(utc(admission[k]) for k in ("registry_registered_at","catalog_registered_at","verified_UTC")) >
+            utc(run["native_source"]["observed_UTC"])):
+        raise ValueError("Model/query admission was absent at the late native observation")
     rows=json.loads(lzma.decompress(raw))
     ids=[r["player_id"] for r in rows]
     if (not ids or len(set(ids))!=len(ids) or ids!=[r["player_id"] for r in query["rows"]] or
         any(r["product"]!=PRODUCT or r["game_id"]!=game["game"] or r["issued_UTC"]!=run["issued_UTC"]
             or not math.isfinite(r["expected_mean"]) or r["expected_mean"]<0 for r in rows)):
         raise ValueError("Original values or query population disagree")
-    observed=max([run["native_source"]["observed_UTC"],manifest["source_record_proposal"]["information_cutoff_utc"]],key=utc)
-    return dict(state=timing(run["issued_UTC"],proof["completed_UTC"],observed,game,binding.get("common_origin_policy")),
+    native=sum(r["prior_mixture"]<1 for r in rows)
+    prior=sum(r["prior_mixture"]==1 for r in rows)
+    if (native!=run["native"] or prior!=run["prior_only"] or native+prior!=len(rows) or
+            any(not 0<=r["prior_mixture"]<=1 for r in rows)):
+        raise ValueError("Original source attribution disagrees")
+    state=m3_origin_state(game,binding,run,proof,manifest["source_record_proposal"]["information_cutoff_utc"])
+    return dict(state=state,
                 game=game["game"],week=game["week"],owner="C",product=PRODUCT,issued=len(rows),graded=0,
                 native=run["native"],prior_only=run["prior_only"],source_coverage=run["coverage"],
                 late_native_observed_UTC=run["native_source"]["observed_UTC"],issued_UTC=run["issued_UTC"],
@@ -233,7 +292,7 @@ def m3_intake(proof_revision, run_id, server_wire):
                 versions=dict(source_admission=manifest["source_record_proposal"]["source_policy_sha256"],
                               feature=manifest["source_record_proposal"]["feature_binding_sha256"],fitted_model=manifest["model"]["SHA256"],
                               forecast_recipe=manifest["source_record_proposal"]["procedure_version"],selector="FORECAST_ONLY",
-                              grader="C statistical appearance; canonical grader separately bound when actual outcomes arrive"),
+                              grader="contracts_v2.py@sha256:"+sha(git_body(commit,"src/contracts_v2.py"))),
                 offers=0, direction="FORECAST_ONLY",decision="SHADOW_UNTIL_ACTUAL_WEBSITE_DISPOSITION")
 
 
@@ -247,10 +306,23 @@ def main():
     check.add_argument("proof_revision")
     check.add_argument("run_id")
     check.add_argument("github_run_body",type=Path)
+    close=commands.add_parser("record-unissued")
+    close.add_argument("owner",choices=OWNERS)
+    close.add_argument("game")
+    close.add_argument("category")
+    close.add_argument("procedure")
+    close.add_argument("status",choices=sorted(STATES))
+    close.add_argument("reason")
+    close.add_argument("evidence",nargs=3,metavar="REFERENCE",help="Immutable C revision, receipt path and SHA256")
     p.add_argument("--out",type=Path,default=REPORT)
     args=p.parse_args()
     if args.command=="intake-m3":
         print(json.dumps(m3_intake(args.proof_revision,args.run_id,args.github_run_body.read_bytes()),indent=2))
+        return
+    if args.command=="record-unissued":
+        receipt=record_unissued(args.owner,args.game,args.category,args.procedure,args.status,args.reason,
+                                args.evidence,args.out/"dispositions")
+        print(json.dumps(receipt,indent=2))
         return
     games=schedule(args.schedule)
     registry=nominees()
@@ -261,7 +333,7 @@ def main():
         writer=csv.DictWriter(buf,fieldnames=list(details[0]))
         writer.writeheader()
         writer.writerows(details)
-        (args.out/"EXPECTED.csv.gz").write_bytes(gzip.compress(buf.getvalue().encode(),mtime=0))
+        retain(args.out/"EXPECTED.csv.gz",gzip.compress(buf.getvalue().encode(),mtime=0))
 
 
 if __name__=="__main__":

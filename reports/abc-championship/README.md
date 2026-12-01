@@ -1,5 +1,7 @@
 # Common actual-prop championship v2
 
+The [December 1 weekly comparison](weekly-forecast-20261201/README.md) contains C’s verified-zero reproduction, the original Week 12 Website grades, the matched receptions and passing-TD policy results, and the Week 13–16 forecast deadlines and owner accounts.
+
 Current canonical category/product decisions: **[NFL-CATEGORY-DECISION-AND-RELEASE-01](../category-decision-release-01/README.md)**. Exact A-owned B/C timing joins are complete and received; all twelve decisions/source-week gaps and actual original-site bindings remain explicit. The common evaluator and production ownership are unchanged.
 
 Prior executed comparison: **[shared intake v3, exact-offer masks and supported2024/partialpooled panels](shared-intake-v3/README.md)**. A/B executable-protocol acknowledgements now received. Exact public offer masks/control counts are verified; private candidate values remain owner-local and common temporal parity is not established. Requestedall-categoryW1–8/historychampionship remains PARTIAL.

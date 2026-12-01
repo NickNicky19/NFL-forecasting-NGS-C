@@ -127,6 +127,208 @@
           "bias": -0.7817647058823531
         }
       },
+      "numerical_by_source": {
+        "rush_yd/PROVIDER_BASE": {
+          "issued": 140,
+          "ungradeable": 47,
+          "scores": {
+            "n": 93,
+            "MAE": 22.519032258064517,
+            "bias": -6.796021505376342,
+            "RMSE": 34.47949814706006
+          }
+        },
+        "rush_att/PROVIDER_BASE": {
+          "issued": 108,
+          "ungradeable": 40,
+          "scores": {
+            "n": 68,
+            "MAE": 4.0735294117647065,
+            "bias": -1.5202941176470592,
+            "RMSE": 5.502185661973206
+          }
+        },
+        "rec/PROVIDER_BASE": {
+          "issued": 387,
+          "ungradeable": 179,
+          "scores": {
+            "n": 208,
+            "MAE": 1.370048076923077,
+            "bias": -0.44149038461538453,
+            "RMSE": 1.763390664207845
+          }
+        },
+        "rec_yd/PROVIDER_BASE": {
+          "issued": 387,
+          "ungradeable": 181,
+          "scores": {
+            "n": 206,
+            "MAE": 18.960194174757284,
+            "bias": -6.75252427184466,
+            "RMSE": 27.032574937785526
+          }
+        },
+        "rush_rec_yd/PROVIDER_BASE": {
+          "issued": 219,
+          "ungradeable": 161,
+          "scores": {
+            "n": 58,
+            "MAE": 34.32362068965517,
+            "bias": -18.93706896551724,
+            "RMSE": 48.93893853745107
+          }
+        },
+        "pass_yd/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 4,
+          "scores": {
+            "n": 28,
+            "MAE": 52.480714285714285,
+            "bias": 3.2928571428571436,
+            "RMSE": 66.480766391491
+          }
+        },
+        "pass_td/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 12,
+          "scores": {
+            "n": 20,
+            "MAE": 0.5369999999999999,
+            "bias": 0.07099999999999997,
+            "RMSE": 0.718644557483044
+          }
+        },
+        "pass_cmp/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 4,
+          "scores": {
+            "n": 28,
+            "MAE": 4.890714285714287,
+            "bias": 1.2692857142857146,
+            "RMSE": 6.015693167517297
+          }
+        },
+        "pass_att/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 4,
+          "scores": {
+            "n": 28,
+            "MAE": 6.844999999999999,
+            "bias": 2.1135714285714284,
+            "RMSE": 8.379221324204297
+          }
+        },
+        "pass_int/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 15,
+          "scores": {
+            "n": 17,
+            "MAE": 0.8558823529411765,
+            "bias": -0.7817647058823529,
+            "RMSE": 1.0308905344980364
+          }
+        },
+        "rush_rec_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 22,
+          "ungradeable": 22,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "rec/HISTORY_FALLBACK_BASE": {
+          "issued": 56,
+          "ungradeable": 56,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "rec_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 56,
+          "ungradeable": 56,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "pass_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 19,
+          "ungradeable": 19,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "pass_cmp/HISTORY_FALLBACK_BASE": {
+          "issued": 19,
+          "ungradeable": 19,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "pass_att/HISTORY_FALLBACK_BASE": {
+          "issued": 21,
+          "ungradeable": 19,
+          "scores": {
+            "n": 2,
+            "MAE": 11.665,
+            "bias": -1.335,
+            "RMSE": 11.741143470718685
+          }
+        },
+        "pass_int/HISTORY_FALLBACK_BASE": {
+          "issued": 10,
+          "ungradeable": 10,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "rush_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 41,
+          "ungradeable": 37,
+          "scores": {
+            "n": 4,
+            "MAE": 13.690000000000001,
+            "bias": 3.6900000000000013,
+            "RMSE": 15.25178678057099
+          }
+        },
+        "rush_att/HISTORY_FALLBACK_BASE": {
+          "issued": 21,
+          "ungradeable": 20,
+          "scores": {
+            "n": 1,
+            "MAE": 3.539999999999999,
+            "bias": 3.539999999999999,
+            "RMSE": 3.539999999999999
+          }
+        },
+        "pass_td/HISTORY_FALLBACK_BASE": {
+          "issued": 11,
+          "ungradeable": 11,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        }
+      },
       "owner_grader_on_this_snapshot": {
         "season": 2026,
         "week": 12,
@@ -444,6 +646,208 @@
           "sum_signed_error": -13.799999999999999,
           "MAE": 0.8376470588235294,
           "bias": -0.8117647058823528
+        }
+      },
+      "numerical_by_source": {
+        "rush_yd/PROVIDER_BASE": {
+          "issued": 135,
+          "ungradeable": 42,
+          "scores": {
+            "n": 93,
+            "MAE": 21.56451612903226,
+            "bias": -5.17247311827957,
+            "RMSE": 33.564780600715885
+          }
+        },
+        "rush_att/PROVIDER_BASE": {
+          "issued": 103,
+          "ungradeable": 35,
+          "scores": {
+            "n": 68,
+            "MAE": 3.803235294117648,
+            "bias": -1.0370588235294118,
+            "RMSE": 5.162512783063507
+          }
+        },
+        "rec/PROVIDER_BASE": {
+          "issued": 383,
+          "ungradeable": 175,
+          "scores": {
+            "n": 208,
+            "MAE": 1.3439903846153844,
+            "bias": -0.44908653846153856,
+            "RMSE": 1.7449621166264724
+          }
+        },
+        "rec_yd/PROVIDER_BASE": {
+          "issued": 383,
+          "ungradeable": 177,
+          "scores": {
+            "n": 206,
+            "MAE": 18.904999999999998,
+            "bias": -6.824223300970874,
+            "RMSE": 26.960138743485004
+          }
+        },
+        "rush_rec_yd/PROVIDER_BASE": {
+          "issued": 214,
+          "ungradeable": 156,
+          "scores": {
+            "n": 58,
+            "MAE": 32.43689655172414,
+            "bias": -17.055862068965517,
+            "RMSE": 47.10084891979673
+          }
+        },
+        "pass_yd/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 3,
+          "scores": {
+            "n": 29,
+            "MAE": 49.70241379310345,
+            "bias": 1.4541379310344784,
+            "RMSE": 63.032660636344325
+          }
+        },
+        "pass_td/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 11,
+          "scores": {
+            "n": 21,
+            "MAE": 0.5057142857142858,
+            "bias": 0.0657142857142857,
+            "RMSE": 0.6991082755570706
+          }
+        },
+        "pass_cmp/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 3,
+          "scores": {
+            "n": 29,
+            "MAE": 4.978620689655172,
+            "bias": 1.2799999999999998,
+            "RMSE": 6.082730217307992
+          }
+        },
+        "pass_att/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 3,
+          "scores": {
+            "n": 29,
+            "MAE": 7.054482758620689,
+            "bias": 2.0599999999999996,
+            "RMSE": 8.479588474074385
+          }
+        },
+        "pass_int/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 15,
+          "scores": {
+            "n": 17,
+            "MAE": 0.8376470588235294,
+            "bias": -0.8117647058823529,
+            "RMSE": 1.0328088485518794
+          }
+        },
+        "rush_rec_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 25,
+          "ungradeable": 25,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "rec/HISTORY_FALLBACK_BASE": {
+          "issued": 60,
+          "ungradeable": 60,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "rec_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 60,
+          "ungradeable": 60,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "rush_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 44,
+          "ungradeable": 40,
+          "scores": {
+            "n": 4,
+            "MAE": 13.690000000000001,
+            "bias": 3.6900000000000013,
+            "RMSE": 15.25178678057099
+          }
+        },
+        "rush_att/HISTORY_FALLBACK_BASE": {
+          "issued": 24,
+          "ungradeable": 23,
+          "scores": {
+            "n": 1,
+            "MAE": 3.539999999999999,
+            "bias": 3.539999999999999,
+            "RMSE": 3.539999999999999
+          }
+        },
+        "pass_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 19,
+          "ungradeable": 19,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "pass_cmp/HISTORY_FALLBACK_BASE": {
+          "issued": 19,
+          "ungradeable": 19,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "pass_att/HISTORY_FALLBACK_BASE": {
+          "issued": 20,
+          "ungradeable": 19,
+          "scores": {
+            "n": 1,
+            "MAE": 10.33,
+            "bias": 10.33,
+            "RMSE": 10.33
+          }
+        },
+        "pass_int/HISTORY_FALLBACK_BASE": {
+          "issued": 10,
+          "ungradeable": 10,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "pass_td/HISTORY_FALLBACK_BASE": {
+          "issued": 12,
+          "ungradeable": 12,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
         }
       },
       "owner_grader_on_this_snapshot": {
