@@ -56,7 +56,10 @@ def website_admission(window, cohort):
     from urllib.parse import urlencode
 
     window.check(30, cohort.admitted_by)
-    site = load(window.work / 'ATTENDED_HANDOFF.json')['website']
+    owners = getattr(window, 'owner_routes', None)
+    if owners is None:
+        owners = load(window.work / 'ATTENDED_HANDOFF.json')
+    site = owners['website']
     comment_id = site.get('website_preissue_comment_id')
     if comment_id:
         endpoint = f'repos/{SITE}/issues/comments/{int(comment_id)}'
@@ -100,7 +103,7 @@ def website_admission(window, cohort):
             matches.append(dict(document, game=cohort.event['native_event_id'],
                                 owner_verification=dict(review, locator=locator, owner_wire_sha256=wire_hash)))
     if len(matches) != 1:
-        raise ValueError('One matching website preissue admission is required on the attended route')
+        raise ValueError('One matching website preissue admission is required on the registered route')
     return consume_registration(window, matches[0], cohort=cohort)
 
 
@@ -213,7 +216,9 @@ def restore(revision, destination):
         dest.mkdir(parents=True,mode=0o700)
     if dest.stat().st_mode & 0o077:
         raise ValueError('Recovery directory must be private')
-    manifest=json.loads(git_body(revision,REPORT+'RECOVERY_MANIFEST.json'))
+    successor_path = 'reports/abc-championship/weekly-forecast-20261201/PRODUCER_RECOVERY.json'
+    successor = subprocess.check_output(['git','ls-tree','--name-only',revision,'--',successor_path],cwd=ROOT).strip()
+    manifest=json.loads(git_body(revision,successor_path if successor else REPORT+'RECOVERY_MANIFEST.json'))
     receipt={'revision':revision,'controller':CONTROLLER,'closure':CLOSED,'reopened':[]}
     members=[(b,dest) for b in manifest['restore_files']]
     members.extend((b,dest/'current-producer') for b in manifest.get('producer_implementation',[]))

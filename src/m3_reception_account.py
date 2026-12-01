@@ -28,13 +28,18 @@ class RegisteredRun(Window):
                 state['run']!=self.cohort['run'] or state['product']!=binding['product'] or
                 state['terminal_UTC'] is not None or state['active_meter_start'] is None):
             raise ValueError('Matching open single-writer account unavailable')
-        attendance=load(self.work/'ATTENDED_HANDOFF.json')
-        require(set(attendance)=={'B','website'} and sha(canonical(attendance))==state['attendance_sha256'],
-                'Attended owner handoff required')
-        for owner in attendance.values():
-            path=(self.work/owner['wire_file']).resolve()
-            require(path.is_relative_to(self.work) and sha(path.read_bytes())==owner['wire_sha256'],
-                    'Attended owner bytes changed')
+        if binding.get('handoff', {}).get('mode') == 'PUBLISHED_OWNER_ROUTES_V1':
+            from m3_weekly_handoff import routes
+            self.owner_routes = routes(self.work, binding, state)
+        else:
+            attendance=load(self.work/'ATTENDED_HANDOFF.json')
+            require(set(attendance)=={'B','website'} and sha(canonical(attendance))==state['attendance_sha256'],
+                    'Attended owner handoff required')
+            for owner in attendance.values():
+                path=(self.work/owner['wire_file']).resolve()
+                require(path.is_relative_to(self.work) and sha(path.read_bytes())==owner['wire_sha256'],
+                        'Attended owner bytes changed')
+            self.owner_routes = attendance
         require(state['meter_boot_id']==Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
                 'Different meter epoch; preserve claims and reconcile')
         self.check(completion=True)
