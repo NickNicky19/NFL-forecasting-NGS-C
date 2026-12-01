@@ -14,10 +14,9 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT/"reports/abc-championship/weekly-forecast-20261201"
-SIM = ROOT/"reports/shared-game-sim-01"
+CURRENT = REPORT/"owner-binding-v2"
 REGISTRY = "COMMON-ASOF-T30-ISSUE-T15-v1"
 PRODUCT = "C-M3-v1.1::rec::M3-0::base::MEAN_POINT"
-CHICAGO = ZoneInfo("America/Chicago")
 NY = ZoneInfo("America/New_York")
 OWNERS = {"A":"NFL-forecasting","B":"NFL-forecasting-V2","C":"NFL-forecasting-NGS-C","Website":"nicks-expert-nfl-picks"}
 STATES = {"UNSUPPORTED","MISSING_SOURCE","STALE_INPUT","UNAVAILABLE_MODEL","INSUFFICIENT_AUTHORITY",
@@ -50,120 +49,89 @@ def write_json(path, obj):
     retain(path,(json.dumps(obj,indent=2,ensure_ascii=False)+"\n").encode())
 
 
-def schedule(native_schedule):
-    with gzip.open(ROOT/"sources/m3-reception-recovery-v1/weekly-origin-schedule.csv.gz","rt") as file:
-        registered = {r["game_id"]:r for r in csv.DictReader(file) if r["game_type"]=="REG"}
-    games = []
-    with native_schedule.open() as src:
-        for row in csv.DictReader(src):
-            if row["season"]!="2026" or row["game_type"]!="REG" or not 13<=int(row["week"])<=16:
+def check_schedule(path, origins):
+    """Check the first-game bindings without requiring a different week's source rows."""
+    thursdays = {o["game"]: o for o in origins if o["lane"] == "THURSDAY"}
+    seen = set()
+    with path.open() as source:
+        for row in csv.DictReader(source):
+            origin = thursdays.get(row["game_id"])
+            if origin is None:
                 continue
-            if any(row[k]!=registered[row["game_id"]][k] for k in ("gameday","gametime","week","home_team","away_team")) or not row["espn"].isdigit():
-                raise ValueError("Unbound scheduled event")
-            k=datetime.fromisoformat(row["gameday"]+"T"+row["gametime"]).replace(tzinfo=NY)
-            g=dict(season=2026,week=int(row["week"]),game=row["game_id"],native_event=row["espn"],
-                   away=row["away_team"],home=row["home_team"],kickoff_UTC=stamp(k),kickoff_Chicago=k.astimezone(CHICAGO).isoformat())
-            for name,minutes in (("prepare",60),("cutoff",30),("deadline",15),("maximum_M3_expiry",5)):
-                at=k-timedelta(minutes=minutes)
-                g[name+"_UTC"]=stamp(at)
-                g[name+"_Chicago"]=at.astimezone(CHICAGO).isoformat()
-            games.append(g)
-    if len({g["game"] for g in games})!=len(games) or len({g["native_event"] for g in games})!=len(games):
-        raise ValueError("Duplicate game binding")
-    games.sort(key=lambda g:(g["kickoff_UTC"],g["game"]))
-    for w in (13,14,15,16):
-        subset=[g for g in games if g["week"]==w]
-        for index,g in enumerate(subset):
-            g["panel"]="PRIMARY_FIRST_GAME" if index==0 else "SECONDARY_PRESPECIFIED_SLATE"
-        # At capture the current native schedule and strict prior-game set must still agree.
-        k=utc(subset[0]["kickoff_UTC"])
-        eligible=lambda t: {key for key,r in registered.items() if r["gametime"] and
-            datetime.fromisoformat(r["gameday"]+"T"+r["gametime"]).replace(tzinfo=NY)+timedelta(days=7)<t}
-        subset[0]["historical_training_query_sets_compatible_at_prep_cutoff"]=eligible(k)==eligible(k-timedelta(minutes=60))==eligible(k-timedelta(minutes=30))
-    return games
+            kickoff = datetime.fromisoformat(row["gameday"]+"T"+row["gametime"]).replace(tzinfo=NY)
+            if (row["game_id"] in seen or row["game_type"]!="REG" or int(row["season"])!=origin["season"]
+                    or int(row["week"])!=origin["week"] or row["espn"]!=origin["native_event"]
+                    or row["away_team"]!=origin["away"] or row["home_team"]!=origin["home"]
+                    or stamp(kickoff)!=origin["kickoff_UTC"]):
+                raise ValueError("Scheduled event differs from the registered origin")
+            seen.add(row["game_id"])
+    if seen!=thursdays.keys():
+        raise ValueError("Missing registered first game")
 
 
 def nominees():
-    files={"A":SIM/"execution-v1/intake/A_CANDIDATE_HANDOFF_V1.json","B":SIM/"execution-v1/intake/B_FROZEN_CANDIDATE_ROSTER_V3.json",
-           "C":SIM/"roster/C_SHORTLIST.json"}
-    sources={k:json.loads(v.read_bytes()) for k,v in files.items()}
-    cats=sources["C"]["categories"]
-    forward=json.loads((ROOT/"protocol/PROSPECTIVE_V4.json").read_bytes())
-    entries=[]
-    for cat in cats:
-        for owner in OWNERS:
-            row=dict(category=cat,owner=owner,reviewer="C" if owner=="B" else "B",
-                     decision="SHADOW" if owner!="Website" else "KEEP_INCUMBENT")
-            if owner=="Website":
-                product={"anytime_td":"inherited rush-or-rec event; count/td_chance alone insufficient",
-                         "nick-chart-ppr-v1":"exact nick-chart-ppr-v1; site fpts/provider PPR is a different endpoint"}.get(cat,"literal saved adj")
-                row.update(procedure="sleeper-matchup-classic-presence-strict-v2",product=product,challengers=[],
-                           params="ab10cbe2dd3e1d3dbd20fb6d54e45902a1e5cd6f:pull/build.py + pull/matchup.py + pull/scoring.py",
-                           source="stat-keys-presence-strict-v3; provider or qualified seasonal-history fallback",
-                           horizon="Actual native publish clock. New T30 cohort requires owner adoption and real source/issue clocks.",
-                           next="Website original issued board and proof. Bind versioned corrected successor only when actually released.")
-            else:
-                src=sources[owner]
-                arms=[x for x in src.get("candidates",src.get("entries",[])) if x["category"]==cat]
-                arm=arms[0]
-                ids=[x.get("procedure_id",x.get("candidate_id",x.get("id"))) for x in arms]
-                if owner=="A":
-                    prod=arm["selector"]["product"]
-                    row.update(params=arm["selector"],source=src["information_contract"]["A_shortlisted_inputs"],roles=arm["role_scope"],
-                               next="A binds current protected inputs/model, output and genuine native issue. Count A additionally needs its registered authorized upload connection.")
-                elif owner=="B":
-                    prod=arm["primary_output"]
-                    row.update(params=arm["exact_procedure_id"],source=arm["family_lineage"],history=arm["history"],policy=arm["frozen_decision_policy"],
-                               next="B provides current-origin context/model and original owner packet. C checks the permitted rows independently.")
-                else:
-                    prod="MEAN_POINT" if cat in ("rec","rec_yd") else ("EVENT_PROBABILITY" if cat=="anytime_td" else "LAW_DIRECTION")
-                    row.update(params=arm["bindings"],source=arm["information"],roles=arm["role_scope"],history=arm["history"],fallback=arm["fallback"],
-                               next="C exact current-origin model, query and actual time-bound source. For a law-grade require a real compatible offer.")
-                row.update(procedure=ids[0],product=prod,challengers=ids[1:2] if cat in ("rec","pass_td","pass_cmp") else [],
-                           frozen_owner_entry=files[owner].relative_to(ROOT).as_posix()+"#"+ids[0],
-                           horizon="Retain owner-native cutoff and training rule; primary comparison requires explicitly covered as-of T30 issuance.")
-            if cat=="rec" and owner=="C":
-                row.update(exact_delivery_product=PRODUCT,next="Fresh WR/TE seven-day/weekly-boundary design, successor ledger/account, native-status and Website preissue registry/catalog. Mean only.")
-            if owner=="C":
-                target="fpts" if cat=="nick-chart-ppr-v1" else cat
-                forward_id="C-FORWARD-P2-v4/"+target
-                original_id=row["procedure"]
-                row["historical_comparison_nominee"]=original_id
-                row["registered_forward"]={"id":forward_id,"native_arm":forward["primary"]["arms"][target],
-                    "policy_id":forward["id"],"history":forward["primary"]["history"],"family":forward["primary"]["family"],
-                    "update":forward["update_rule"]["refit"],"role_and_fallback":"protocol/PROSPECTIVE_V4.json; src/prospective_v4.py",
-                    "code_sha256":sha((ROOT/"src/prospective_v4.py").read_bytes())}
-                if cat!="rec":
-                    row.update(procedure=forward_id,product=("EVENT_PROBABILITY" if cat=="anytime_td" else "MEAN_POINT"),
-                               params=row["registered_forward"],source=forward["source_policy"],history=forward["primary"]["history"],
-                               fallback="Safe-model restored role/global prior with declared weight; retain per-row attribution.",
-                               challengers=[],frozen_owner_entry="protocol/PROSPECTIVE_V4.json#primary")
-                    row["separate_outputs"]=["mean","median/event","exact compatible probability if qualified","independently typed selection"]
-                else:
-                    row["challengers"]=[forward_id]
-            if cat=="anytime_td":
-                row["special_gate"]="Known positive rushing/receiving TD can resolve YES. A NO requires complete compatible components. Never invent an opposite offered side."
-            if cat=="nick-chart-ppr-v1":
-                row["special_gate"]="Exact inherited component weights and completeness; label independently available provider total separately. Real matching offers required for directions."
-            entries.append(row)
-    return dict(freeze="Original shortlists in original order; coordinator's finite reporting nominees. Feasibility and owner uptake are separate. No weekly reselection. Closed/research-only alternatives stay in their original records.",
-                source_SHA256={k:sha(v.read_bytes()) for k,v in files.items()},entries=entries)
+    """Owner-authored forward registrations indexed by C, independent of historical rank."""
+    return json.loads((CURRENT/"WEEKLY_ROSTER.json").read_bytes())
 
 
-def obligations(games, registry):
-    for game in games:
-        for r in registry["entries"]:
-            for procedure in [r["procedure"],*r["challengers"]]:
-                primary = procedure==r["procedure"]
-                yield dict(week=game["week"],game=game["game"],native_event=game["native_event"],panel=game["panel"],
-                           cutoff_UTC=game["cutoff_UTC"],deadline_UTC=game["deadline_UTC"],owner=r["owner"],category=r["category"],
-                           procedure=procedure,functional=r["product"] if primary else "OWN_FROZEN_PRODUCT_IN_SHORTLIST",
-                           role="PRIMARY_NOMINEE" if primary else "NAMED_CONDITIONAL_CHALLENGER",
-                           calendar_state="EXPECTED_BEFORE_DEADLINE",issued=0,graded=0,
-                           player_universe="Await owner source-bound eligible IDs before outcome; unavailable count is unknown until roster/source binding.",
-                           readiness=("Exact component/offer contract required" if r.get("special_gate") else
-                           "Owner native baseline runner observed; exact common capture pending" if r["owner"]=="Website" else
-                           "Owner account and current-origin model/source required"))
+def obligations(origins, registry, adoption):
+    """Expectations are origin-specific. Technical support and owner consent are distinct."""
+    for origin in origins:
+        accepted = adoption["owners_by_origin"][origin["id"]]
+        for entry in registry["entries"]:
+            owner = entry["owner"]
+            if origin["week"] > 14 and owner != "Website":
+                continue
+            products = [("PRIMARY_NOMINEE", entry["primary"])]
+            products += [("NAMED_CHALLENGER", p) for p in entry["challengers"]]
+            if entry.get("limited_experimental"):
+                products.append(("LIMITED_LABEL_SHADOW", entry["limited_experimental"]))
+            for role, product in products:
+                if product is None:
+                    state = "UNSUPPORTED"
+                elif role == "LIMITED_LABEL_SHADOW":
+                    state = role
+                elif origin["lane"] == "WEDNESDAY" and product["id"] == PRODUCT:
+                    state = "INCOMPATIBLE_NATIVE_HORIZON"
+                elif owner not in accepted and origin["week"] == 13 and ((origin["lane"] == "THURSDAY" and owner == "B")
+                                              or (origin["lane"] == "WEDNESDAY" and owner == "A")):
+                    state = "OWNER_SELECTED_DIFFERENT_ORIGIN"
+                elif owner not in accepted:
+                    state = "PROPOSED_ORIGIN_UNACKNOWLEDGED"
+                else:
+                    state = "OWNER_ADOPTED_PREDEADLINE"
+                yield dict(origin=origin["id"], lane=origin["lane"], week=origin["week"],
+                           game=origin["game"], native_event=origin["native_event"], owner=owner,
+                           category=entry["category"], role=role, procedure=product["id"] if product else "",
+                           functional=product["functional"] if product else "", state=state,
+                           cutoff_UTC=origin["cutoff_UTC"], deadline_UTC=origin["deadline_UTC"],
+                           player_cases=None, original_packet=None,
+                           coverage_basis="Owner product slot; eligible player count requires the actual predecision query.")
+
+
+def four_owner_adoption(origin, adoption, exchanges=None):
+    """Accept only explicit, intake-reviewed, immutable owner receipts before preparation."""
+    records = adoption.get("owners_by_origin", {}).get(origin["id"], {})
+    if set(records) != set(OWNERS):
+        return False
+    for owner, repo in OWNERS.items():
+        record = records[owner]
+        prefix = rf"https://github\.com/NickNicky19/{re.escape(repo)}/blob/[0-9a-f]{{40}}/[^?#]+"
+        url = record.get("url", "")
+        source_matches = bool(re.fullmatch(prefix, url))
+        if record.get("owner_exchange"):
+            # Cross-repository owner handoffs are archived in C's capture-time
+            # receipt. A changed live comment cannot amend a prior enrollment.
+            evidence = (exchanges or {}).get(record["owner_exchange"], {})
+            source_matches = (evidence.get("originating_owner") == owner and evidence.get("url") == url
+                              and evidence.get("author_association") == "OWNER" and
+                              sha(evidence.get("body", "").encode()) == record.get("sha256"))
+        if (record.get("origin") != origin["id"] or record.get("policy") != origin["policy"] or
+                not source_matches or
+                not re.fullmatch(r"[0-9a-f]{64}", record.get("sha256", "")) or
+                utc(record["received_UTC"]) > utc(origin["prepare_UTC"])):
+            return False
+    return True
 
 
 def timing(issue, server, latest_source, game, policy):
@@ -179,7 +147,7 @@ def timing(issue, server, latest_source, game, policy):
     return "PRIMARY_MATCHED_ELIGIBLE"
 
 
-def m3_origin_state(game, binding, run, proof, last_feature):
+def m3_origin_state(game, binding, run, proof, last_feature, adoption=None, exchanges=None):
     issued = utc(run["issued_UTC"])
     native = utc(run["native_source"]["observed_UTC"])
     expiry = utc(run["actual_expiry_UTC"])
@@ -192,25 +160,29 @@ def m3_origin_state(game, binding, run, proof, last_feature):
             return "NATIVE_ONLY"
         if utc(proof["completed_UTC"]) >= expiry:
             return "DELIVERY_FAILURE"
+        if not adoption or not four_owner_adoption(game, adoption, exchanges):
+            return "ONTIME_OWNER_SHADOW_PENDING_FOUR_OWNER_ADOPTION"
     return state
 
 
-def record_unissued(owner, game, category, procedure, status, reason, evidence, receipt_dir):
+def record_unissued(owner, game, category, procedure, status, reason, evidence, receipt_dir, origin=None):
     """Append a coordinator receipt backed by an already retained C or admitted peer disposition."""
     from m3_reception_producer import git_body
-    with gzip.open(REPORT/"EXPECTED.csv.gz","rt") as file:
+    with gzip.open(CURRENT/"EXPECTED.csv.gz","rt") as file:
         rows = [r for r in csv.DictReader(file) if
-                (r["owner"], r["game"], r["category"], r["procedure"]) == (owner, game, category, procedure)]
+                (r["owner"], r["game"], r["category"], r["procedure"]) == (owner, game, category, procedure)
+                and (origin is None or r["origin"] == origin)]
     if len(rows)!=1 or status not in STATES or not reason.strip():
         raise ValueError("Unknown slot, disposition or missing reason")
-    if status=="MISSED_DEADLINE" and datetime.now(timezone.utc)<=utc(rows[0]["deadline_UTC"]):
-        raise ValueError("Deadline has not passed")
+    if status == "MISSED_DEADLINE" and (rows[0]["state"] != "OWNER_ADOPTED_PREDEADLINE" or
+                                        datetime.now(timezone.utc) <= utc(rows[0]["deadline_UTC"])):
+        raise ValueError("No elapsed adopted deadline for this slot")
     revision, path, expected_hash = evidence
     if not re.fullmatch("[a-f0-9]{40}",revision) or not path.startswith(("reports/","prospective/receipts/")):
         raise ValueError("Use an immutable existing owner receipt admitted into C")
     if sha(git_body(revision,path))!=expected_hash:
         raise ValueError("Evidence digest differs")
-    slot={"owner":owner,"game":game,"category":category,"procedure":procedure}
+    slot={"origin":rows[0]["origin"],"owner":owner,"game":game,"category":category,"procedure":procedure}
     key=sha(json.dumps(slot,sort_keys=True).encode())
     # The failure pertains only to this declared origin. Native and late originals retain their own records.
     receipt=dict(slot=slot,status=status,reason=reason,recorded_by="C coordinator; original evidence retained",
@@ -231,8 +203,7 @@ def m3_intake(proof_revision, run_id, server_wire):
     commit=proof["capture_commit"]
     root=f"prospective/runs/{run_id}/"
     run=json.loads(git_body(commit,root+"RUN.json"))
-    game=next(g for g in json.loads((REPORT/"ORIGINS.json").read_bytes()) if g["game"]==run["event"]["game_id"])
-    if run["run"]!=run_id or proof["run"]!=run_id or run["product"]!=PRODUCT or str(run["event"]["native_event_id"])!=game["native_event"]:
+    if run["run"]!=run_id or proof["run"]!=run_id or run["product"]!=PRODUCT:
         raise ValueError("Unknown game or product")
     def reopened(binding, expected_name):
         if binding["path"]!=root+expected_name:
@@ -257,6 +228,31 @@ def m3_intake(proof_revision, run_id, server_wire):
         raise ValueError("Another workflow revision")
     # Read the immutable pre-existing opt-in at the capture revision; a score-time argument cannot grant it.
     index=json.loads(git_body(commit,"reports/abc-championship/EXPORT_INDEX.json"))
+    # Use the capture-time roster and owner agreement. A later receipt cannot promote a past native issue.
+    catalog=index.get("weekly_forecast_owner_binding_v2", {})
+    def captured_view(key):
+        obj=catalog[key]
+        payload=git_body(commit,obj["path"])
+        if sha(payload)!=obj["SHA256"]:
+            raise ValueError("Capture-time origin binding differs")
+        return json.loads(payload)
+    origins=captured_view("origins") if catalog else []
+    games=[g for g in origins if g.get("C_reserved_run")==run_id and g["game"]==run["event"]["game_id"]
+           and str(run["event"]["native_event_id"])==g["native_event"]]
+    if games:
+        if len(games)!=1:
+            raise ValueError("Multiple registered origins for this M3 run")
+        game=games[0]
+        adoption=captured_view("origin_adoptions")
+    else:
+        # Older and separately issued native originals keep their own event binding.
+        calendar=json.loads(git_body(commit,str((REPORT/"ORIGINS.json").relative_to(ROOT))))
+        native_games=[g for g in calendar if g["game"]==run["event"]["game_id"]
+                      and g["native_event"]==str(run["event"]["native_event_id"])]
+        if len(native_games)!=1:
+            raise ValueError("Unbound native game or event")
+        game=dict(native_games[0],id=run_id)
+        adoption=None
     pointer=index["focused_over_policy_v1"]["active_producer_registration"]
     registration=git_body(pointer["revision"],pointer["path"])
     if sha(registration)!=pointer["sha256"]:
@@ -283,8 +279,10 @@ def m3_intake(proof_revision, run_id, server_wire):
     if (native!=run["native"] or prior!=run["prior_only"] or native+prior!=len(rows) or
             any(not 0<=r["prior_mixture"]<=1 for r in rows)):
         raise ValueError("Original source attribution disagrees")
-    state=m3_origin_state(game,binding,run,proof,manifest["source_record_proposal"]["information_cutoff_utc"])
-    return dict(state=state,
+    exchanges = captured_view("sources").get("owner_exchange", {}) if adoption else None
+    state=m3_origin_state(game,binding,run,proof,manifest["source_record_proposal"]["information_cutoff_utc"],
+                          adoption,exchanges)
+    return dict(state=state,origin=game["id"],
                 game=game["game"],week=game["week"],owner="C",product=PRODUCT,issued=len(rows),graded=0,
                 native=run["native"],prior_only=run["prior_only"],source_coverage=run["coverage"],
                 late_native_observed_UTC=run["native_source"]["observed_UTC"],issued_UTC=run["issued_UTC"],
@@ -301,7 +299,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     commands=p.add_subparsers(dest="command",required=True)
     prepare=commands.add_parser("prepare")
-    prepare.add_argument("schedule",type=Path)
+    prepare.add_argument("schedule",type=Path,nargs="?",help="Optional current schedule to check against the registered Thursday games")
     check=commands.add_parser("intake-m3")
     check.add_argument("proof_revision")
     check.add_argument("run_id")
@@ -309,26 +307,30 @@ def main():
     close=commands.add_parser("record-unissued")
     close.add_argument("owner",choices=OWNERS)
     close.add_argument("game")
+    close.add_argument("--origin",help="Exact origin ID, required for ambiguous slate-level obligations")
     close.add_argument("category")
     close.add_argument("procedure")
     close.add_argument("status",choices=sorted(STATES))
     close.add_argument("reason")
     close.add_argument("evidence",nargs=3,metavar="REFERENCE",help="Immutable C revision, receipt path and SHA256")
-    p.add_argument("--out",type=Path,default=REPORT)
+    p.add_argument("--out",type=Path,default=CURRENT)
     args=p.parse_args()
     if args.command=="intake-m3":
         print(json.dumps(m3_intake(args.proof_revision,args.run_id,args.github_run_body.read_bytes()),indent=2))
         return
     if args.command=="record-unissued":
         receipt=record_unissued(args.owner,args.game,args.category,args.procedure,args.status,args.reason,
-                                args.evidence,args.out/"dispositions")
+                                args.evidence,args.out/"dispositions",args.origin)
         print(json.dumps(receipt,indent=2))
         return
-    games=schedule(args.schedule)
-    registry=nominees()
-    write_json(args.out/"WEEKLY_ROSTER.json",registry)
-    write_json(args.out/"ORIGINS.json",games)
-    details=list(obligations(games,registry))
+    origins=json.loads((CURRENT/"ORIGINS.json").read_bytes())
+    if args.schedule:
+        check_schedule(args.schedule,origins)
+    args.out.mkdir(parents=True,exist_ok=True)
+    for name in ("WEEKLY_ROSTER.json","ORIGINS.json","ORIGIN_ADOPTIONS.json"):
+        retain(args.out/name,(CURRENT/name).read_bytes())
+    adoption=json.loads((CURRENT/"ORIGIN_ADOPTIONS.json").read_bytes())
+    details=list(obligations(origins,nominees(),adoption))
     with io.StringIO(newline="") as buf:
         writer=csv.DictWriter(buf,fieldnames=list(details[0]))
         writer.writeheader()

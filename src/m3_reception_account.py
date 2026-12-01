@@ -66,6 +66,16 @@ def open_registered(work, binding):
             0<=prep["source_logical"]<=prep["source_wire"] and instant(prep["opened_UTC"])<=now,
             "Invalid preparation source or clock carry")
     routes(folder,binding,state)
+    # C's reviewed translation is bound to the actual Website owner's reopened
+    # receipt. Source/catalog approval of the current model still follows the fit.
+    website = binding["handoff"]["owners"]["website"]
+    consent = decision.get("website_predecessor_acceptance", {})
+    require(consent.get("disposition") == "ACCEPT_DISTINCT_SUCCESSOR" and
+            consent.get("predecessor_sha256") == previous["sha256"] and
+            consent.get("product") == binding["product"] and run in consent.get("runs", []) and
+            consent.get("owner_url") == website["immutable_owner_source"] and
+            consent.get("owner_sha256") == website["wire_sha256"],
+            "Website acceptance of this missing-ledger successor has not been bound")
     cpu=Decimal(str(prior[0]))+Decimal(str(state["startup_provision"]))+Decimal(cpu_counter()-meter)/1000000
     clock=Decimal(str(prior[1]))+Decimal(str((now-instant(wall["open"])).total_seconds()))
     limits=binding["worker"]

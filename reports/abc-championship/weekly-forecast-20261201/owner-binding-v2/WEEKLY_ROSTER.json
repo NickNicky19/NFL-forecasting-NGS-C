@@ -1,0 +1,1455 @@
+{
+  "schema": "C-OWNER-BOUND-WEEKLY-ROSTER-v2",
+  "weeks": [
+    13,
+    14
+  ],
+  "entries": [
+    {
+      "owner": "A",
+      "category": "pass_yd",
+      "primary": {
+        "id": "pass_yd__LEAF_CDF",
+        "functional": "point_median",
+        "family": "leaf_cdf_base",
+        "procedure_version": "82c7d2a748188a6f546639e15e34e35cf396143b9190d6b423734f3565258c04",
+        "model_sha256": "dffd0a2f82dd8f542177f666c0dc9f4a1c15942e885fd82eb25b6b1ee6b8a0b4",
+        "roles": [
+          "QB"
+        ],
+        "conditioning": "conditional on appearance; complete nonappearance probability unavailable",
+        "history": "Retain kickoff+7day reconstruction rule; actual observation clocks additionally bound future inputs",
+        "horizon": "Native seven-day assumed prior-game history availability; future query with actual current-source observations and genuine expiry; common-origin compatibility separately pinned",
+        "input_version": "cutoff-features-v2-audit-clockunit-20261105",
+        "update": "STATIC_FIT_REUSE_IF_CONTRACT_COMPATIBLE",
+        "fallback": "existing trained role/global prior; all offered rows; absent supported prior abstains"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/WEEKLY_ROSTER_V3.json",
+        "bytes": 66052,
+        "sha256": "aae0ac84b3e13f9887f4b6650bf28574683df06f006e7d8315806e4a79589558"
+      },
+      "lookup": "categories.pass_yd",
+      "unavailable_reason": null,
+      "accepted_native_clocks": "rawreceipts<=S<=featurepersistenceF<=issueI<=privatepersistenceP<declaredQ; immutable server<=Cdeadline; preserve actual expiry"
+    },
+    {
+      "owner": "B",
+      "category": "pass_yd",
+      "primary": {
+        "id": "B-SIM-pass_yd-D2_LEAF",
+        "functional": "MEAN_POINT",
+        "procedure_id": "v2-qualified-position-defense-information-wave-v1:D2:strict-current-inputs:known-target-time-v1",
+        "roles": [
+          "QB"
+        ],
+        "conditioning": "B-RETAINED-TARGET-3e90e5dffd10c3b4f0e5",
+        "history": "H-CURRENT",
+        "horizon": "v2-qualified-position-defense-information-wave-v1:D2:strict-current-inputs:known-target-time-v1::ORIGINAL_NATIVE_HORIZON",
+        "update": "Exact original weekly earlier-only policy; current origin model binding required.",
+        "fallback": "Exact original recipe prior/no-history fallback retained and separately attributed. Missing saved output is technical UNAVAILABLE, not intentional abstention and not automatic incumbent substitution.",
+        "admitted_fallback_ids": [],
+        "admitted_law_validator_hashes": [],
+        "model_state": "UNBOUND_CURRENT_ORIGIN_MODEL_OR_POLICY_COMPATIBLE_REUSE_NOT_PROVED"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/WEEKLY_ROSTER_V1.json",
+        "bytes": 46923,
+        "sha256": "c25040f46575029ef5c516d66acc291dde180285f4cdddbc067e3402075503c5"
+      },
+      "lookup": [
+        "B-SIM-pass_yd-D2_LEAF"
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "owner": "C",
+      "category": "pass_yd",
+      "primary": {
+        "id": "C-FORWARD-P2-v4/pass_yd",
+        "functional": "MEAN_POINT",
+        "arm": "E0_DEF",
+        "family": "P2_LEAF existing qualified C architecture reconstruction,32trees/depth8/minleaf30/seed1701/5%roleprior",
+        "conditioning": "Conditional on physical/statistical participation as in qualified training; not automatically bookmaker nonvoid or unconditional appearance probability",
+        "history": "2022 onward + actually observed verified completed current-season games",
+        "update": "On manual issuance when newly eligible completedlabels/source-corrections change trainingfeature/label/config hashes; otherwisereuse exact numeric model. No recurringrun",
+        "horizon": "FIRST_QUALIFIED_ON_DEMAND-v1",
+        "fallback": "protocol/PROSPECTIVE_V4.json; src/prospective_v4.py",
+        "code_sha256": "304cbd7a9b646d443d158ef732cc6535b186f3cf57e58e3f209741ef442d565e"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/39955f55b4eb4de2c74763b845330551a9af934b/protocol/PROSPECTIVE_V4.json",
+        "bytes": 9502,
+        "sha256": "ac1a5ab12026cf8dc1ecb69ab96434b07785c56edf0570b1fb442c5c2f6706cb"
+      },
+      "qualified_siblings": "Other functionals and laws retain their own eligibility. This nomination counts the stated product once.",
+      "limited_experimental": null,
+      "unavailable_reason": null
+    },
+    {
+      "owner": "Website",
+      "category": "pass_yd",
+      "primary": {
+        "id": "sleeper-matchup-classic-verified-history-v3",
+        "functional": "legacy_reference_point",
+        "horizon": "native original; Wednesday registered separately",
+        "conditioning": "exact current category/source contract; unknown is not zero",
+        "source": "verified-history-admission-v1-event-membership, real provider base or qualified-history fallback; anytime factor bypass",
+        "update": "existing native build; prior-week-only history; original actual execution_model retained",
+        "fallback": "actual native provider/history fallback attribution; no inferred base"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/verified-history-repair-v1/CATEGORY_PRODUCT_DECISIONS_V2.json",
+        "bytes": 17564,
+        "sha256": "84aae0c6b4a28b9f40ee86dcd079ede71b16f72a98225ccfe43ece54987552e8"
+      },
+      "lookup": "pass_yd",
+      "technical_successor": null,
+      "disposition": "KEEP_CURRENT_CORRECTED_BASELINE",
+      "unavailable_reason": null,
+      "previous_week13_early": "sleeper-matchup-classic-presence-strict-v2",
+      "thresholds": "Actual prior prices, timing, settlement, unknown and offered-side rules remain attached to each original.",
+      "current_output_binding": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/output/data/meta.json",
+        "bytes": 1860,
+        "sha256": "e881623f7776538f6a6850b4be48c0144041846bcb1cfd532c2e1bdb3d14a455"
+      }
+    },
+    {
+      "owner": "A",
+      "category": "pass_td",
+      "primary": {
+        "id": "pass_td__COUNT_A_MEAN",
+        "functional": "point_mean",
+        "family": "count_A",
+        "procedure_version": "f8607aa99a94c7c1c9ab5c89599e07eba9b15527749b092b225f368032881e83",
+        "model_sha256": "4d277e3e3986d712a86d9a55019e35f2e5b5c58d6f4f411af0a0abc65da1b62d",
+        "roles": [
+          "QB"
+        ],
+        "conditioning": "conditional on appearance; complete nonappearance probability unavailable",
+        "history": "Retain kickoff+7day reconstruction rule; actual observation clocks additionally bound future inputs",
+        "horizon": "Native seven-day assumed prior-game history availability; future query with actual current-source observations and genuine expiry; common-origin compatibility separately pinned",
+        "input_version": "cutoff-features-v2-audit-clockunit-20261105",
+        "update": "STATIC_FIT_REUSE_IF_CONTRACT_COMPATIBLE",
+        "fallback": "Native learned Poisson mean; exact existing correct_fallbacks prior correction once; missing compatible prior/incumbent component => unavailable, never invent fallback"
+      },
+      "challengers": [
+        {
+          "id": "pass_td__CATBOOST_MEDIUM",
+          "functional": "point_mean",
+          "family": "catboost_medium",
+          "procedure_version": "5b0be2edbbf34431088bb9165e89ac7188dd3d6a4c7be0b29030f5541ecdb3f2",
+          "model_sha256": "c154180b097cb7413fb745b06b1779ba9a842b277452066904b07593ad14e8d0",
+          "roles": [
+            "QB"
+          ],
+          "conditioning": "conditional on appearance; complete nonappearance probability unavailable",
+          "history": "Retain kickoff+7day reconstruction rule; actual observation clocks additionally bound future inputs",
+          "horizon": "Native seven-day assumed prior-game history availability; future query with actual current-source observations and genuine expiry; common-origin compatibility separately pinned",
+          "input_version": "cutoff-features-v2-audit-clockunit-20261105",
+          "update": "STATIC_FIT_REUSE_IF_CONTRACT_COMPATIBLE",
+          "fallback": "Exact retained role/global prior where supported; missing prior remains unavailable"
+        },
+        {
+          "id": "pass_td__LEAF_CDF",
+          "functional": "point_mean",
+          "family": "leaf_cdf_base",
+          "procedure_version": "82c7d2a748188a6f546639e15e34e35cf396143b9190d6b423734f3565258c04",
+          "model_sha256": "471dc5a0fcd04055d1a5b0600dbddbb2085e71f3b8608ac8a2164ff50886d5f1",
+          "roles": [
+            "QB"
+          ],
+          "conditioning": "conditional on appearance; complete nonappearance probability unavailable",
+          "history": "Retain kickoff+7day reconstruction rule; actual observation clocks additionally bound future inputs",
+          "horizon": "Native seven-day assumed prior-game history availability; future query with actual current-source observations and genuine expiry; common-origin compatibility separately pinned",
+          "input_version": "cutoff-features-v2-audit-clockunit-20261105",
+          "update": "STATIC_FIT_REUSE_IF_CONTRACT_COMPATIBLE",
+          "fallback": "existing trained role/global prior; all offered rows; absent supported prior abstains"
+        }
+      ],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/WEEKLY_ROSTER_V3.json",
+        "bytes": 66052,
+        "sha256": "aae0ac84b3e13f9887f4b6650bf28574683df06f006e7d8315806e4a79589558"
+      },
+      "lookup": "categories.pass_td",
+      "unavailable_reason": null,
+      "accepted_native_clocks": "rawreceipts<=S<=featurepersistenceF<=issueI<=privatepersistenceP<declaredQ; immutable server<=Cdeadline; preserve actual expiry"
+    },
+    {
+      "owner": "B",
+      "category": "pass_td",
+      "primary": {
+        "id": "B-SIM-pass_td-D2_LEAF",
+        "functional": "LOWER_MEDIAN_POINT",
+        "procedure_id": "v2-qualified-position-defense-information-wave-v1:D2:known-target-time-v1",
+        "roles": [
+          "QB"
+        ],
+        "conditioning": "B-RETAINED-TARGET-910d22b7850646804c70",
+        "history": "H-RECENT",
+        "horizon": "v2-qualified-position-defense-information-wave-v1:D2:known-target-time-v1::ORIGINAL_NATIVE_HORIZON",
+        "update": "Exact original weekly earlier-only policy; current origin model binding required.",
+        "fallback": "Exact original recipe prior/no-history fallback retained and separately attributed. Missing saved output is technical UNAVAILABLE, not intentional abstention and not automatic incumbent substitution.",
+        "admitted_fallback_ids": [],
+        "admitted_law_validator_hashes": [],
+        "model_state": "UNBOUND_CURRENT_ORIGIN_MODEL_OR_POLICY_COMPATIBLE_REUSE_NOT_PROVED"
+      },
+      "challengers": [
+        {
+          "id": "B-SIM-pass_td-HGB",
+          "functional": "MEAN_POINT",
+          "procedure_id": "hgb-direct-history-controls-v1:squared_error_mean:known-target-time-v1",
+          "roles": [
+            "QB"
+          ],
+          "conditioning": "B-RETAINED-TARGET-4fc0246b3484dbfd71a6",
+          "history": "H-MULTI",
+          "horizon": "hgb-direct-history-controls-v1:squared_error_mean:known-target-time-v1::ORIGINAL_NATIVE_HORIZON",
+          "update": "Exact original weekly earlier-only policy; current origin model binding required.",
+          "fallback": "Exact original recipe prior/no-history fallback retained and separately attributed. Missing saved output is technical UNAVAILABLE, not intentional abstention and not automatic incumbent substitution.",
+          "admitted_fallback_ids": [],
+          "admitted_law_validator_hashes": [],
+          "model_state": "UNBOUND_CURRENT_ORIGIN_MODEL_OR_POLICY_COMPATIBLE_REUSE_NOT_PROVED"
+        }
+      ],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/WEEKLY_ROSTER_V1.json",
+        "bytes": 46923,
+        "sha256": "c25040f46575029ef5c516d66acc291dde180285f4cdddbc067e3402075503c5"
+      },
+      "lookup": [
+        "B-SIM-pass_td-D2_LEAF",
+        "B-SIM-pass_td-HGB"
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "owner": "C",
+      "category": "pass_td",
+      "primary": {
+        "id": "C-FORWARD-P2-v4/pass_td",
+        "functional": "MEAN_POINT",
+        "arm": "E0_DEF",
+        "family": "P2_LEAF existing qualified C architecture reconstruction,32trees/depth8/minleaf30/seed1701/5%roleprior",
+        "conditioning": "Conditional on physical/statistical participation as in qualified training; not automatically bookmaker nonvoid or unconditional appearance probability",
+        "history": "2022 onward + actually observed verified completed current-season games",
+        "update": "On manual issuance when newly eligible completedlabels/source-corrections change trainingfeature/label/config hashes; otherwisereuse exact numeric model. No recurringrun",
+        "horizon": "FIRST_QUALIFIED_ON_DEMAND-v1",
+        "fallback": "protocol/PROSPECTIVE_V4.json; src/prospective_v4.py",
+        "code_sha256": "304cbd7a9b646d443d158ef732cc6535b186f3cf57e58e3f209741ef442d565e"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/39955f55b4eb4de2c74763b845330551a9af934b/protocol/PROSPECTIVE_V4.json",
+        "bytes": 9502,
+        "sha256": "ac1a5ab12026cf8dc1ecb69ab96434b07785c56edf0570b1fb442c5c2f6706cb"
+      },
+      "qualified_siblings": "Other functionals and laws retain their own eligibility. This nomination counts the stated product once.",
+      "limited_experimental": null,
+      "unavailable_reason": null
+    },
+    {
+      "owner": "Website",
+      "category": "pass_td",
+      "primary": {
+        "id": "sleeper-matchup-classic-verified-history-v3",
+        "functional": "legacy_reference_point",
+        "horizon": "native original; Wednesday registered separately",
+        "conditioning": "exact current category/source contract; unknown is not zero",
+        "source": "verified-history-admission-v1-event-membership, real provider base or qualified-history fallback; anytime factor bypass",
+        "update": "existing native build; prior-week-only history; original actual execution_model retained",
+        "fallback": "actual native provider/history fallback attribution; no inferred base"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/verified-history-repair-v1/CATEGORY_PRODUCT_DECISIONS_V2.json",
+        "bytes": 17564,
+        "sha256": "84aae0c6b4a28b9f40ee86dcd079ede71b16f72a98225ccfe43ece54987552e8"
+      },
+      "lookup": "pass_td",
+      "technical_successor": null,
+      "disposition": "KEEP_CURRENT_CORRECTED_BASELINE",
+      "unavailable_reason": null,
+      "previous_week13_early": "sleeper-matchup-classic-presence-strict-v2",
+      "thresholds": "Actual prior prices, timing, settlement, unknown and offered-side rules remain attached to each original.",
+      "current_output_binding": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/output/data/meta.json",
+        "bytes": 1860,
+        "sha256": "e881623f7776538f6a6850b4be48c0144041846bcb1cfd532c2e1bdb3d14a455"
+      }
+    },
+    {
+      "owner": "A",
+      "category": "pass_cmp",
+      "primary": {
+        "id": "pass_cmp__LEAF_CDF",
+        "functional": "point_mean",
+        "family": "leaf_cdf_base",
+        "procedure_version": "82c7d2a748188a6f546639e15e34e35cf396143b9190d6b423734f3565258c04",
+        "model_sha256": "0dc368d6f8890ed37049af28381b338af32734aa3a271d8ac657db2f0f351ce3",
+        "roles": [
+          "QB"
+        ],
+        "conditioning": "conditional on appearance; complete nonappearance probability unavailable",
+        "history": "Retain kickoff+7day reconstruction rule; actual observation clocks additionally bound future inputs",
+        "horizon": "Native seven-day assumed prior-game history availability; future query with actual current-source observations and genuine expiry; common-origin compatibility separately pinned",
+        "input_version": "cutoff-features-v2-audit-clockunit-20261105",
+        "update": "STATIC_FIT_REUSE_IF_CONTRACT_COMPATIBLE",
+        "fallback": "existing trained role/global prior; all offered rows; absent supported prior abstains"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/WEEKLY_ROSTER_V3.json",
+        "bytes": 66052,
+        "sha256": "aae0ac84b3e13f9887f4b6650bf28574683df06f006e7d8315806e4a79589558"
+      },
+      "lookup": "categories.pass_cmp",
+      "unavailable_reason": null,
+      "accepted_native_clocks": "rawreceipts<=S<=featurepersistenceF<=issueI<=privatepersistenceP<declaredQ; immutable server<=Cdeadline; preserve actual expiry"
+    },
+    {
+      "owner": "B",
+      "category": "pass_cmp",
+      "primary": {
+        "id": "B-SIM-pass_cmp-R3_FTN_LEAF",
+        "functional": "COUNT_LAW",
+        "procedure_id": "B-FTN-BALL-QUALITY-COMPLETION-v1:B2",
+        "roles": [
+          "QB"
+        ],
+        "conditioning": "B-RETAINED-TARGET-31ddf0e309e153db5663",
+        "history": "H-RECENT previousseason+earliercurrentlabels;expanding2022features",
+        "horizon": "B-FTN-BALL-QUALITY-COMPLETION-v1:B2::ORIGINAL_NATIVE_HORIZON",
+        "update": "Exact original weekly earlier-only policy; current origin model binding required.",
+        "fallback": "Exact original recipe prior/no-history fallback retained and separately attributed. Missing saved output is technical UNAVAILABLE, not intentional abstention and not automatic incumbent substitution.",
+        "admitted_fallback_ids": [],
+        "admitted_law_validator_hashes": [],
+        "model_state": "UNBOUND_CURRENT_ORIGIN_MODEL_OR_POLICY_COMPATIBLE_REUSE_NOT_PROVED"
+      },
+      "challengers": [
+        {
+          "id": "B-SIM-pass_cmp-DIRECT_GLM",
+          "functional": "COUNT_LAW",
+          "procedure_id": "v2-distribution-controls-reconstruction-v2:regularized_glm_law:strict-current-inputs:weekly-kickoff-retrospective-extension-v1",
+          "roles": [
+            "QB"
+          ],
+          "conditioning": "B-RETAINED-TARGET-cca453bc9712e1e479c0",
+          "history": "H-CURRENT-STRICT;source-compatibleupdatearms separatelytyped",
+          "horizon": "v2-distribution-controls-reconstruction-v2:regularized_glm_law:strict-current-inputs:weekly-kickoff-retrospective-extension-v1::ORIGINAL_NATIVE_HORIZON",
+          "update": "Exact original weekly earlier-only policy; current origin model binding required.",
+          "fallback": "Exact original recipe prior/no-history fallback retained and separately attributed. Missing saved output is technical UNAVAILABLE, not intentional abstention and not automatic incumbent substitution.",
+          "admitted_fallback_ids": [],
+          "admitted_law_validator_hashes": [],
+          "model_state": "UNBOUND_CURRENT_ORIGIN_MODEL_OR_POLICY_COMPATIBLE_REUSE_NOT_PROVED"
+        }
+      ],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/WEEKLY_ROSTER_V1.json",
+        "bytes": 46923,
+        "sha256": "c25040f46575029ef5c516d66acc291dde180285f4cdddbc067e3402075503c5"
+      },
+      "lookup": [
+        "B-SIM-pass_cmp-R3_FTN_LEAF",
+        "B-SIM-pass_cmp-DIRECT_GLM"
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "owner": "C",
+      "category": "pass_cmp",
+      "primary": {
+        "id": "C-FORWARD-P2-v4/pass_cmp",
+        "functional": "MEAN_POINT",
+        "arm": "E0_ENV",
+        "family": "P2_LEAF existing qualified C architecture reconstruction,32trees/depth8/minleaf30/seed1701/5%roleprior",
+        "conditioning": "Conditional on physical/statistical participation as in qualified training; not automatically bookmaker nonvoid or unconditional appearance probability",
+        "history": "2022 onward + actually observed verified completed current-season games",
+        "update": "On manual issuance when newly eligible completedlabels/source-corrections change trainingfeature/label/config hashes; otherwisereuse exact numeric model. No recurringrun",
+        "horizon": "FIRST_QUALIFIED_ON_DEMAND-v1",
+        "fallback": "protocol/PROSPECTIVE_V4.json; src/prospective_v4.py",
+        "code_sha256": "304cbd7a9b646d443d158ef732cc6535b186f3cf57e58e3f209741ef442d565e"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/39955f55b4eb4de2c74763b845330551a9af934b/protocol/PROSPECTIVE_V4.json",
+        "bytes": 9502,
+        "sha256": "ac1a5ab12026cf8dc1ecb69ab96434b07785c56edf0570b1fb442c5c2f6706cb"
+      },
+      "qualified_siblings": "Other functionals and laws retain their own eligibility. This nomination counts the stated product once.",
+      "limited_experimental": null,
+      "unavailable_reason": null
+    },
+    {
+      "owner": "Website",
+      "category": "pass_cmp",
+      "primary": {
+        "id": "sleeper-matchup-classic-verified-history-v3",
+        "functional": "legacy_reference_point",
+        "horizon": "native original; Wednesday registered separately",
+        "conditioning": "exact current category/source contract; unknown is not zero",
+        "source": "verified-history-admission-v1-event-membership, real provider base or qualified-history fallback; anytime factor bypass",
+        "update": "existing native build; prior-week-only history; original actual execution_model retained",
+        "fallback": "actual native provider/history fallback attribution; no inferred base"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/verified-history-repair-v1/CATEGORY_PRODUCT_DECISIONS_V2.json",
+        "bytes": 17564,
+        "sha256": "84aae0c6b4a28b9f40ee86dcd079ede71b16f72a98225ccfe43ece54987552e8"
+      },
+      "lookup": "pass_cmp",
+      "technical_successor": null,
+      "disposition": "KEEP_CURRENT_CORRECTED_BASELINE",
+      "unavailable_reason": null,
+      "previous_week13_early": "sleeper-matchup-classic-presence-strict-v2",
+      "thresholds": "Actual prior prices, timing, settlement, unknown and offered-side rules remain attached to each original.",
+      "current_output_binding": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/output/data/meta.json",
+        "bytes": 1860,
+        "sha256": "e881623f7776538f6a6850b4be48c0144041846bcb1cfd532c2e1bdb3d14a455"
+      }
+    },
+    {
+      "owner": "A",
+      "category": "pass_att",
+      "primary": {
+        "id": "pass_att__LEAF_CDF",
+        "functional": "point_mean",
+        "family": "leaf_cdf_base",
+        "procedure_version": "82c7d2a748188a6f546639e15e34e35cf396143b9190d6b423734f3565258c04",
+        "model_sha256": "2609f3c2461e155058655b82b63bc824d1955c7ce2268007189e0a7a48eab9c6",
+        "roles": [
+          "QB"
+        ],
+        "conditioning": "conditional on appearance; complete nonappearance probability unavailable",
+        "history": "Retain kickoff+7day reconstruction rule; actual observation clocks additionally bound future inputs",
+        "horizon": "Native seven-day assumed prior-game history availability; future query with actual current-source observations and genuine expiry; common-origin compatibility separately pinned",
+        "input_version": "cutoff-features-v2-audit-clockunit-20261105",
+        "update": "STATIC_FIT_REUSE_IF_CONTRACT_COMPATIBLE",
+        "fallback": "existing trained role/global prior; all offered rows; absent supported prior abstains"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/WEEKLY_ROSTER_V3.json",
+        "bytes": 66052,
+        "sha256": "aae0ac84b3e13f9887f4b6650bf28574683df06f006e7d8315806e4a79589558"
+      },
+      "lookup": "categories.pass_att",
+      "unavailable_reason": null,
+      "accepted_native_clocks": "rawreceipts<=S<=featurepersistenceF<=issueI<=privatepersistenceP<declaredQ; immutable server<=Cdeadline; preserve actual expiry"
+    },
+    {
+      "owner": "B",
+      "category": "pass_att",
+      "primary": {
+        "id": "B-SIM-pass_att-C02_LEAF",
+        "functional": "LOWER_MEDIAN_POINT",
+        "procedure_id": "v2-c02-explicit-lag-block-removal-leaf-cdf-v1:strict-current-inputs:known-target-time-v1",
+        "roles": [
+          "QB"
+        ],
+        "conditioning": "B-RETAINED-TARGET-5bb7b2331993ebd404e6",
+        "history": "H-CURRENT",
+        "horizon": "v2-c02-explicit-lag-block-removal-leaf-cdf-v1:strict-current-inputs:known-target-time-v1::ORIGINAL_NATIVE_HORIZON",
+        "update": "Exact original weekly earlier-only policy; current origin model binding required.",
+        "fallback": "Exact original recipe prior/no-history fallback retained and separately attributed. Missing saved output is technical UNAVAILABLE, not intentional abstention and not automatic incumbent substitution.",
+        "admitted_fallback_ids": [],
+        "admitted_law_validator_hashes": [],
+        "model_state": "UNBOUND_CURRENT_ORIGIN_MODEL_OR_POLICY_COMPATIBLE_REUSE_NOT_PROVED"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/WEEKLY_ROSTER_V1.json",
+        "bytes": 46923,
+        "sha256": "c25040f46575029ef5c516d66acc291dde180285f4cdddbc067e3402075503c5"
+      },
+      "lookup": [
+        "B-SIM-pass_att-C02_LEAF"
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "owner": "C",
+      "category": "pass_att",
+      "primary": {
+        "id": "C-FORWARD-P2-v4/pass_att",
+        "functional": "MEAN_POINT",
+        "arm": "E0_ENV",
+        "family": "P2_LEAF existing qualified C architecture reconstruction,32trees/depth8/minleaf30/seed1701/5%roleprior",
+        "conditioning": "Conditional on physical/statistical participation as in qualified training; not automatically bookmaker nonvoid or unconditional appearance probability",
+        "history": "2022 onward + actually observed verified completed current-season games",
+        "update": "On manual issuance when newly eligible completedlabels/source-corrections change trainingfeature/label/config hashes; otherwisereuse exact numeric model. No recurringrun",
+        "horizon": "FIRST_QUALIFIED_ON_DEMAND-v1",
+        "fallback": "protocol/PROSPECTIVE_V4.json; src/prospective_v4.py",
+        "code_sha256": "304cbd7a9b646d443d158ef732cc6535b186f3cf57e58e3f209741ef442d565e"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/39955f55b4eb4de2c74763b845330551a9af934b/protocol/PROSPECTIVE_V4.json",
+        "bytes": 9502,
+        "sha256": "ac1a5ab12026cf8dc1ecb69ab96434b07785c56edf0570b1fb442c5c2f6706cb"
+      },
+      "qualified_siblings": "Other functionals and laws retain their own eligibility. This nomination counts the stated product once.",
+      "limited_experimental": null,
+      "unavailable_reason": null
+    },
+    {
+      "owner": "Website",
+      "category": "pass_att",
+      "primary": {
+        "id": "sleeper-matchup-classic-verified-history-v3",
+        "functional": "legacy_reference_point",
+        "horizon": "native original; Wednesday registered separately",
+        "conditioning": "exact current category/source contract; unknown is not zero",
+        "source": "verified-history-admission-v1-event-membership, real provider base or qualified-history fallback; anytime factor bypass",
+        "update": "existing native build; prior-week-only history; original actual execution_model retained",
+        "fallback": "actual native provider/history fallback attribution; no inferred base"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/verified-history-repair-v1/CATEGORY_PRODUCT_DECISIONS_V2.json",
+        "bytes": 17564,
+        "sha256": "84aae0c6b4a28b9f40ee86dcd079ede71b16f72a98225ccfe43ece54987552e8"
+      },
+      "lookup": "pass_att",
+      "technical_successor": null,
+      "disposition": "KEEP_CURRENT_CORRECTED_BASELINE",
+      "unavailable_reason": null,
+      "previous_week13_early": "sleeper-matchup-classic-presence-strict-v2",
+      "thresholds": "Actual prior prices, timing, settlement, unknown and offered-side rules remain attached to each original.",
+      "current_output_binding": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/output/data/meta.json",
+        "bytes": 1860,
+        "sha256": "e881623f7776538f6a6850b4be48c0144041846bcb1cfd532c2e1bdb3d14a455"
+      }
+    },
+    {
+      "owner": "A",
+      "category": "pass_int",
+      "primary": {
+        "id": "pass_int__LEAF_CDF",
+        "functional": "point_mean",
+        "family": "leaf_cdf_base",
+        "procedure_version": "82c7d2a748188a6f546639e15e34e35cf396143b9190d6b423734f3565258c04",
+        "model_sha256": "3d8436e467c77531a7928eb788caba2231d82b518517453b53cc13e99f4bae47",
+        "roles": [
+          "QB"
+        ],
+        "conditioning": "conditional on appearance; complete nonappearance probability unavailable",
+        "history": "Retain kickoff+7day reconstruction rule; actual observation clocks additionally bound future inputs",
+        "horizon": "Native seven-day assumed prior-game history availability; future query with actual current-source observations and genuine expiry; common-origin compatibility separately pinned",
+        "input_version": "cutoff-features-v2-audit-clockunit-20261105",
+        "update": "STATIC_FIT_REUSE_IF_CONTRACT_COMPATIBLE",
+        "fallback": "existing trained role/global prior; all offered rows; absent supported prior abstains"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/WEEKLY_ROSTER_V3.json",
+        "bytes": 66052,
+        "sha256": "aae0ac84b3e13f9887f4b6650bf28574683df06f006e7d8315806e4a79589558"
+      },
+      "lookup": "categories.pass_int",
+      "unavailable_reason": null,
+      "accepted_native_clocks": "rawreceipts<=S<=featurepersistenceF<=issueI<=privatepersistenceP<declaredQ; immutable server<=Cdeadline; preserve actual expiry"
+    },
+    {
+      "owner": "B",
+      "category": "pass_int",
+      "primary": {
+        "id": "B-SIM-pass_int-C02_LEAF",
+        "functional": "LOWER_MEDIAN_POINT",
+        "procedure_id": "v2-c02-explicit-lag-block-removal-leaf-cdf-v1:known-target-time-v1",
+        "roles": [
+          "QB"
+        ],
+        "conditioning": "B-RETAINED-TARGET-7f437e45698ee03abe70",
+        "history": "H-CURRENT",
+        "horizon": "v2-c02-explicit-lag-block-removal-leaf-cdf-v1:known-target-time-v1::ORIGINAL_NATIVE_HORIZON",
+        "update": "Exact original weekly earlier-only policy; current origin model binding required.",
+        "fallback": "Exact original recipe prior/no-history fallback retained and separately attributed. Missing saved output is technical UNAVAILABLE, not intentional abstention and not automatic incumbent substitution.",
+        "admitted_fallback_ids": [],
+        "admitted_law_validator_hashes": [],
+        "model_state": "UNBOUND_CURRENT_ORIGIN_MODEL_OR_POLICY_COMPATIBLE_REUSE_NOT_PROVED"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/WEEKLY_ROSTER_V1.json",
+        "bytes": 46923,
+        "sha256": "c25040f46575029ef5c516d66acc291dde180285f4cdddbc067e3402075503c5"
+      },
+      "lookup": [
+        "B-SIM-pass_int-C02_LEAF"
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "owner": "C",
+      "category": "pass_int",
+      "primary": {
+        "id": "C-FORWARD-P2-v4/pass_int",
+        "functional": "MEAN_POINT",
+        "arm": "E0_ENV",
+        "family": "P2_LEAF existing qualified C architecture reconstruction,32trees/depth8/minleaf30/seed1701/5%roleprior",
+        "conditioning": "Conditional on physical/statistical participation as in qualified training; not automatically bookmaker nonvoid or unconditional appearance probability",
+        "history": "2022 onward + actually observed verified completed current-season games",
+        "update": "On manual issuance when newly eligible completedlabels/source-corrections change trainingfeature/label/config hashes; otherwisereuse exact numeric model. No recurringrun",
+        "horizon": "FIRST_QUALIFIED_ON_DEMAND-v1",
+        "fallback": "protocol/PROSPECTIVE_V4.json; src/prospective_v4.py",
+        "code_sha256": "304cbd7a9b646d443d158ef732cc6535b186f3cf57e58e3f209741ef442d565e"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/39955f55b4eb4de2c74763b845330551a9af934b/protocol/PROSPECTIVE_V4.json",
+        "bytes": 9502,
+        "sha256": "ac1a5ab12026cf8dc1ecb69ab96434b07785c56edf0570b1fb442c5c2f6706cb"
+      },
+      "qualified_siblings": "Other functionals and laws retain their own eligibility. This nomination counts the stated product once.",
+      "limited_experimental": null,
+      "unavailable_reason": null
+    },
+    {
+      "owner": "Website",
+      "category": "pass_int",
+      "primary": {
+        "id": "sleeper-matchup-classic-verified-history-v3",
+        "functional": "legacy_reference_point",
+        "horizon": "native original; Wednesday registered separately",
+        "conditioning": "exact current category/source contract; unknown is not zero",
+        "source": "verified-history-admission-v1-event-membership, real provider base or qualified-history fallback; anytime factor bypass",
+        "update": "existing native build; prior-week-only history; original actual execution_model retained",
+        "fallback": "actual native provider/history fallback attribution; no inferred base"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/verified-history-repair-v1/CATEGORY_PRODUCT_DECISIONS_V2.json",
+        "bytes": 17564,
+        "sha256": "84aae0c6b4a28b9f40ee86dcd079ede71b16f72a98225ccfe43ece54987552e8"
+      },
+      "lookup": "pass_int",
+      "technical_successor": null,
+      "disposition": "KEEP_CURRENT_CORRECTED_BASELINE",
+      "unavailable_reason": null,
+      "previous_week13_early": "sleeper-matchup-classic-presence-strict-v2",
+      "thresholds": "Actual prior prices, timing, settlement, unknown and offered-side rules remain attached to each original.",
+      "current_output_binding": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/output/data/meta.json",
+        "bytes": 1860,
+        "sha256": "e881623f7776538f6a6850b4be48c0144041846bcb1cfd532c2e1bdb3d14a455"
+      }
+    },
+    {
+      "owner": "A",
+      "category": "rush_yd",
+      "primary": {
+        "id": "rush_yd__LEAF_CDF",
+        "functional": "point_median",
+        "family": "leaf_cdf_base",
+        "procedure_version": "82c7d2a748188a6f546639e15e34e35cf396143b9190d6b423734f3565258c04",
+        "model_sha256": "3ccae17979c67319de20bc2ce31c69c54740564c2cf5b02a7f3d1fa4e553ff24",
+        "roles": [
+          "QB",
+          "RB",
+          "FB",
+          "WR",
+          "TE"
+        ],
+        "conditioning": "conditional on appearance; complete nonappearance probability unavailable",
+        "history": "Retain kickoff+7day reconstruction rule; actual observation clocks additionally bound future inputs",
+        "horizon": "Native seven-day assumed prior-game history availability; future query with actual current-source observations and genuine expiry; common-origin compatibility separately pinned",
+        "input_version": "cutoff-features-v2-audit-clockunit-20261105",
+        "update": "STATIC_FIT_REUSE_IF_CONTRACT_COMPATIBLE",
+        "fallback": "existing trained role/global prior; all offered rows; absent supported prior abstains"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/WEEKLY_ROSTER_V3.json",
+        "bytes": 66052,
+        "sha256": "aae0ac84b3e13f9887f4b6650bf28574683df06f006e7d8315806e4a79589558"
+      },
+      "lookup": "categories.rush_yd",
+      "unavailable_reason": null,
+      "accepted_native_clocks": "rawreceipts<=S<=featurepersistenceF<=issueI<=privatepersistenceP<declaredQ; immutable server<=Cdeadline; preserve actual expiry"
+    },
+    {
+      "owner": "B",
+      "category": "rush_yd",
+      "primary": {
+        "id": "B-SIM01-9e315e876799c2e77d",
+        "functional": "ABSOLUTE_LOSS_POINT",
+        "procedure_id": "hgb-direct-history-controls-v1:absolute_error_point:known-target-time-v1",
+        "roles": [
+          "QB",
+          "RB"
+        ],
+        "conditioning": "B-RETAINED-TARGET-d4ec30d4a85ca35d9e0a",
+        "history": "H-MULTI",
+        "horizon": "hgb-direct-history-controls-v1:absolute_error_point:known-target-time-v1::ORIGINAL_NATIVE_HORIZON",
+        "update": "Bound source procedure exact origin policy; preserve registered H-CURRENT/H-RECENT/H-MULTI and strict/common feature-memory distinctions.",
+        "fallback": "Exact bound procedure prior/role/global fallback; selected-subset contribution unknown where original source omitted it. Do not relabel all aslearned.",
+        "admitted_fallback_ids": [],
+        "admitted_law_validator_hashes": [],
+        "model_state": "UNBOUND_CURRENT_ORIGIN_MODEL_OR_POLICY_COMPATIBLE_REUSE_NOT_PROVED"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/WEEKLY_ROSTER_V1.json",
+        "bytes": 46923,
+        "sha256": "c25040f46575029ef5c516d66acc291dde180285f4cdddbc067e3402075503c5"
+      },
+      "lookup": [
+        "B-SIM01-9e315e876799c2e77d"
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "owner": "C",
+      "category": "rush_yd",
+      "primary": {
+        "id": "C-FORWARD-P2-v4/rush_yd",
+        "functional": "MEAN_POINT",
+        "arm": "E0_OP",
+        "family": "P2_LEAF existing qualified C architecture reconstruction,32trees/depth8/minleaf30/seed1701/5%roleprior",
+        "conditioning": "Conditional on physical/statistical participation as in qualified training; not automatically bookmaker nonvoid or unconditional appearance probability",
+        "history": "2022 onward + actually observed verified completed current-season games",
+        "update": "On manual issuance when newly eligible completedlabels/source-corrections change trainingfeature/label/config hashes; otherwisereuse exact numeric model. No recurringrun",
+        "horizon": "FIRST_QUALIFIED_ON_DEMAND-v1",
+        "fallback": "protocol/PROSPECTIVE_V4.json; src/prospective_v4.py",
+        "code_sha256": "304cbd7a9b646d443d158ef732cc6535b186f3cf57e58e3f209741ef442d565e"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/39955f55b4eb4de2c74763b845330551a9af934b/protocol/PROSPECTIVE_V4.json",
+        "bytes": 9502,
+        "sha256": "ac1a5ab12026cf8dc1ecb69ab96434b07785c56edf0570b1fb442c5c2f6706cb"
+      },
+      "qualified_siblings": "Other functionals and laws retain their own eligibility. This nomination counts the stated product once.",
+      "limited_experimental": null,
+      "unavailable_reason": null
+    },
+    {
+      "owner": "Website",
+      "category": "rush_yd",
+      "primary": {
+        "id": "sleeper-matchup-classic-verified-history-v3",
+        "functional": "legacy_reference_point",
+        "horizon": "native original; Wednesday registered separately",
+        "conditioning": "exact current category/source contract; unknown is not zero",
+        "source": "verified-history-admission-v1-event-membership, real provider base or qualified-history fallback; anytime factor bypass",
+        "update": "existing native build; prior-week-only history; original actual execution_model retained",
+        "fallback": "actual native provider/history fallback attribution; no inferred base"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/verified-history-repair-v1/CATEGORY_PRODUCT_DECISIONS_V2.json",
+        "bytes": 17564,
+        "sha256": "84aae0c6b4a28b9f40ee86dcd079ede71b16f72a98225ccfe43ece54987552e8"
+      },
+      "lookup": "rush_yd",
+      "technical_successor": null,
+      "disposition": "KEEP_CURRENT_CORRECTED_BASELINE",
+      "unavailable_reason": null,
+      "previous_week13_early": "sleeper-matchup-classic-presence-strict-v2",
+      "thresholds": "Actual prior prices, timing, settlement, unknown and offered-side rules remain attached to each original.",
+      "current_output_binding": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/output/data/meta.json",
+        "bytes": 1860,
+        "sha256": "e881623f7776538f6a6850b4be48c0144041846bcb1cfd532c2e1bdb3d14a455"
+      }
+    },
+    {
+      "owner": "A",
+      "category": "rush_att",
+      "primary": {
+        "id": "rush_att__LEAF_CDF",
+        "functional": "point_mean",
+        "family": "leaf_cdf_base",
+        "procedure_version": "82c7d2a748188a6f546639e15e34e35cf396143b9190d6b423734f3565258c04",
+        "model_sha256": "7ad62239d3918217d2910600156f3fd7e5b788e082621dabefdaeb705ad16ab0",
+        "roles": [
+          "QB",
+          "RB",
+          "FB",
+          "WR",
+          "TE"
+        ],
+        "conditioning": "conditional on appearance; complete nonappearance probability unavailable",
+        "history": "Retain kickoff+7day reconstruction rule; actual observation clocks additionally bound future inputs",
+        "horizon": "Native seven-day assumed prior-game history availability; future query with actual current-source observations and genuine expiry; common-origin compatibility separately pinned",
+        "input_version": "cutoff-features-v2-audit-clockunit-20261105",
+        "update": "STATIC_FIT_REUSE_IF_CONTRACT_COMPATIBLE",
+        "fallback": "existing trained role/global prior; all offered rows; absent supported prior abstains"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/WEEKLY_ROSTER_V3.json",
+        "bytes": 66052,
+        "sha256": "aae0ac84b3e13f9887f4b6650bf28574683df06f006e7d8315806e4a79589558"
+      },
+      "lookup": "categories.rush_att",
+      "unavailable_reason": null,
+      "accepted_native_clocks": "rawreceipts<=S<=featurepersistenceF<=issueI<=privatepersistenceP<declaredQ; immutable server<=Cdeadline; preserve actual expiry"
+    },
+    {
+      "owner": "B",
+      "category": "rush_att",
+      "primary": {
+        "id": "B-SIM01-6bac0483d2935fa2c3",
+        "functional": "LOWER_MEDIAN_POINT",
+        "procedure_id": "v2-qualified-position-defense-information-wave-v1:D2:known-target-time-v1",
+        "roles": [
+          "QB",
+          "RB"
+        ],
+        "conditioning": "B-RETAINED-TARGET-ae4762f3d750a4a359ff",
+        "history": "H-CURRENT",
+        "horizon": "v2-qualified-position-defense-information-wave-v1:D2:known-target-time-v1::ORIGINAL_NATIVE_HORIZON",
+        "update": "Bound source procedure exact origin policy; preserve registered H-CURRENT/H-RECENT/H-MULTI and strict/common feature-memory distinctions.",
+        "fallback": "Exact bound procedure prior/role/global fallback; selected-subset contribution unknown where original source omitted it. Do not relabel all aslearned.",
+        "admitted_fallback_ids": [],
+        "admitted_law_validator_hashes": [],
+        "model_state": "UNBOUND_CURRENT_ORIGIN_MODEL_OR_POLICY_COMPATIBLE_REUSE_NOT_PROVED"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/WEEKLY_ROSTER_V1.json",
+        "bytes": 46923,
+        "sha256": "c25040f46575029ef5c516d66acc291dde180285f4cdddbc067e3402075503c5"
+      },
+      "lookup": [
+        "B-SIM01-6bac0483d2935fa2c3"
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "owner": "C",
+      "category": "rush_att",
+      "primary": {
+        "id": "C-FORWARD-P2-v4/rush_att",
+        "functional": "MEAN_POINT",
+        "arm": "E0_OP",
+        "family": "P2_LEAF existing qualified C architecture reconstruction,32trees/depth8/minleaf30/seed1701/5%roleprior",
+        "conditioning": "Conditional on physical/statistical participation as in qualified training; not automatically bookmaker nonvoid or unconditional appearance probability",
+        "history": "2022 onward + actually observed verified completed current-season games",
+        "update": "On manual issuance when newly eligible completedlabels/source-corrections change trainingfeature/label/config hashes; otherwisereuse exact numeric model. No recurringrun",
+        "horizon": "FIRST_QUALIFIED_ON_DEMAND-v1",
+        "fallback": "protocol/PROSPECTIVE_V4.json; src/prospective_v4.py",
+        "code_sha256": "304cbd7a9b646d443d158ef732cc6535b186f3cf57e58e3f209741ef442d565e"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/39955f55b4eb4de2c74763b845330551a9af934b/protocol/PROSPECTIVE_V4.json",
+        "bytes": 9502,
+        "sha256": "ac1a5ab12026cf8dc1ecb69ab96434b07785c56edf0570b1fb442c5c2f6706cb"
+      },
+      "qualified_siblings": "Other functionals and laws retain their own eligibility. This nomination counts the stated product once.",
+      "limited_experimental": null,
+      "unavailable_reason": null
+    },
+    {
+      "owner": "Website",
+      "category": "rush_att",
+      "primary": {
+        "id": "sleeper-matchup-classic-verified-history-v3",
+        "functional": "legacy_reference_point",
+        "horizon": "native original; Wednesday registered separately",
+        "conditioning": "exact current category/source contract; unknown is not zero",
+        "source": "verified-history-admission-v1-event-membership, real provider base or qualified-history fallback; anytime factor bypass",
+        "update": "existing native build; prior-week-only history; original actual execution_model retained",
+        "fallback": "actual native provider/history fallback attribution; no inferred base"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/verified-history-repair-v1/CATEGORY_PRODUCT_DECISIONS_V2.json",
+        "bytes": 17564,
+        "sha256": "84aae0c6b4a28b9f40ee86dcd079ede71b16f72a98225ccfe43ece54987552e8"
+      },
+      "lookup": "rush_att",
+      "technical_successor": null,
+      "disposition": "KEEP_CURRENT_CORRECTED_BASELINE",
+      "unavailable_reason": null,
+      "previous_week13_early": "sleeper-matchup-classic-presence-strict-v2",
+      "thresholds": "Actual prior prices, timing, settlement, unknown and offered-side rules remain attached to each original.",
+      "current_output_binding": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/output/data/meta.json",
+        "bytes": 1860,
+        "sha256": "e881623f7776538f6a6850b4be48c0144041846bcb1cfd532c2e1bdb3d14a455"
+      }
+    },
+    {
+      "owner": "A",
+      "category": "rec",
+      "primary": {
+        "id": "rec__LEAF_CDF",
+        "functional": "point_mean",
+        "family": "leaf_cdf_base",
+        "procedure_version": "82c7d2a748188a6f546639e15e34e35cf396143b9190d6b423734f3565258c04",
+        "model_sha256": "8465955423f642def6e6a691872250746eb01a31f31aee10893db87bdccb1a15",
+        "roles": [
+          "QB",
+          "RB",
+          "FB",
+          "WR",
+          "TE"
+        ],
+        "conditioning": "conditional on appearance; complete nonappearance probability unavailable",
+        "history": "Retain kickoff+7day reconstruction rule; actual observation clocks additionally bound future inputs",
+        "horizon": "Native seven-day assumed prior-game history availability; future query with actual current-source observations and genuine expiry; common-origin compatibility separately pinned",
+        "input_version": "cutoff-features-v2-audit-clockunit-20261105",
+        "update": "STATIC_FIT_REUSE_IF_CONTRACT_COMPATIBLE",
+        "fallback": "existing trained role/global prior; all offered rows; absent supported prior abstains"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/WEEKLY_ROSTER_V3.json",
+        "bytes": 66052,
+        "sha256": "aae0ac84b3e13f9887f4b6650bf28574683df06f006e7d8315806e4a79589558"
+      },
+      "lookup": "categories.rec",
+      "unavailable_reason": null,
+      "accepted_native_clocks": "rawreceipts<=S<=featurepersistenceF<=issueI<=privatepersistenceP<declaredQ; immutable server<=Cdeadline; preserve actual expiry"
+    },
+    {
+      "owner": "B",
+      "category": "rec",
+      "primary": {
+        "id": "B-SIM01-2d9fb1d864929a32c4",
+        "functional": "MEAN_POINT",
+        "procedure_id": "v2-qualified-position-defense-information-wave-v1:D2:known-target-time-v1",
+        "roles": [
+          "RB",
+          "WR",
+          "TE"
+        ],
+        "conditioning": "B-RETAINED-TARGET-c525295e36180c3147bf",
+        "history": "H-MULTI",
+        "horizon": "v2-qualified-position-defense-information-wave-v1:D2:known-target-time-v1::ORIGINAL_NATIVE_HORIZON",
+        "update": "Bound source procedure exact origin policy; preserve registered H-CURRENT/H-RECENT/H-MULTI and strict/common feature-memory distinctions.",
+        "fallback": "Exact bound procedure prior/role/global fallback; selected-subset contribution unknown where original source omitted it. Do not relabel all aslearned.",
+        "admitted_fallback_ids": [],
+        "admitted_law_validator_hashes": [],
+        "model_state": "UNBOUND_CURRENT_ORIGIN_MODEL_OR_POLICY_COMPATIBLE_REUSE_NOT_PROVED"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/WEEKLY_ROSTER_V1.json",
+        "bytes": 46923,
+        "sha256": "c25040f46575029ef5c516d66acc291dde180285f4cdddbc067e3402075503c5"
+      },
+      "lookup": [
+        "B-SIM01-2d9fb1d864929a32c4"
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "owner": "C",
+      "category": "rec",
+      "primary": {
+        "id": "C-M3-v1.1::rec::M3-0::base::MEAN_POINT",
+        "functional": "MEAN_POINT",
+        "roles": "Qualified WR/TE only per exact M3 historical typed handoff; no inferred RB or roster-complete applicability",
+        "history": "Fixed registered H-MULTI earlier-year/earlier-game training, train-only preprocessing; kickoff+7d strict prior-admission reconstruction; stat-row-conditioned population. Exact code/configuration retained.",
+        "conditioning": "WR/TE observed statistical appearance",
+        "fallback": "Per row explicit fallback flag; preserve original role-appropriate prior mixture and unavailable state. No absence->zero, invented incumbent replacement or event Under.",
+        "horizon": "weekly-boundary, seven-day prior; late native status and genuine producer expiry",
+        "runner": "src/m3_reception_producer.py"
+      },
+      "challengers": [
+        {
+          "id": "C-FORWARD-P2-v4/rec",
+          "functional": "MEAN_POINT",
+          "arm": "E0_ENV",
+          "family": "P2_LEAF existing qualified C architecture reconstruction,32trees/depth8/minleaf30/seed1701/5%roleprior",
+          "conditioning": "Conditional on physical/statistical participation as in qualified training; not automatically bookmaker nonvoid or unconditional appearance probability",
+          "history": "2022 onward + actually observed verified completed current-season games",
+          "update": "On manual issuance when newly eligible completedlabels/source-corrections change trainingfeature/label/config hashes; otherwisereuse exact numeric model. No recurringrun",
+          "horizon": "FIRST_QUALIFIED_ON_DEMAND-v1",
+          "fallback": "protocol/PROSPECTIVE_V4.json; src/prospective_v4.py",
+          "code_sha256": "304cbd7a9b646d443d158ef732cc6535b186f3cf57e58e3f209741ef442d565e"
+        }
+      ],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/39955f55b4eb4de2c74763b845330551a9af934b/reports/targeted-accuracy-w1w9-01/M3/HISTORICAL_TYPED_HANDOFF.json",
+        "bytes": 3812,
+        "sha256": "e3c3f55d4dc29de8d1ed5a133437d691992df8edd97b4dd928f25e13a62e6e7c"
+      },
+      "qualified_siblings": "Other functionals and laws retain their own eligibility. This nomination counts the stated product once.",
+      "limited_experimental": null,
+      "unavailable_reason": null
+    },
+    {
+      "owner": "Website",
+      "category": "rec",
+      "primary": {
+        "id": "sleeper-matchup-classic-verified-history-v3",
+        "functional": "legacy_reference_point",
+        "horizon": "native original; Wednesday registered separately",
+        "conditioning": "exact current category/source contract; unknown is not zero",
+        "source": "verified-history-admission-v1-event-membership, real provider base or qualified-history fallback; anytime factor bypass",
+        "update": "existing native build; prior-week-only history; original actual execution_model retained",
+        "fallback": "actual native provider/history fallback attribution; no inferred base"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/verified-history-repair-v1/CATEGORY_PRODUCT_DECISIONS_V2.json",
+        "bytes": 17564,
+        "sha256": "84aae0c6b4a28b9f40ee86dcd079ede71b16f72a98225ccfe43ece54987552e8"
+      },
+      "lookup": "rec",
+      "technical_successor": null,
+      "disposition": "KEEP_CURRENT_CORRECTED_BASELINE",
+      "unavailable_reason": null,
+      "previous_week13_early": "sleeper-matchup-classic-presence-strict-v2",
+      "thresholds": "Actual prior prices, timing, settlement, unknown and offered-side rules remain attached to each original.",
+      "current_output_binding": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/output/data/meta.json",
+        "bytes": 1860,
+        "sha256": "e881623f7776538f6a6850b4be48c0144041846bcb1cfd532c2e1bdb3d14a455"
+      }
+    },
+    {
+      "owner": "A",
+      "category": "rec_yd",
+      "primary": {
+        "id": "rec_yd__LEAF_CDF",
+        "functional": "point_median",
+        "family": "leaf_cdf_base",
+        "procedure_version": "82c7d2a748188a6f546639e15e34e35cf396143b9190d6b423734f3565258c04",
+        "model_sha256": "9afc353d862b2c961e804ea4171941423241c9170e624fce2d295f3bbf6ab9d6",
+        "roles": [
+          "QB",
+          "RB",
+          "FB",
+          "WR",
+          "TE"
+        ],
+        "conditioning": "conditional on appearance; complete nonappearance probability unavailable",
+        "history": "Retain kickoff+7day reconstruction rule; actual observation clocks additionally bound future inputs",
+        "horizon": "Native seven-day assumed prior-game history availability; future query with actual current-source observations and genuine expiry; common-origin compatibility separately pinned",
+        "input_version": "cutoff-features-v2-audit-clockunit-20261105",
+        "update": "STATIC_FIT_REUSE_IF_CONTRACT_COMPATIBLE",
+        "fallback": "existing trained role/global prior; all offered rows; absent supported prior abstains"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/WEEKLY_ROSTER_V3.json",
+        "bytes": 66052,
+        "sha256": "aae0ac84b3e13f9887f4b6650bf28574683df06f006e7d8315806e4a79589558"
+      },
+      "lookup": "categories.rec_yd",
+      "unavailable_reason": null,
+      "accepted_native_clocks": "rawreceipts<=S<=featurepersistenceF<=issueI<=privatepersistenceP<declaredQ; immutable server<=Cdeadline; preserve actual expiry"
+    },
+    {
+      "owner": "B",
+      "category": "rec_yd",
+      "primary": {
+        "id": "B-SIM01-42da71d8bb5df4f101",
+        "functional": "LOWER_MEDIAN_POINT",
+        "procedure_id": "empirical-player-history-control-v1:known-target-time-v1",
+        "roles": [
+          "RB",
+          "WR",
+          "TE"
+        ],
+        "conditioning": "B-RETAINED-TARGET-f738ca4d39544fa0fd9b",
+        "history": "H-RECENT",
+        "horizon": "empirical-player-history-control-v1:known-target-time-v1::ORIGINAL_NATIVE_HORIZON",
+        "update": "Bound source procedure exact origin policy; preserve registered H-CURRENT/H-RECENT/H-MULTI and strict/common feature-memory distinctions.",
+        "fallback": "Exact bound procedure prior/role/global fallback; selected-subset contribution unknown where original source omitted it. Do not relabel all aslearned.",
+        "admitted_fallback_ids": [],
+        "admitted_law_validator_hashes": [],
+        "model_state": "UNBOUND_CURRENT_ORIGIN_MODEL_OR_POLICY_COMPATIBLE_REUSE_NOT_PROVED"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/WEEKLY_ROSTER_V1.json",
+        "bytes": 46923,
+        "sha256": "c25040f46575029ef5c516d66acc291dde180285f4cdddbc067e3402075503c5"
+      },
+      "lookup": [
+        "B-SIM01-42da71d8bb5df4f101"
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "owner": "C",
+      "category": "rec_yd",
+      "primary": {
+        "id": "C-FORWARD-P2-v4/rec_yd",
+        "functional": "MEAN_POINT",
+        "arm": "E0_DEF",
+        "family": "P2_LEAF existing qualified C architecture reconstruction,32trees/depth8/minleaf30/seed1701/5%roleprior",
+        "conditioning": "Conditional on physical/statistical participation as in qualified training; not automatically bookmaker nonvoid or unconditional appearance probability",
+        "history": "2022 onward + actually observed verified completed current-season games",
+        "update": "On manual issuance when newly eligible completedlabels/source-corrections change trainingfeature/label/config hashes; otherwisereuse exact numeric model. No recurringrun",
+        "horizon": "FIRST_QUALIFIED_ON_DEMAND-v1",
+        "fallback": "protocol/PROSPECTIVE_V4.json; src/prospective_v4.py",
+        "code_sha256": "304cbd7a9b646d443d158ef732cc6535b186f3cf57e58e3f209741ef442d565e"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/39955f55b4eb4de2c74763b845330551a9af934b/protocol/PROSPECTIVE_V4.json",
+        "bytes": 9502,
+        "sha256": "ac1a5ab12026cf8dc1ecb69ab96434b07785c56edf0570b1fb442c5c2f6706cb"
+      },
+      "qualified_siblings": "Other functionals and laws retain their own eligibility. This nomination counts the stated product once.",
+      "limited_experimental": null,
+      "unavailable_reason": null
+    },
+    {
+      "owner": "Website",
+      "category": "rec_yd",
+      "primary": {
+        "id": "sleeper-matchup-classic-verified-history-v3",
+        "functional": "legacy_reference_point",
+        "horizon": "native original; Wednesday registered separately",
+        "conditioning": "exact current category/source contract; unknown is not zero",
+        "source": "verified-history-admission-v1-event-membership, real provider base or qualified-history fallback; anytime factor bypass",
+        "update": "existing native build; prior-week-only history; original actual execution_model retained",
+        "fallback": "actual native provider/history fallback attribution; no inferred base"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/verified-history-repair-v1/CATEGORY_PRODUCT_DECISIONS_V2.json",
+        "bytes": 17564,
+        "sha256": "84aae0c6b4a28b9f40ee86dcd079ede71b16f72a98225ccfe43ece54987552e8"
+      },
+      "lookup": "rec_yd",
+      "technical_successor": null,
+      "disposition": "KEEP_CURRENT_CORRECTED_BASELINE",
+      "unavailable_reason": null,
+      "previous_week13_early": "sleeper-matchup-classic-presence-strict-v2",
+      "thresholds": "Actual prior prices, timing, settlement, unknown and offered-side rules remain attached to each original.",
+      "current_output_binding": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/output/data/meta.json",
+        "bytes": 1860,
+        "sha256": "e881623f7776538f6a6850b4be48c0144041846bcb1cfd532c2e1bdb3d14a455"
+      }
+    },
+    {
+      "owner": "A",
+      "category": "rush_rec_yd",
+      "primary": {
+        "id": "rush_rec_yd__LEAF_CDF",
+        "functional": "point_median",
+        "family": "leaf_cdf_base",
+        "procedure_version": "82c7d2a748188a6f546639e15e34e35cf396143b9190d6b423734f3565258c04",
+        "model_sha256": "14d9781edf4d54b7bd668e75e0c790cae018b182b52f75e420128da88ac13459",
+        "roles": [
+          "QB",
+          "RB",
+          "FB",
+          "WR",
+          "TE"
+        ],
+        "conditioning": "conditional on appearance; complete nonappearance probability unavailable",
+        "history": "Retain kickoff+7day reconstruction rule; actual observation clocks additionally bound future inputs",
+        "horizon": "Native seven-day assumed prior-game history availability; future query with actual current-source observations and genuine expiry; common-origin compatibility separately pinned",
+        "input_version": "cutoff-features-v2-audit-clockunit-20261105",
+        "update": "STATIC_FIT_REUSE_IF_CONTRACT_COMPATIBLE",
+        "fallback": "existing trained role/global prior; all offered rows; absent supported prior abstains"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/WEEKLY_ROSTER_V3.json",
+        "bytes": 66052,
+        "sha256": "aae0ac84b3e13f9887f4b6650bf28574683df06f006e7d8315806e4a79589558"
+      },
+      "lookup": "categories.rush_rec_yd",
+      "unavailable_reason": null,
+      "accepted_native_clocks": "rawreceipts<=S<=featurepersistenceF<=issueI<=privatepersistenceP<declaredQ; immutable server<=Cdeadline; preserve actual expiry"
+    },
+    {
+      "owner": "B",
+      "category": "rush_rec_yd",
+      "primary": {
+        "id": "B-SIM01-2e4ee2f3e48fa5acd5",
+        "functional": "LOWER_MEDIAN_POINT",
+        "procedure_id": "v2-c02-explicit-lag-block-removal-leaf-cdf-v1:strict-current-inputs:known-target-time-v1",
+        "roles": [
+          "RB",
+          "WR",
+          "TE"
+        ],
+        "conditioning": "B-RETAINED-TARGET-7ff36c1a03438f3d178e",
+        "history": "H-CURRENT-STRICT",
+        "horizon": "v2-c02-explicit-lag-block-removal-leaf-cdf-v1:strict-current-inputs:known-target-time-v1::ORIGINAL_NATIVE_HORIZON",
+        "update": "Bound source procedure exact origin policy; preserve registered H-CURRENT/H-RECENT/H-MULTI and strict/common feature-memory distinctions.",
+        "fallback": "Exact bound procedure prior/role/global fallback; selected-subset contribution unknown where original source omitted it. Do not relabel all aslearned.",
+        "admitted_fallback_ids": [],
+        "admitted_law_validator_hashes": [],
+        "model_state": "UNBOUND_CURRENT_ORIGIN_MODEL_OR_POLICY_COMPATIBLE_REUSE_NOT_PROVED"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/WEEKLY_ROSTER_V1.json",
+        "bytes": 46923,
+        "sha256": "c25040f46575029ef5c516d66acc291dde180285f4cdddbc067e3402075503c5"
+      },
+      "lookup": [
+        "B-SIM01-2e4ee2f3e48fa5acd5"
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "owner": "C",
+      "category": "rush_rec_yd",
+      "primary": {
+        "id": "C-FORWARD-P2-v4/rush_rec_yd",
+        "functional": "MEAN_POINT",
+        "arm": "E0_DEF",
+        "family": "P2_LEAF existing qualified C architecture reconstruction,32trees/depth8/minleaf30/seed1701/5%roleprior",
+        "conditioning": "Conditional on physical/statistical participation as in qualified training; not automatically bookmaker nonvoid or unconditional appearance probability",
+        "history": "2022 onward + actually observed verified completed current-season games",
+        "update": "On manual issuance when newly eligible completedlabels/source-corrections change trainingfeature/label/config hashes; otherwisereuse exact numeric model. No recurringrun",
+        "horizon": "FIRST_QUALIFIED_ON_DEMAND-v1",
+        "fallback": "protocol/PROSPECTIVE_V4.json; src/prospective_v4.py",
+        "code_sha256": "304cbd7a9b646d443d158ef732cc6535b186f3cf57e58e3f209741ef442d565e"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/39955f55b4eb4de2c74763b845330551a9af934b/protocol/PROSPECTIVE_V4.json",
+        "bytes": 9502,
+        "sha256": "ac1a5ab12026cf8dc1ecb69ab96434b07785c56edf0570b1fb442c5c2f6706cb"
+      },
+      "qualified_siblings": "Other functionals and laws retain their own eligibility. This nomination counts the stated product once.",
+      "limited_experimental": null,
+      "unavailable_reason": null
+    },
+    {
+      "owner": "Website",
+      "category": "rush_rec_yd",
+      "primary": {
+        "id": "sleeper-matchup-classic-verified-history-v3",
+        "functional": "legacy_reference_point",
+        "horizon": "native original; Wednesday registered separately",
+        "conditioning": "exact current category/source contract; unknown is not zero",
+        "source": "verified-history-admission-v1-event-membership, real provider base or qualified-history fallback; anytime factor bypass",
+        "update": "existing native build; prior-week-only history; original actual execution_model retained",
+        "fallback": "actual native provider/history fallback attribution; no inferred base"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/verified-history-repair-v1/CATEGORY_PRODUCT_DECISIONS_V2.json",
+        "bytes": 17564,
+        "sha256": "84aae0c6b4a28b9f40ee86dcd079ede71b16f72a98225ccfe43ece54987552e8"
+      },
+      "lookup": "rush_rec_yd",
+      "technical_successor": null,
+      "disposition": "KEEP_CURRENT_CORRECTED_BASELINE",
+      "unavailable_reason": null,
+      "previous_week13_early": "sleeper-matchup-classic-presence-strict-v2",
+      "thresholds": "Actual prior prices, timing, settlement, unknown and offered-side rules remain attached to each original.",
+      "current_output_binding": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/output/data/meta.json",
+        "bytes": 1860,
+        "sha256": "e881623f7776538f6a6850b4be48c0144041846bcb1cfd532c2e1bdb3d14a455"
+      }
+    },
+    {
+      "owner": "A",
+      "category": "anytime_td",
+      "primary": {
+        "id": "anytime_td__LEAF_CDF",
+        "functional": "binary_probability",
+        "family": "leaf_cdf_base",
+        "procedure_version": "82c7d2a748188a6f546639e15e34e35cf396143b9190d6b423734f3565258c04",
+        "model_sha256": "59ff99d89549a9d53e1b70b2fdebefa2562f8e9e31c6a2b67290995c6ad0e173",
+        "roles": [
+          "RB",
+          "WR",
+          "TE"
+        ],
+        "conditioning": "conditional on appearance; complete nonappearance probability unavailable",
+        "history": "Retain kickoff+7day reconstruction rule; actual observation clocks additionally bound future inputs",
+        "horizon": "Native seven-day assumed prior-game history availability; future query with actual current-source observations and genuine expiry; common-origin compatibility separately pinned",
+        "input_version": "cutoff-features-v2-audit-clockunit-20261105",
+        "update": "STATIC_FIT_REUSE_IF_CONTRACT_COMPATIBLE",
+        "fallback": "existing trained role/global prior; all offered rows; absent supported prior abstains"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/WEEKLY_ROSTER_V3.json",
+        "bytes": 66052,
+        "sha256": "aae0ac84b3e13f9887f4b6650bf28574683df06f006e7d8315806e4a79589558"
+      },
+      "lookup": "categories.anytime_td",
+      "unavailable_reason": null,
+      "accepted_native_clocks": "rawreceipts<=S<=featurepersistenceF<=issueI<=privatepersistenceP<declaredQ; immutable server<=Cdeadline; preserve actual expiry"
+    },
+    {
+      "owner": "B",
+      "category": "anytime_td",
+      "primary": {
+        "id": "B-SIM01-7c0f4afad04b58e53f",
+        "functional": "EVENT_PROBABILITY",
+        "procedure_id": "hgb-direct-history-controls-v1:log_loss_probability",
+        "roles": [
+          "RB",
+          "WR",
+          "TE"
+        ],
+        "conditioning": "B-RETAINED-TARGET-15bcbd0bdd6883a225f8",
+        "history": "H-MULTI",
+        "horizon": "hgb-direct-history-controls-v1:log_loss_probability::ORIGINAL_NATIVE_HORIZON",
+        "update": "Earlier permitted2022-2025+earlier2026 for H-MULTI; prior-season+earlier2026 for H-RECENT; H-CURRENT/STRICT as exact source policy. Labels/priors/transforms earlier-only. Current-vintage exposed development, not original issuance.",
+        "fallback": "Original exact declared recipe; no new fallback router.",
+        "admitted_fallback_ids": [],
+        "admitted_law_validator_hashes": [],
+        "model_state": "UNBOUND_CURRENT_ORIGIN_MODEL_OR_POLICY_COMPATIBLE_REUSE_NOT_PROVED"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/WEEKLY_ROSTER_V1.json",
+        "bytes": 46923,
+        "sha256": "c25040f46575029ef5c516d66acc291dde180285f4cdddbc067e3402075503c5"
+      },
+      "lookup": [
+        "B-SIM01-7c0f4afad04b58e53f"
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "owner": "C",
+      "category": "anytime_td",
+      "primary": {
+        "id": "C-FORWARD-P2-v4/anytime_td",
+        "functional": "EVENT_PROBABILITY",
+        "arm": "E0_OP",
+        "family": "P2_LEAF existing qualified C architecture reconstruction,32trees/depth8/minleaf30/seed1701/5%roleprior",
+        "conditioning": "Conditional on physical/statistical participation as in qualified training; not automatically bookmaker nonvoid or unconditional appearance probability",
+        "history": "2022 onward + actually observed verified completed current-season games",
+        "update": "On manual issuance when newly eligible completedlabels/source-corrections change trainingfeature/label/config hashes; otherwisereuse exact numeric model. No recurringrun",
+        "horizon": "FIRST_QUALIFIED_ON_DEMAND-v1",
+        "fallback": "protocol/PROSPECTIVE_V4.json; src/prospective_v4.py",
+        "code_sha256": "304cbd7a9b646d443d158ef732cc6535b186f3cf57e58e3f209741ef442d565e"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/39955f55b4eb4de2c74763b845330551a9af934b/protocol/PROSPECTIVE_V4.json",
+        "bytes": 9502,
+        "sha256": "ac1a5ab12026cf8dc1ecb69ab96434b07785c56edf0570b1fb442c5c2f6706cb"
+      },
+      "qualified_siblings": "Other functionals and laws retain their own eligibility. This nomination counts the stated product once.",
+      "limited_experimental": null,
+      "unavailable_reason": null
+    },
+    {
+      "owner": "Website",
+      "category": "anytime_td",
+      "primary": {
+        "id": "sleeper-matchup-classic-verified-history-v3",
+        "functional": "uncalibrated_event_probability",
+        "horizon": "native original; Wednesday registered separately",
+        "conditioning": "exact current category/source contract; unknown is not zero",
+        "source": "verified-history-admission-v1-event-membership, real provider base or qualified-history fallback; anytime factor bypass",
+        "update": "existing native build; prior-week-only history; original actual execution_model retained",
+        "fallback": "actual native provider/history fallback attribution; no inferred base"
+      },
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/verified-history-repair-v1/CATEGORY_PRODUCT_DECISIONS_V2.json",
+        "bytes": 17564,
+        "sha256": "84aae0c6b4a28b9f40ee86dcd079ede71b16f72a98225ccfe43ece54987552e8"
+      },
+      "lookup": "anytime_td",
+      "technical_successor": null,
+      "disposition": "KEEP_CURRENT_CORRECTED_BASELINE",
+      "unavailable_reason": null,
+      "previous_week13_early": "sleeper-matchup-classic-presence-strict-v2",
+      "thresholds": "Actual prior prices, timing, settlement, unknown and offered-side rules remain attached to each original.",
+      "current_output_binding": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/output/data/meta.json",
+        "bytes": 1860,
+        "sha256": "e881623f7776538f6a6850b4be48c0144041846bcb1cfd532c2e1bdb3d14a455"
+      }
+    },
+    {
+      "owner": "A",
+      "category": "nick-chart-ppr-v1",
+      "primary": null,
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/WEEKLY_ROSTER_V3.json",
+        "bytes": 66052,
+        "sha256": "aae0ac84b3e13f9887f4b6650bf28574683df06f006e7d8315806e4a79589558"
+      },
+      "lookup": "categories.nick-chart-ppr-v1",
+      "unavailable_reason": "Exact inherited16primitive scoring/component contract and compatible fitted model are unavailable; do not substitute provider fantasy points",
+      "accepted_native_clocks": "rawreceipts<=S<=featurepersistenceF<=issueI<=privatepersistenceP<declaredQ; immutable server<=Cdeadline; preserve actual expiry"
+    },
+    {
+      "owner": "B",
+      "category": "nick-chart-ppr-v1",
+      "primary": null,
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/WEEKLY_ROSTER_V1.json",
+        "bytes": 46923,
+        "sha256": "c25040f46575029ef5c516d66acc291dde180285f4cdddbc067e3402075503c5"
+      },
+      "lookup": [
+        "B-SIM01-b0c10fe4c98abf87b3"
+      ],
+      "unavailable_reason": "BLOCKED_EXACT_CHART_PRIMITIVE_COMPLETENESS_AND_CURRENT_SOURCE"
+    },
+    {
+      "owner": "C",
+      "category": "nick-chart-ppr-v1",
+      "primary": null,
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/39955f55b4eb4de2c74763b845330551a9af934b/protocol/PROSPECTIVE_V4.json",
+        "bytes": 9502,
+        "sha256": "ac1a5ab12026cf8dc1ecb69ab96434b07785c56edf0570b1fb442c5c2f6706cb"
+      },
+      "qualified_siblings": "Other functionals and laws retain their own eligibility. This nomination counts the stated product once.",
+      "limited_experimental": {
+        "id": "C-FORWARD-P2-v4/fpts",
+        "functional": "MEAN_POINT",
+        "arm": "E0_ENV",
+        "family": "P2_LEAF existing qualified C architecture reconstruction,32trees/depth8/minleaf30/seed1701/5%roleprior",
+        "conditioning": "Conditional on physical/statistical participation as in qualified training; not automatically bookmaker nonvoid or unconditional appearance probability",
+        "history": "2022 onward + actually observed verified completed current-season games",
+        "update": "On manual issuance when newly eligible completedlabels/source-corrections change trainingfeature/label/config hashes; otherwisereuse exact numeric model. No recurringrun",
+        "horizon": "FIRST_QUALIFIED_ON_DEMAND-v1",
+        "fallback": "protocol/PROSPECTIVE_V4.json; src/prospective_v4.py",
+        "code_sha256": "304cbd7a9b646d443d158ef732cc6535b186f3cf57e58e3f209741ef442d565e"
+      },
+      "unavailable_reason": "Exact nick-chart-ppr-v1 target; correct labels only on qualified rare-zero subset. Forward output is explicitly experimental label-coverage-limited shadow, not admitted full-tail/offer probability."
+    },
+    {
+      "owner": "Website",
+      "category": "nick-chart-ppr-v1",
+      "primary": null,
+      "challengers": [],
+      "owner_registration": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/verified-history-repair-v1/CATEGORY_PRODUCT_DECISIONS_V2.json",
+        "bytes": 17564,
+        "sha256": "84aae0c6b4a28b9f40ee86dcd079ede71b16f72a98225ccfe43ece54987552e8"
+      },
+      "lookup": "nick-chart-ppr-v1",
+      "technical_successor": null,
+      "disposition": "ABSTAIN",
+      "unavailable_reason": "C/producer: exact chart component and offer contract; existing legacy fpts remains separately labeled"
+    }
+  ],
+  "earlier_roster": {
+    "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/39955f55b4eb4de2c74763b845330551a9af934b/reports/abc-championship/weekly-forecast-20261201/WEEKLY_ROSTER.json",
+    "bytes": 85706,
+    "sha256": "fa49339528cd43b33d1a5aed227ec9e06ea5d9f3ad174a258a8d278f900d4565"
+  },
+  "website_separate_strength_study": {
+    "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/docs/matchup-strength-v1/PREREGISTRATION_V1.json",
+    "bytes": 5598,
+    "sha256": "af4ad8ee3e542604c235d46ef94ee207afc0675538b89cf9c0d6d37ba1b93dfd"
+  },
+  "research_selection": "Strict offer decisions, ordinary margins, probability confidence and whole-list products each retain their own bindings. No automatic website picks."
+}

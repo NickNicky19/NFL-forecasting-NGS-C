@@ -10,7 +10,7 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
 from m3_reception_delivery_window import canonical
 from m3_weekly_handoff import routes
-from weekly_forecast_intake import REGISTRY, timing, m3_origin_state
+from weekly_forecast_intake import CURRENT, OWNERS, REGISTRY, four_owner_adoption, nominees, obligations, timing, m3_origin_state
 from weekly_matchup_acceptance import check
 
 
@@ -22,10 +22,36 @@ class WeeklyTest(unittest.TestCase):
              "actual_expiry_UTC":"2026-12-04T01:00Z"}
         def state(at):
             return m3_origin_state(game,{"common_origin_policy":REGISTRY},run,{"completed_UTC":at},"2026-12-04T00:29Z")
-        self.assertEqual(state("2026-12-04T00:59Z"),"PRIMARY_MATCHED_ELIGIBLE")
+        self.assertEqual(state("2026-12-04T00:59Z"),"ONTIME_OWNER_SHADOW_PENDING_FOUR_OWNER_ADOPTION")
         self.assertEqual(state("2026-12-04T01:00Z"),"DELIVERY_FAILURE")
         run["native_source"]["observed_UTC"]="2026-12-04T00:40Z"
         self.assertEqual(state("2026-12-04T00:59Z"),"NATIVE_ONLY")
+
+    def test_origin_receipt_cannot_be_reused_for_a_different_lane_or_received_late(self):
+        origin={"id":"fixture-Thursday","policy":REGISTRY,"prepare_UTC":"2026-12-04T00:15Z"}
+        owner_receipts={owner:dict(origin=origin["id"],policy=REGISTRY,sha256="a"*64,
+                                   received_UTC="2026-12-03T18:00Z",
+                                   url=f"https://github.com/NickNicky19/{repo}/blob/{'b'*40}/r.json")
+                        for owner,repo in OWNERS.items()}
+        admission={"owners_by_origin":{origin["id"]:owner_receipts}}
+        self.assertTrue(four_owner_adoption(origin,admission))
+        owner_receipts["Website"]["origin"]="fixture-Wednesday"
+        self.assertFalse(four_owner_adoption(origin,admission))
+        owner_receipts["Website"].update(origin=origin["id"],received_UTC="2026-12-04T00:16Z")
+        self.assertFalse(four_owner_adoption(origin,admission))
+
+    def test_weekly_rows_follow_the_actual_owner_products_and_scopes(self):
+        origins=json.loads((CURRENT/"ORIGINS.json").read_bytes())
+        adoption=json.loads((CURRENT/"ORIGIN_ADOPTIONS.json").read_bytes())
+        slots=list(obligations(origins,nominees(),adoption))
+        thu=[s for s in slots if s["origin"]=="2026-W13-THU-T30"]
+        a={s["category"]:s for s in thu if s["owner"]=="A" and s["role"]=="PRIMARY_NOMINEE"}
+        self.assertEqual((a["rec"]["functional"],a["rec_yd"]["functional"]),("point_mean","point_median"))
+        self.assertEqual({s["owner"] for s in thu if s["category"]=="nick-chart-ppr-v1" and s["state"]=="UNSUPPORTED"},set(OWNERS))
+        self.assertEqual(sum(s["owner"]=="A" and s["category"]=="pass_td" for s in thu),3)
+        self.assertEqual(sum(s["owner"]=="B" and s["category"]=="pass_cmp" for s in thu),2)
+        self.assertEqual(len({(s["origin"],s["owner"],s["category"],s["role"],s["procedure"]) for s in slots}),len(slots))
+        self.assertEqual({s["week"] for s in slots if s["lane"]=="THURSDAY"},{13,14})
 
     def test_three_origin_classes_preserve_late_and_native(self):
         game={"cutoff_UTC":"2026-12-04T00:45Z","deadline_UTC":"2026-12-04T01:00Z","kickoff_UTC":"2026-12-04T01:15Z"}
@@ -67,7 +93,12 @@ class WeeklyTest(unittest.TestCase):
             h=lambda raw: hashlib.sha256(raw).hexdigest()
             old=dict(revision="1"*40,path="old",sha256=h(previous))
             resolved="NEW_ACCOUNT_ORIGINAL_LEDGER_REMAINS_MISSING"
-            decision=canonical(dict(ledger_resolution=resolved,predecessor_sha256=h(previous),account="test-account",run=run,closed_budget_transfer=False))
+            website={"immutable_owner_source":"test-website-original","wire_sha256":h(b"test website decision")}
+            acceptance=dict(disposition="ACCEPT_DISTINCT_SUCCESSOR",predecessor_sha256=h(previous),
+                            product=product,runs=[run],owner_url=website["immutable_owner_source"],owner_sha256=website["wire_sha256"])
+            prior_decision=dict(ledger_resolution=resolved,predecessor_sha256=h(previous),account="test-account",
+                                run=run,closed_budget_transfer=False)
+            decision=canonical(dict(**prior_decision,website_predecessor_acceptance=acceptance))
             prep=dict(run=run,account="test-account",fit_claims=[],uncertain_fit_claims=[],source_logical=1,source_wire=2,
                 meter_boot_id=Path("/proc/sys/kernel/random/boot_id").read_text().strip(),cpu_meter_baseline_usec=400,
                 prior=[9,12,512,2,1,100],precounter_CPU_provision_s=1,opened_UTC="2026-12-04T00:10Z",operations={})
@@ -78,7 +109,7 @@ class WeeklyTest(unittest.TestCase):
                          cohort=dict(run=run,draft_by="2026-12-04T00:30Z",issue_by="2026-12-04T01:00Z"),
                          account_approval="test-account",product=product,
                          amendment={"window_UTC":{"open":"2026-12-04T00:15Z","close":"2026-12-04T01:15Z"}},
-                         worker=dict(completion_CPU_s=75,completion_wall_s=600,CPU_s=300,active_wall_s=3600),handoff={})
+                         worker=dict(completion_CPU_s=75,completion_wall_s=600,CPU_s=300,active_wall_s=3600),handoff={"owners":{"website":website}})
             with patch("m3_reception_delivery_window.ROOT",root), patch("m3_reception_account.utc",return_value=datetime(2026,12,4,0,16,tzinfo=timezone.utc)), \
                  patch("m3_reception_delivery_window.cpu_counter",return_value=500), patch("m3_weekly_handoff.routes"), \
                  patch("m3_reception_producer.git_body",side_effect=lambda rev,path:{"old":previous,"decision":decision}[path]):
