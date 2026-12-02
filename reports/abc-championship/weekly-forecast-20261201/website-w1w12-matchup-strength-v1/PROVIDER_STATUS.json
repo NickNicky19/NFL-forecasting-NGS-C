@@ -1,6 +1,6 @@
 {
   "experiment_id": "WEBSITE-W1W12-MATCHUP-STRENGTH-2026-V1",
-  "status": "PARTIAL_PROVIDER_COMPARISON_RECEIVED",
+  "status": "PROVIDER_PANEL_RECEIVED_AND_INDEPENDENTLY_REVIEWED",
   "frame": {
     "expected": 10517,
     "available": 8664,
@@ -5158,11 +5158,11 @@
     "provider_points": "RECEIVED — three strengths, adjudicated primary and native-only sensitivity",
     "strict_same_offer": "RECEIVED — external offers only; historical quote/persistence clocks and settlement unverified",
     "ordinary_margin": "RECEIVED — each arm’s side/no-call under the ordinary margin rule",
-    "nonprovider_full_board": "PENDING_NATIVE_EXECUTION — 1,853 other opportunities in frame",
-    "other_origins_and_reconstruction": "PENDING_NATIVE_EXECUTION — per-game native, fallback and historical/corrected input reconstruction have separate qualification",
-    "own_top12_over_under": "PENDING for new multiweek arms",
-    "sequential_policy": "PENDING for supported decision batches and arm-specific occupied slots",
-    "ordered_first_six_under": "PENDING for new multiweek arms",
+    "nonprovider_full_board": "Final native score received, with 1,853 history fallbacks and 100 known outcomes.",
+    "other_origins_and_reconstruction": "Separate native, compact, stale and later-corrected roster-proxy diagnostics received. Exact historical v3 membership remains unverified.",
+    "own_top12_over_under": "Common pre-slate W6–12 and separate older W5 diagnostic received.",
+    "sequential_policy": "W7 missing earliest batch. W8 exhausted retained pointer changes. W9–12 stopped at first missing previously started player. Whole-week historical serving remains unverified.",
+    "ordered_first_six_under": "Own lists and whole tickets received. W12 all-hit for each original-input arm.",
     "probability": "No probability or calibration product from these numerical points",
     "activation": "SHADOW for every experimental strength. Website v3 full-strength live product and prospective clocks continue separately."
   },
@@ -5203,10 +5203,15 @@
       "bytes": 10282
     }
   },
-  "scope": "C reopened the bodies, checked source commitments, weekly identities/order, published coverage and product scope. All performance values come from Website. B owns independent result reproduction. Paired differences compare each arm against full strength. Numerical and direction denominators differ.",
+  "scope": "C reopened provider bodies and receipt bindings. Website performed scoring. B independently verified the published provider board, point, direction, ordinary margin, paired intervals and scoped outcomes.",
   "weekly_and_full_detail": {
     "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/84e165b1ee2ccb422a53f3a0354c12850376ccaa/reports/matchup-strength-2026-w1-w12-v1/provider-check/ADJUDICATED_METRICS.json",
     "sha256": "342aca61bdc0ec21088bcf7b4134666a0b1c73bd54def40fd9c09ed1ab9f4de3",
     "bytes": 333053
+  },
+  "B_review": {
+    "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/0cca3ab3b330489fba671c765f330d7e541c4738/reports/website-w1w12-strength-review-20261202/B/provider-v1/REVIEW.json",
+    "bytes": 623672,
+    "sha256": "fe383bda79f0251bd6d6cb84d03952835177a6b7b52ce944d253720854e67f7e"
   }
 }

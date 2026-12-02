@@ -1,0 +1,141 @@
+{
+  "as_of_UTC": "2026-12-02T20:26:00.580751+00:00",
+  "outer": {
+    "sha256": "90343e9a95b88cf053c0478925068355f71350c68cfdbedf583ea33e01cdc7e9",
+    "bytes": 1386586,
+    "manifest_sha256": "55ae1c31d42cc4e51b59333a2233e1fc2ed22aeb2b848563973baaae6acc06c3",
+    "manifested_members": 8
+  },
+  "inner": {
+    "sha256": "2420941d16284c0879674a739d71fc98308de86468e9ca454cc6f1ba4a8ecf74",
+    "bytes": 1373031,
+    "manifest_sha256": "b32f50611dfce641915fb80e1ee6b3e6ca4a34e7950cc7bf36e6a8e784b9dd0d",
+    "manifested_members": 53
+  },
+  "verified_delivered_members": {
+    "CONTEXT_STUDY_PROTOCOL.md": "01b1c78e2a29d826d3d0ec2ffe2c01bec47b7e855e4c8b60642ea30a8f2498f1",
+    "SOURCE_COVERAGE.json": "4dfede6e27f23d24196e2790f556ec6e1f5a2f17a28b97cd3b824738a4b6a81a",
+    "context_evidence.py": "4c333df779728d2736b8a11d5ec2b329d262ab63f89280a3a667efff873b80ca",
+    "evidence/injury/source_manifest.json": "e3e31c4f616debe3f06dec4a83b13123b90eb07f76aabcb7c63b87e6f6148d50",
+    "evidence/weather/source_manifest.json": "a321df2c505cd237b2e9107f9571f7db522c3ebf5c259314080b0c3cec026b91",
+    "raw_results/factor_audit_summary.json": "43196a91d6ac47fbcc62ab9cd91177fdd27a87f9ee40761c8c79d84495b2e921",
+    "samples/README.md": "1d1720e19922d0e5eae587612f8a3cf28bde256260c523538e6c1bd331b8c70b",
+    "samples/TEST_RESULTS.json": "98740184bdf7fe0ed18e63987eed9c1063227c7c3fecc244dee12d066a3fb505",
+    "samples/dart_appearance_output.json": "3531049d5adae4d00e9b3657003d4dfc67875f61605bf82b3146836b31cd82d2",
+    "samples/dart_appearance_request.json": "9295eb87b1e42ed08f837d04cea889b3c286f99811942ca6796943017c1aa895",
+    "samples/dart_exit_annotation_derived.json": "8c6dae0c798b33c8af68a7a7a5ae448f71cd9125b54048432208989a0012f1d4",
+    "samples/metlife_context_output.json": "a5cc0e0176b0ac8a15384d9a0c4fb2799097293bbe2d922e6ea62a7b73dcf0d3",
+    "samples/metlife_context_request.json": "ded4f0358178b002fd3e27dc4c75867f64830597540c11ddc697d279089dd1d2",
+    "samples/metlife_event_metadata_derived.json": "f017688f6a65c8bd80c5b38e2030f4419807a30551d1e3322bf23af5882b599a",
+    "samples/test_context_stdout.txt": "a7e7851514f44050ce337b06b603b83ba161fdba744ac13ba084dcbbf6b5f591",
+    "test_context_evidence.py": "65cd567e1954af9e83b264ba68162daf02d5058f3a4a8e5f99cde972c906a6ad"
+  },
+  "review_findings_sha256": "4e919ce505f2b62eebdcaf9375f70ee83227a31c205a1f5df58b7778bbaa4427",
+  "probe_results_sha256": "d9f1048ab7cb3116486562b3dcf58325c2b6e96c073a2cad9d41aba7b85a2233",
+  "reopened_scope": "Every manifested member of both deliveries was reopened and authenticated against its package manifest. Diagnostics and sample executions below are attributed to the package authors/reviewer. C did not rerun the factor audit, reopen excluded third-party originals or execute the untrusted adapter.",
+  "website_input_pin": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+  "reported_coverage": {
+    "all_player_optimality": "NOT_ESTABLISHED",
+    "all_team_optimality": "NOT_ESTABLISHED",
+    "existing_board_home_away": {
+      "explicit_input_to_current_player_matchup_factor": false,
+      "known_games": 14,
+      "total_games": 14
+    },
+    "future_weather_samples": {
+      "captured": 1,
+      "clock_scope": "Initial raw packet and later annotation availability are distinct; no source receipt changed or backdated.",
+      "current_board_games": 14,
+      "game_ids": [
+        "401873095"
+      ],
+      "initial_raw_source_packet_cutoff_utc": "2026-12-02T19:33:19.354458+00:00",
+      "not_captured": 13,
+      "primary_common_origin_eligible": 0,
+      "runnable_annotated_sample_cutoff_utc": "2026-12-02T19:40:40Z",
+      "runnable_output": "samples/metlife_context_output.json",
+      "runnable_request": "samples/metlife_context_request.json",
+      "sample": "evidence/weather/event_context_metlife_v1.json",
+      "state": "LATE_ORIGIN_CONTEXT_ONLY"
+    },
+    "injury_exit_in_current_player_factor": false,
+    "new_event_metadata_samples": {
+      "captured": 2,
+      "current_board_games": 14,
+      "game_ids": [
+        "401873095",
+        "401873096"
+      ]
+    },
+    "new_pregame_injury_feature_feed": {
+      "qualified_context_feature_packets": 0,
+      "scope": [
+        "target_player",
+        "teammates",
+        "offensive_line",
+        "quarterback",
+        "opposing_defenders"
+      ],
+      "state": "NOT_IMPLEMENTED_AS_RECURRING_ALL_PLAYER_FEED"
+    },
+    "new_roof_metadata_samples": {
+      "captured": 2,
+      "current_board_games": 14,
+      "scope": "Source-bound annotated static exposure; no independent field-wind model or generalized roof-status feed.",
+      "states": {
+        "3839": "open",
+        "7065": "fixed_open_air"
+      }
+    },
+    "verified_historical_injury_cases": {
+      "clock_scope": "HISTORICAL_ANNOTATION_CREATED_NOW_NOT_ORIGINAL_FORECAST_INPUT",
+      "count": 1,
+      "event_id": "401872947",
+      "exit_review": "MANUALLY_CORROBORATED_OFFICIAL_GIANTS_REPORT_AND_GAMEBOOK",
+      "full_population_denominator": null,
+      "full_population_status": "NOT_ENUMERATED_FOR_INJURY_EXIT_REVIEW",
+      "machine_binding": "/drives/previous/0/plays/7/text",
+      "machine_binding_scope": "Injury recorded during play, not proof of permanent exit.",
+      "player": "Jaxson Dart",
+      "player_id": "12508",
+      "runnable_annotated_sample_cutoff_utc": "2026-12-02T19:40:40Z",
+      "runnable_output": "samples/dart_appearance_output.json",
+      "runnable_request": "samples/dart_appearance_request.json",
+      "source_manifest": "evidence/injury/source_manifest.json"
+    },
+    "weather_in_current_player_factor": false
+  },
+  "reported_execution": {
+    "context_sidecar_tests": {
+      "evidence": "samples/TEST_RESULTS.json",
+      "evidence_owner": "Executed local suite with retained stdout and source/output hashes",
+      "scope": "Source/identity/time/missingness/roof/weather-unit contracts and adversarial checks; not predictive performance.",
+      "state": "PASS",
+      "tests": 28
+    },
+    "current_factor_reconstruction": {
+      "evidence": "raw_results/factor_audit_summary.json",
+      "expected": 1499,
+      "matched": 1499,
+      "mismatches": 0,
+      "scope": "Independent cohort/factor construction from retained derived inputs using pinned scoring contract; not universal upstream truth or historical-original availability.",
+      "source_graph_files_hash_checked": 26,
+      "state": "PASS_WITH_SCOPE_LIMITATIONS"
+    },
+    "existing_strength_study_changed": false,
+    "fits": 0,
+    "live_strength_changed": false,
+    "new_context_coefficients": 0,
+    "new_numeric_forecasts": 0,
+    "new_recurring_schedulers": 0,
+    "production_deployments": 0
+  },
+  "admission_issues": [
+    "injury_relation_not_bound_to_forecast_player",
+    "neutral_site_conflicts_with_bound_event",
+    "raw_weather_revision_after_earliest_capture",
+    "appearance_actuals_binding_is_passthrough"
+  ],
+  "assurance_item": "Cross-link target category, opponent, position and target other-game mean to its actual factor trace. Arithmetic checks alone do not attest this link. No observed delivered mislink was established.",
+  "source_limit": "Exact Website board/scoring/ranking and 26 retained source graph objects are needed for full factor reproduction. Dart’s historical annotation can be regenerated from derivatives. The original articles, gamebook and ESPN bodies are excluded; reviewed evidence tiers and raw/annotation clocks remain distinct."
+}
