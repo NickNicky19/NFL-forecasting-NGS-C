@@ -60,8 +60,8 @@
   "stage": "OWNER_LOCAL_EXACT_OFFER_DIAGNOSTIC_MASKS_VERIFIED;PARTIAL_E1_A2024_AND_PARTIAL_E5_E7;NO_FULL_CHAMPIONSHIP",
   "admission": {
     "path": "reports/abc-championship/ADMISSION_LEDGER.json",
-    "bytes": 55781,
-    "SHA256": "7e83544e45b119e4026c7206471d7c1267ed66d62a0ec49c1031052cc4e8ee04"
+    "bytes": 56138,
+    "SHA256": "fde584c2bb97a9329cfc9e6859f91a20593fc129cb2d53fe41957b824684420f"
   },
   "tasks": {
     "path": "reports/abc-championship/TASK_LEDGER.json",
@@ -4231,6 +4231,12 @@
       "bytes": 12513,
       "SHA256": "8a73f46ab70228db892836b9605a665762abc42d0da4ac60aa2df747101da13d"
     },
-    "forecast_freeze": "121de616ada5c0298e387044fd49f40118c9bc4d"
+    "forecast_freeze": "121de616ada5c0298e387044fd49f40118c9bc4d",
+    "closeout": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/historical/CLOSEOUT.json",
+      "bytes": 8757,
+      "SHA256": "44fd9fa6ff0201d5d791369d347164ccc68863e141c05913b660c332ca433666"
+    },
+    "returned_for_review": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7360843649"
   }
 }

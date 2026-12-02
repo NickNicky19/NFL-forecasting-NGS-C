@@ -53,8 +53,8 @@
   },
   "common_protocol": {
     "path": "reports/abc-championship/CURRENT_PROTOCOL.json",
-    "bytes": 199680,
-    "SHA256": "b0854896594d7b17db81677c80e29b713a6fb26b2d703489d2c18deb36412883"
+    "bytes": 200037,
+    "SHA256": "7f9a996363fb39e11b6fadc08d6afe4aa290c0522c17adca22fe54ba4560cbd0"
   },
   "period_continuation_publication": {
     "producer_commit": "ad632a09294c0a7261c216318f70e389a57fb370",
@@ -3994,6 +3994,12 @@
       "bytes": 12513,
       "SHA256": "8a73f46ab70228db892836b9605a665762abc42d0da4ac60aa2df747101da13d"
     },
-    "forecast_freeze": "121de616ada5c0298e387044fd49f40118c9bc4d"
+    "forecast_freeze": "121de616ada5c0298e387044fd49f40118c9bc4d",
+    "closeout": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/historical/CLOSEOUT.json",
+      "bytes": 8757,
+      "SHA256": "44fd9fa6ff0201d5d791369d347164ccc68863e141c05913b660c332ca433666"
+    },
+    "returned_for_review": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7360843649"
   }
 }
