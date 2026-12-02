@@ -2,6 +2,8 @@
 
 C received the final Website native result and B’s scoped review. [Historical strength results](weekly-forecast-20261201/website-w1w12-matchup-strength-v1/README.md) · [Separate passing-yard opportunity protocol](weekly-forecast-20261201/website-context-opportunity-shadow-v1/README.md) · [Thursday owner readiness](weekly-forecast-20261201/owner-binding-v2/W13_READINESS_20261202.json)
 
+The separate [probability-first programme](weekly-forecast-20261201/probability-first-v1/README.md) binds exact offered-event estimators, probability ranking and independent review. The [O0/O1 review](weekly-forecast-20261201/website-context-opportunity-shadow-v1/INDEPENDENT_RESULT_RECEIPT.json) completes historical intake and preserves the consecutive W14–18 origins.
+
 Current weekly forecasting uses the [owner-bound W13–14 integration and corrected Website original](weekly-forecast-20261201/owner-binding-v2/README.md). The preceding December 1 prospective roster is superseded; its historical originals and grades remain linked.
 
 The [December 1 weekly comparison](weekly-forecast-20261201/README.md) contains C’s verified-zero reproduction, the original Week 12 Website grades, the matched receptions and passing-TD policy results, and the Week 13–16 forecast deadlines and owner accounts.

@@ -53,8 +53,8 @@
   },
   "common_protocol": {
     "path": "reports/abc-championship/CURRENT_PROTOCOL.json",
-    "bytes": 197380,
-    "SHA256": "0c4f3bea66e2af0e442ff241ec5d78ba8c85732ea98865a39c683a58ebf03152"
+    "bytes": 199144,
+    "SHA256": "1906d92835908aa85351a4b8601fc840f6c2a2347b0659a4be7f4ecb68331c0a"
   },
   "period_continuation_publication": {
     "producer_commit": "ad632a09294c0a7261c216318f70e389a57fb370",
@@ -3926,16 +3926,16 @@
     "owner": "Website",
     "independent_reviewer": "B",
     "coordinator": "C",
-    "state": "OWNER_FROZEN;HISTORICAL_POINTS_AND_LISTS_RECEIVED;W13_LATE_SHADOW_POINTS_PERSISTED_RECEIVED",
+    "state": "HISTORICAL_GRADES_AND_W13_COMPANIONS_RECEIVED;B_REVIEW_COMPLETE_IN_SCOPE;O1_SHADOW",
     "report": {
       "path": "reports/abc-championship/weekly-forecast-20261201/website-context-opportunity-shadow-v1/README.md",
-      "bytes": 5256,
-      "SHA256": "2ee6abb4d780257d17c6a64ee5b865a9beb3fac110718fd7d700a3617a70e7a2"
+      "bytes": 6006,
+      "SHA256": "875d9d7fdb7b75857d9d0e63ddce5010cc29a01d143e770362528a136eeabea4"
     },
     "registration": {
       "path": "reports/abc-championship/weekly-forecast-20261201/website-context-opportunity-shadow-v1/REGISTRATION.json",
-      "bytes": 10879,
-      "SHA256": "602035f432ec8df9e8c396a40fdf82154b1d9a99134dbe44ac4db4d510f72ce7"
+      "bytes": 11003,
+      "SHA256": "2bc469d6ad95bc7ed9534266b92dc402aa0425ccacdb94093ff442e0f3294d10"
     },
     "handoff": {
       "path": "reports/abc-championship/weekly-forecast-20261201/website-context-opportunity-shadow-v1/HANDOFF_RECEIPT.json",
@@ -3946,6 +3946,43 @@
       "path": "reports/abc-championship/weekly-forecast-20261201/website-context-opportunity-shadow-v1/FORECAST_RECEIPT.json",
       "bytes": 8011,
       "SHA256": "add020dd58ec5b6071d5c81206d7e8bdd9939c5b3d96c384eb0cc45a68bae73b"
+    },
+    "independent_result": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-context-opportunity-shadow-v1/INDEPENDENT_RESULT_RECEIPT.json",
+      "bytes": 10834,
+      "SHA256": "93f06c9cff15910899bfbf9b559729df99d1bb213aa943ddefab06d711fa96b7"
+    }
+  },
+  "probability_first_2026_v1": {
+    "experiment_id": "NFL-PROBABILITY-FIRST-2026-V1",
+    "coordinator": "C",
+    "executor": "C",
+    "review": "B with separate non-B review of B-origin arms",
+    "state": "REGISTERED_SHADOW;SOURCE_INVENTORY_AND_COVERAGE_CHECK_COMPLETE;NO_NEW_PROBABILITY_ESTIMATOR_OR_RANKED_TICKET_SCORED",
+    "report": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/README.md",
+      "bytes": 8860,
+      "SHA256": "740015805eea9233b2bb8ed806424b715a372969ac85b210eab8d444da8e08e8"
+    },
+    "protocol": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/PROTOCOL.md",
+      "bytes": 17620,
+      "SHA256": "e94e4ccf4f86fdf4498f7e9061421dec89a4b1e551fd8b1d9193f57eb7819210"
+    },
+    "inventory": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/INVENTORY.json.gz",
+      "bytes": 467101,
+      "SHA256": "b56c72f5b2b613f10f5d687055948775dac546686a298278da787fdec494a8d7"
+    },
+    "roster": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/CANDIDATES.json",
+      "bytes": 20816,
+      "SHA256": "a3792316c38390e9acb50aa204edd1961ad5f8fc8fdeb70b8de9c95144c72120"
+    },
+    "readiness": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/PANEL_READINESS.json",
+      "bytes": 27664,
+      "SHA256": "7fb3cf7c6b5ee8e693f77113acf126e9a163dd4383523e904df473d01feb9829"
     }
   }
 }

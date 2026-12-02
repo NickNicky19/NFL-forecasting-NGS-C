@@ -1,6 +1,6 @@
 {
   "id": "WEBSITE-CONTEXT-OPPORTUNITY-SHADOW-2026-V1",
-  "status": "OWNER_FROZEN;HISTORICAL_POINTS_AND_LISTS_RECEIVED;W13_LATE_SHADOW_POINTS_PERSISTED_RECEIVED",
+  "status": "HISTORICAL_GRADES_AND_W13_COMPANIONS_RECEIVED;B_REVIEW_COMPLETE_IN_SCOPE;O1_SHADOW",
   "owner": "Website existing writer implements, captures, freezes, reopens, grades and reports",
   "review": "B independently reviews new code, field admission, frozen forecast/list and outcome bodies when published. The supplied adapter review and B’s strength review are separate.",
   "coordinator": "C records versions, clocks, actual receipts and scoped review in existing ledgers. A has no new task.",
@@ -92,13 +92,15 @@
     "issued": 48,
     "successor_forecasts_received_by_C": 48,
     "forecast_persistence_evidence_received": true,
-    "independently_reviewed": "Reviewed initial handoff and predecessor B strength checks received. B successor code, admission and delivered-output checks not yet received.",
+    "independently_reviewed": "B completed scoped source, frozen output, historical grades, ranks and W13 original/companion checks at 1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2",
     "graded_by_C": false,
-    "successor_grade_body_received": false,
+    "successor_grade_body_received": true,
     "deployed": false,
     "activated": false,
     "issued_population": "51 W13 late-shadow QB player-games, 47 native O1, one O0 fallback and three unavailable.",
-    "scope": "forecast-only W13 LATE_SHADOW; Wednesday primary missed. Historical predictions/lists frozen separately. No new Thursday original evidenced."
+    "scope": "forecast-only W13 LATE_SHADOW; Wednesday primary missed. Historical predictions/lists frozen separately. No new Thursday original evidenced.",
+    "historical_grades": "W6–12, by model and origin",
+    "W13_grades": 0
   },
   "category_statuses": {
     "anytime_td": {
@@ -174,5 +176,6 @@
       "prospective_gain": "NOT_ESTABLISHED"
     }
   },
-  "actual_intake": "FORECAST_RECEIPT.json"
+  "actual_intake": "FORECAST_RECEIPT.json",
+  "result_review": "INDEPENDENT_RESULT_RECEIPT.json"
 }
