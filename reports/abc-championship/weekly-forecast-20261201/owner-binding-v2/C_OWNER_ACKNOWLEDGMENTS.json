@@ -23,16 +23,22 @@
     },
     "native_contract_digest_from_private_published": false,
     "accepted_native_contract_sha256": null,
-    "private_request_scope": "NOT_RECEIVED",
+    "private_request_scope": "EXACT_BODY_RECEIVED",
     "private_request_sha256": null,
     "private_request_bytes": null,
     "private_protected_Over_request": "NOT_RECEIVED",
-    "non_disclosure": "The A adapter genuinely requires EXACT_BODY_RECEIVED and exact request and native-contract commitments before opening. This public receipt covers the roster, common-origin body, source/query meaning and clocks only. Obtain the actual body using its existing authorized A-to-C private route. Under this frozen gate a hash-only handoff cannot open execution.",
+    "non_disclosure": "C reopened the three user-relayed files and checked the public roster, native contract and selected origin. The machine receipt with private commitments is returned privately. Public null commitment fields mean withheld.",
     "owner_followthrough": {
       "url": "https://github.com/NickNicky19/NFL-forecasting/blob/81b68a6b16abebf0725588f7bb2f97dad0afdd3a/reports/abc-championship/weekly-qualified-inputs-v3/A/COORDINATION_READINESS_V1.json",
       "bytes": 8928,
       "sha256": "b7ab9ec9cd948c9960e6ee049752732fa593852e94de5d133523a6a66b04e199"
-    }
+    },
+    "private_handoff_received": true,
+    "accepted_native_horizon_and_expiry": true,
+    "private_commitments_withheld": true,
+    "current_execution_account": "UNOPENED",
+    "remaining_action": "Authorized account owner opens the exact named two-cycle zero-fit request under A\u2019s existing route with limits and prior consumption bound. A then qualifies the timely source/query and full protected run/readback path before inference.",
+    "coordinator_public_receipt": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7355074765"
   },
   "B": {
     "owner": "C",
@@ -48,7 +54,7 @@
     },
     "adopted_B_own_choices": true,
     "reviewer": "C; signed by C within the joint account. 15 CPU/90 controlled wall with 10/60 reserved, 2 body and 1 metadata read per cycle. Do not charge a separate reviewer to C.",
-    "origin": "Adopt Website Wednesday W13 as the B whole-board timing target. Preserve its native contract per case, no T30 conversion. W14 follows B’s two-cycle request subject to its own actual binding.",
+    "origin": "Adopt Website Wednesday W13 as the B whole-board timing target. Preserve its native contract per case, no T30 conversion. W14 follows B\u2019s two-cycle request subject to its own actual binding.",
     "existing_website_input": "Website first qualified source/selector snapshot output/data/weekly-comparison-v1/2026/w13/REFERENCE.json plus its original BOARD and RANKING and Actions server proof. Actual source availability must predate 14:30. A packet discovered after the cutoff must carry qualified evidence for its as-of input; B must have actual allowed earlier inputs in hand before its projection/issuance.",
     "exact_expected_output": "B owner writes reports/history-repair-weekly-20261201/B/weekly/cycles/{bound_cycle_id}/ENVELOPE_V1.json under its B discovery index; proposed W13 cycle_id 2026-W13-WED-WEBSITE. C review/graded results are C-owned under owner-binding-v2/cycles/{bound_cycle_id}/B-REVIEW.json at future immutable C revision.",
     "actual_scientific_admission": null,
@@ -105,7 +111,7 @@
   "C": {
     "accept_missing_ledger_successor": {
       "role": "C registered single writer and accounting owner",
-      "scope": "Accept the untouched DEN–PIT public terminal carry and its missing original private segments as the predecessor disclosure for a separately funded and separately metered successor. Closed DEN–PIT contributes zero spend authority. This accounting acceptance is not an executed grant or Website admission.",
+      "scope": "Accept the untouched DEN\u2013PIT public terminal carry and its missing original private segments as the predecessor disclosure for a separately funded and separately metered successor. Closed DEN\u2013PIT contributes zero spend authority. This accounting acceptance is not an executed grant or Website admission.",
       "predecessor": {
         "revision": "da04664cef34635aa1e8a9385f8707e09ec0667b",
         "path": "reports/shared-game-sim-01/saved-method-follow-through-v1/DEN_PIT_TERMINAL_V1.json",
@@ -121,5 +127,5 @@
     },
     "M3_current_account": null
   },
-  "private_receipt_note": "An affirmative published roster or horizon receipt does not substitute for actual private body admission. C has recorded the scope it can attest."
+  "private_receipt_note": "C received A\u2019s exact recurring request, execution binding and relay. The separate protected historical Over task retains its own state."
 }

@@ -7,7 +7,7 @@
   },
   "state": "PARTIAL_OWNER_ACKNOWLEDGMENT; NO_NEW_EXECUTION_GRANT",
   "submission": "Single conditional C consolidation. No authorization to spend from this file. Bind the missing owner terms at the existing exchange before presenting it as fully owner-acknowledged.",
-  "scope": "Two research cycles W13–14. Website W13–18 and its four Wednesday strength weeks keep their independently owned clocks.",
+  "scope": "Two research cycles W13\u201314. Website W13\u201318 and its four Wednesday strength weeks keep their independently owned clocks.",
   "uncovered": {
     "A-recurring": {
       "controlling_owner": "A",
@@ -16,7 +16,7 @@
         "bytes": 9071,
         "sha256": "9023365904e2b85c155521163ae8c5442f13d6893e8c84def3ff4ca962748fd0"
       },
-      "actual_private_request_state": "OWNER_REPORTED_PREPARED; NO_PRIVATE_REQUEST_BINDING_RECEIVED_BY_C",
+      "actual_private_request_state": "EXACT_BODY_RECEIVED;C_VERIFIED_NATIVE_BINDING;ACCOUNT_UNOPENED",
       "private_id_or_digest": null,
       "cycles": [
         13,
@@ -25,13 +25,13 @@
       "allowed_new_fits": 0,
       "frozen_artifacts": 13,
       "scope": "Protected Thu/Sun/Mon cohorts. Zero model searches/refits. Existing prior upcoming-capture reservation used once. Carry retention failure. Renew before W15.",
-      "controls": "Exact A-controlled private request and cumulative guards only. C has no authority to raise them or disclose private values. The private binding is pending.",
+      "controls": "A\u2019s actual private two-cycle, zero-fit request controls. The previous generic C estimate is superseded. Carry prior charges and applicable reserves once.",
       "owner_new_binding": {
         "url": "https://github.com/NickNicky19/NFL-forecasting/blob/81b68a6b16abebf0725588f7bb2f97dad0afdd3a/reports/abc-championship/weekly-qualified-inputs-v3/A/COORDINATION_READINESS_V1.json",
         "bytes": 8928,
         "sha256": "b7ab9ec9cd948c9960e6ee049752732fa593852e94de5d133523a6a66b04e199"
       },
-      "private_body_gate": "EXACT_BODY_RECEIVED in A weekly_v3_execution_bindings.binding_readiness. Actual bytes, private native-contract hash and private opened ledger required. Owner public-scope mapping accepted by C. No partial/digest-only replacement."
+      "private_body_gate": "C completed the exact-body acknowledgment. A\u2019s native preflight and the named approved account opening remain distinct."
     },
     "A-protected-passing-TD-Over": {
       "controlling_owner": "A",
@@ -184,7 +184,7 @@
       },
       "fit_cap_per_cycle": 1,
       "fit_cap_total": 2,
-      "coverage": "W13–14, at most one first game per cycle. The first genuine successor is one of these two cycles. Source qualification, safe reopen, model/query admission, late native observation and true persistence before expiry are funded inside the same cycle. No rollover.",
+      "coverage": "W13\u201314, at most one first game per cycle. The first genuine successor is one of these two cycles. Source qualification, safe reopen, model/query admission, late native observation and true persistence before expiry are funded inside the same cycle. No rollover.",
       "RSS_bytes": 1288490188,
       "ops_per_cycle": {
         "sources_logical": 4,
@@ -234,7 +234,7 @@
       "RSS_bytes": 1073741824,
       "ops_per_cycle": "Maximum 24 HTTP operations inclusive of failures through approved source/issuer/status routes; up to 12 original model builds total for all games/functional views of that week, only changed design/config hashes fit. Four bounded source/issuance batches maximum under the HTTP limit. Earliest chronologically ready batch first, reuse only compatible snapshots.",
       "cost_basis": "W8 resource receipt for the registered twelve-model P2 wave 79.21158149 CPU /83.914702881 wall s. W9 had a separately registered 240/600 fit block. Additional active wall is for source, issue, review and grading. Source responses at most 8 MiB each, 32 MiB total per cycle. Existing whole-C cap still applies.",
-      "coverage": "W13–14, up to 12 genuine earlier-only P2 origin updates per cycle, one fit per changed eligible target/design. Reuse compatible models across captures. Whole-board exact-chart remains unsupported; rare-zero subgroup may be disclosed as limited experimental shadow. No P3 fit or extra Thursday refit financed.",
+      "coverage": "W13\u201314, up to 12 genuine earlier-only P2 origin updates per cycle, one fit per changed eligible target/design. Reuse compatible models across captures. Whole-board exact-chart remains unsupported; rare-zero subgroup may be disclosed as limited experimental shadow. No P3 fit or extra Thursday refit financed.",
       "maximum_total_HTTP_operations": 48,
       "native_worker_limits": "Fit wall <=600s; 1 worker/thread, 1 GiB RSS. Producer total includes the 50 CPU/300 wall completion reserve. Manual native writer only."
     },
@@ -277,8 +277,8 @@
     "Existing C historical masked point comparisons and 2,785 B assertions. The two prepared private witnesses already have C byte commitments.",
     "Existing Website repair code, held-membership 44-factor sensitivity reproduction, W12 five-view strength replay and hosted Nov25 first six; separate B technical review of newly published v3 is still scoped to source/bytes it actually reviewed.",
     "Existing Website native capture/grade/release account, W13 early original, and native Wednesday registration. No grant for old C proposed Website budgets.",
-    "Reporting, ledger reconciliation, adapters and intake of owner publications under existing owner reporting authority. C’s admitted B review is inside B’s per-cycle ceiling.",
-    "C acceptance of predecessor treatment. New origin-specific inputs/formal model admission remain future work; no reversion to DEN–PIT or earlier fit balance.",
+    "Reporting, ledger reconciliation, adapters and intake of owner publications under existing owner reporting authority. C\u2019s admitted B review is inside B\u2019s per-cycle ceiling.",
+    "C acceptance of predecessor treatment. New origin-specific inputs/formal model admission remain future work; no reversion to DEN\u2013PIT or earlier fit balance.",
     "Website landed PR27, deployed, captured, browser-verified and published its current corrected W13. B/Website accepted Wednesday W13. Website accepted the separate first-game Thursday ID; C adopts the ID and A has adopted those first-game clocks. No new execution funding for any completed act.",
     "Existing Website manual W13 Thursday writer account confirmed. Real dispatch and event qualification remain pending. No separate Website funding line."
   ],
@@ -288,7 +288,7 @@
       "supplier": "A protected native source adapter, permitted-nfl-source-features-v1-20261023 and cutoff-features-v2-audit-clockunit-20261105. A qualifies event, clock, current roster and 7-day history. Website genuine lines only if separately supported.",
       "runner": "A owns operational_sources.acquire_operational_history and weekly_current_query.build_current_queries, exact feature adapter, eleven frozen Leaf sessions, original Count A core, CatBoost capsule. Existing A controller single writer; guard enforced at source and immutable capture.",
       "direct_intake": "A private original route with its checkpoint callback; permitted metadata and immutable output commitments via reports/abc-championship/EXPORT_INDEX.json. C has no private row/worker lease.",
-      "timing": "A publicly adopted KC–LA first-game T30/T15, conditional on real source/account readiness. C accepts its published original horizon and expiry. MIN–NE W14 schedule recorded; exact W14 private binding and enrollment still due. Other native cohorts remain separate.",
+      "timing": "C accepts the documented first-game native timing conditions. The selected origin in the supplied execution binding is W13 KC\u2013LA. W14 MIN\u2013NE is listed separately and needs its selected-origin binding when used. Other native cohorts retain separate horizons.",
       "review": "B scope limited to permitted outputs; applicable current reviewer account to be identified by A/B. Protected historical selection membership stays with A.",
       "owner_evidence": [
         {
@@ -307,7 +307,7 @@
           "sha256": "d6847751cb22b81f4e190a2c442581a90389dee95b125296a28a24c78b8234ab"
         }
       ],
-      "pending": "C receipt requires the actual private recurring body and native execution binding. The distinct protected Over request also remains owner-local and ungranted. No current source/rows.",
+      "pending": "Authorized account owner opens the exact named two-cycle zero-fit request under A\u2019s existing route with limits and prior consumption bound. A then qualifies the timely source/query and full protected run/readback path before inference.",
       "source_query_supplier": {
         "feature_code_sha256": "c3dcc6f3dd3cf019b358ffc86434e2659351c0aeb60c00256ab23be2039a4ade",
         "feature_version": "cutoff-features-v2-audit-clockunit-20261105",
@@ -340,12 +340,12 @@
       "runner": "B per-family origin routines and nfl_v2/weekly_producer.py. B-owned scheduled research checks are software CI. The available W8-specific worker is insufficient as a current runner without validating the origin binding.",
       "settings": {
         "outer_fit_order": "Serial per target; total numerical threads <=2 as requested by B. No parallel model fits under the single B producer stage.",
-        "source_checked": "The registered qualified-defense, HGB, ordered-ablation and FTN implementations include threadpool_limits; see code hashes in the roster and intake. Some explicitly set limits=2. The producer cap is the owner two-thread cap, not C’s one-thread fit rule.",
+        "source_checked": "The registered qualified-defense, HGB, ordered-ablation and FTN implementations include threadpool_limits; see code hashes in the roster and intake. Some explicitly set limits=2. The producer cap is the owner two-thread cap, not C\u2019s one-thread fit rule.",
         "remaining": "B confirms actual chosen launch command/thread controls, safe current update mode and live query/retention supplier. No observed current worker launch."
       },
       "direct_intake": "B existing private durable owner store (specific authorized route still unbound); existing B EXPORT_INDEX key history_repair_weekly_20261201_B_v3 and reports/history-repair-weekly-20261201/B/weekly/cycles/{bound_cycle_id}/ENVELOPE_V1.json.",
       "review": "C is the separate reviewer of B. Two bodies/one metadata, 15 CPU/90 controlled wall inclusive as registered by B. B self-checks remain separate. C data-local historical verification and B receipt review share the one 30/180 historical component.",
-      "timing": "Adopt Website Wednesday W13 as the B whole-board timing target. Preserve its native contract per case, no T30 conversion. W14 follows B’s two-cycle request subject to its own actual binding.",
+      "timing": "Adopt Website Wednesday W13 as the B whole-board timing target. Preserve its native contract per case, no T30 conversion. W14 follows B\u2019s two-cycle request subject to its own actual binding.",
       "owner_evidence": [
         {
           "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/WEEKLY_ROSTER_V1.json",
@@ -380,7 +380,7 @@
       "runner": "Existing manual C workspace single writer. src/m3_reception_producer.py open/run on an active immutable registration; src/prospective_v4.py native P2. Existing c-checks-pages.yml supplies GitHub timing at capture commit. No active weekly numerical account.",
       "direct_intake": "C approved GitHub-only artifact paths under prospective/runs/<run>, prospective/receipts and EXPORT_INDEX; restricted/unauthorized source material stays off that route. Existing Website source-neutral numerical intake and B actual-output check.",
       "review": "B checks C original under a distinct actually funded reviewer scope. C does not independently review itself. Website alone pre-admits real current model/query and later decides numerical use.",
-      "timing": "M3 on proposed Thursday for KC–LA and MIN–NE. One native source observation in (00:40,00:45] UTC, proof by 01:00, expiry no later than 01:10 and no later than observation +30m. Individual native captures retain their true time, including late status. P2 may use a qualified separate native origin only once per unchanged fit.",
+      "timing": "M3 on proposed Thursday for KC\u2013LA and MIN\u2013NE. One native source observation in (00:40,00:45] UTC, proof by 01:00, expiry no later than 01:10 and no later than observation +30m. Individual native captures retain their true time, including late status. P2 may use a qualified separate native origin only once per unchanged fit.",
       "former_ledger": {
         "predecessor": {
           "revision": "da04664cef34635aa1e8a9385f8707e09ec0667b",
@@ -408,8 +408,8 @@
       "supplier": "Website retains its native Sleeper/provider/current feature build, selected board and first-six ordering. Unknown source publication remains unknown. Technical v3 must follow release + actual corrected current source consumption.",
       "runner": "Existing .github/workflows/hourly.yml; landed code. Observed pushed corrected-native run 46747087502. First eligible new Wednesday 14:06UTC trigger and source cutoff still future.",
       "direct_intake": "Wednesday uses create-only output/data/weekly-comparison-v1/2026/wNN/REFERENCE.json; early uses early/REFERENCE.json. Thursday uses its own future immutable data commit, content-addressed native capture and typed ranking, workflow ID and PR1 CODEX_RESULT. Thursday never occupies the Wednesday reference path.",
-      "review": "Website sole release, selector and M3 consumer. B independent repair/scope check is distinct from Website’s checks. C source-intake verifies pinned bytes and aggregates.",
-      "timing": "Website owns W13–18 Wednesday schedule and explicitly adopts the distinct W13 Thursday capture ID using its existing production writer/account. The actual Thursday dispatch remains to be bound; NO current Thursday packet.",
+      "review": "Website sole release, selector and M3 consumer. B independent repair/scope check is distinct from Website\u2019s checks. C source-intake verifies pinned bytes and aggregates.",
+      "timing": "Website owns W13\u201318 Wednesday schedule and explicitly adopts the distinct W13 Thursday capture ID using its existing production writer/account. The actual Thursday dispatch remains to be bound; NO current Thursday packet.",
       "owner_evidence": [
         {
           "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/config/weekly-comparison-v1.json",
@@ -534,19 +534,19 @@
     }
   },
   "owner_returns": {
-    "A": "Public W13 Thursday and native/source mapping received and accepted. Still needed through the existing approved private route: exact recurring request and private execution/native-contract binding required by A’s gate, separate protected Over authority; any separately feasible all-four enrollment.",
-    "B": "B’s full roster, caps and Wednesday W13 preference received. Still needed: current specific supplier/query/serialization/allowed durable model route and live controller enforcement, and applicable checks of A/C. No duplicate fit/cycle to create a Thursday view.",
+    "A": "Exact private recurring handoff received, roster and conditional clock/expiry compatible, named execution account unopened. The historical Over task remains separate.",
+    "B": "B\u2019s full roster, caps and Wednesday W13 preference received. Still needed: current specific supplier/query/serialization/allowed durable model route and live controller enforcement, and applicable checks of A/C. No duplicate fit/cycle to create a Thursday view.",
     "Website": "Existing Thursday account and publication route received. Bind actual manual dispatcher and execution-specific immutable originals; separately accept or decline the missing-ledger M3 successor and retain genuine model/query preissue source admission."
   },
-  "charging": "Nonfungible ceilings, including failures and reserves. CPU/controlled wall ≠ calendar wait. Carry legitimate stage charges once and log an uncertain fit as consumed. Failed gates retain partial originals. No transfers between historic, weekly, review or production accounts.",
-  "renewal": "Research stops after W14, earlier on a scoped terminal gate. A/B/C owners renew before W15 if separately authorized. Website’s Wednesday lane has its own W18 endpoint. No automatic renewal or missed-case makeup.",
+  "charging": "Nonfungible ceilings, including failures and reserves. CPU/controlled wall \u2260 calendar wait. Carry legitimate stage charges once and log an uncertain fit as consumed. Failed gates retain partial originals. No transfers between historic, weekly, review or production accounts.",
+  "renewal": "Research stops after W14, earlier on a scoped terminal gate. A/B/C owners renew before W15 if separately authorized. Website\u2019s Wednesday lane has its own W18 endpoint. No automatic renewal or missed-case makeup.",
   "scoring": "Website actual grade, source and issue clocks; C grades compatible originals after final qualified outcomes, next existing owner intake and seven-day follow-up. Preserve unknown, DNP, push and void. Each method own selections/matched capacity; ticket success distinct. No combined cross-category numerical score.",
   "decision": "Native owner execution may proceed when that specific account, event, legal retained bodies and deadline qualify. Four-owner status requires actual four-party origin adoption and issued records. Five scored weeks remains exact-product specific. New forecasts stay SHADOW.",
-  "original_issue": "M3 mean only. C private/reproducible design → one durable fit claim → safe model/query → Website genuine preissue registry/catalog → late PRE native status → immutable original, GitHub proof, envelope/readback → B and Website decisions. Point outputs carry no probability product.",
+  "original_issue": "M3 mean only. C private/reproducible design \u2192 one durable fit claim \u2192 safe model/query \u2192 Website genuine preissue registry/catalog \u2192 late PRE native status \u2192 immutable original, GitHub proof, envelope/readback \u2192 B and Website decisions. Point outputs carry no probability product.",
   "origin_resolution": {
     "Wednesday": "Website and B explicitly adopt W13 whole board. C accepts the compatible P2 origin conditionally; first M3 is excluded. A has acknowledged Thursday only. No four-owner Wednesday adoption.",
-    "Thursday": "A has explicitly adopted the first-game timing and native clocks. C and Website accept the exact ABC-COMMON-W13-20261204T004500Z-v1 identity. Website has the existing owner-only manual writer; actual named run and distinct output still due. B expressly adopted Wednesday and has not enrolled a compatible Thursday product.",
-    "request": "B can explicitly enroll a supported first-game Thursday subset if its frozen two-cycle terms, earlier-only inputs and native horizons permit; do not demand a duplicate fit. Otherwise A would need to independently adopt a compatible Wednesday subset within its private terms. Until a common choice is made, report the two partial panels. C’s M3 first case stays Thursday.",
+    "Thursday": "All four owners accept the conditional W13 first-game clock and cohort. Common eligibility still requires actual native inputs, original and timely persistence.",
+    "request": "Use the recorded conditional origin returns. Match only genuinely compatible issued packets.",
     "common_latest_reply": "2026-12-02T13:45:00Z",
     "native_independence": "An unacknowledged all-four origin is not a veto on an individually funded and qualified producer."
   },
