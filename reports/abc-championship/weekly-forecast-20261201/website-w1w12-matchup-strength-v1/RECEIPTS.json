@@ -1,10 +1,10 @@
 {
   "experiment_id": "WEBSITE-W1W12-MATCHUP-STRENGTH-2026-V1",
-  "as_of_UTC": "2026-12-02T17:37:04+00:00",
+  "as_of_UTC": "2026-12-02T17:46:49.269557+00:00",
   "Website": {
     "discovery_branch": "https://github.com/NickNicky19/nicks-expert-nfl-picks/tree/analysis/w1-w12-matchup-strength-2026-v1",
-    "branch_revision_observed": "727ac2316e75786f69eec9623c9fdd6da0a1afc0",
-    "branch_check_UTC": "2026-12-02T17:33:31.968591+00:00",
+    "branch_revision_observed": "bf744a06e2baf6b5e36a9ae9e104cd7b54bd240f",
+    "branch_check_UTC": "2026-12-02T17:45:59.419459+00:00",
     "finished_week_tree": "https://github.com/NickNicky19/nicks-expert-nfl-picks/tree/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weeks",
     "forecast_archive_tree": "https://github.com/NickNicky19/nicks-expert-nfl-picks/tree/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/archive",
     "reachable_representatives": {
@@ -113,7 +113,7 @@
       "category_and_weekly_summaries": null,
       "uncertainty_and_reproducibility": null,
       "owner_spend": null,
-      "status": "FROZEN_SPEC_MANIFEST_AND_IMPLEMENTATION_RECEIVED;RESULTS_NOT_YET_RECEIVED",
+      "status": "FROZEN_PROTOCOL_AND_144_CELL_INVENTORY_RECEIVED;W4_W12_ARCHIVED_ORIGINALS_RECEIVED;NEW_THREE_ARM_RESULTS_PENDING",
       "meaning": "No graded result accepted on a commit message, a workflow definition or an input board.",
       "freeze_as_recorded": "2026-12-02 17:25:02 UTC",
       "manifest_source_revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
@@ -136,6 +136,12 @@
           "bytes": 8264,
           "sha256": "8585f3f2aced9c7d4beff42ad8410f94fdb0538d6aa5f520ca777d3c6e48309a",
           "reopened_UTC": "2026-12-02T17:34:09.263433+00:00"
+        },
+        "execution_with_sequential_batches": {
+          "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/bf744a06e2baf6b5e36a9ae9e104cd7b54bd240f/tools/historical_strength_2026.py",
+          "bytes": 26239,
+          "sha256": "590ee869afeadbc74772740fc5632579493b4eafb4d29e5202da2c302adbdf97",
+          "reopened_UTC": "2026-12-02T17:43:15.408104+00:00"
         }
       },
       "reproducibility": {
@@ -155,7 +161,86 @@
         "command": "python tools/historical_strength_2026.py --out <new-empty-directory>",
         "environment": "Website full Git history, Python 3.12 and declared dependencies. Website existing PR reliability workflow publishes website-w1-w12-strength for 30 days.",
         "C_scope": "C reopened protocol, manifest, code and an original W6 board. Website executes and B independently reviews the actual scientific outputs."
-      }
+      },
+      "coverage_manifest": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/bf744a06e2baf6b5e36a9ae9e104cd7b54bd240f/reports/matchup-strength-2026-w1-w12-v1/INVENTORY_144.json",
+        "bytes": 153321,
+        "sha256": "7c5e7d4861561719ec7102ac08269a49651793eafda4f0e1769afc0b20115c0c",
+        "reopened_UTC": "2026-12-02T17:43:15.501814+00:00"
+      },
+      "retained_branch_inventory": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/bf744a06e2baf6b5e36a9ae9e104cd7b54bd240f/reports/matchup-strength-2026-w1-w12-v1/BRANCH_HISTORY_SEARCH.json",
+        "bytes": 4968,
+        "sha256": "9bd5b7f5fd163f1ff6b3b44dadc83b22f1b84ad6696e1326d9dcfe7a5db9475f",
+        "reopened_UTC": "2026-12-02T17:43:15.022567+00:00"
+      },
+      "checkpoint": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/bf744a06e2baf6b5e36a9ae9e104cd7b54bd240f/reports/matchup-strength-2026-w1-w12-v1/CHECKPOINT.md",
+        "bytes": 2818,
+        "sha256": "9a7739518c031c493a8d03ab019b478c7f54137d9858b048bda9fe09cf73f07f",
+        "reopened_UTC": "2026-12-02T17:43:15.236926+00:00"
+      },
+      "original_archive_reference": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/bf744a06e2baf6b5e36a9ae9e104cd7b54bd240f/reports/matchup-strength-2026-w1-w12-v1/ORIGINAL_REFERENCE.json",
+        "bytes": 53243,
+        "sha256": "7fe9d60fa75685d8a6d1a07e9c3a8fc0fa0f5ec62e945e271dc1d2b443a47c59",
+        "reopened_UTC": "2026-12-02T17:43:15.392017+00:00"
+      },
+      "original_archive_scope": {
+        "weeks": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "rows": 204,
+        "known_distinct_player_game_categories": 196,
+        "week_category_point_comparisons": 72,
+        "grader": "statistical-presence-verified-int-v7-20261112",
+        "track_git_blob": "97476f90b2825f38d6e9f61c7a26bdea2c5f1a61",
+        "sides": {
+          "over": {
+            "selected": 103,
+            "wins": 49,
+            "losses": 47,
+            "decided": 96,
+            "unknown": 7,
+            "pushes": 0,
+            "dnps": 0
+          },
+          "under": {
+            "selected": 101,
+            "wins": 60,
+            "losses": 40,
+            "decided": 100,
+            "unknown": 1,
+            "pushes": 0,
+            "dnps": 0
+          }
+        },
+        "scope": "Published Website selections at their saved thresholds. Only the literal provider and adjusted points are compared on this original selected membership. Grade and counted-identity checks by C use Website's retained row results; no second grader."
+      },
+      "posted_freeze": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/pull/1#issuecomment-7353289342",
+        "server_created_UTC": "2026-12-02T17:25:27Z"
+      },
+      "new_three_arm_result_gate": {
+        "expected": "Website PR #28 historical-strength job, GitHub artifact website-w1-w12-strength, or a permitted equivalent immutable owner result",
+        "at_check_UTC": "2026-12-02T17:42:41.665155+00:00",
+        "artifact_count_reported": 0,
+        "named_branch_workflow_runs_seen": 0,
+        "run_query_UTC": "2026-12-02T17:40:23.195228+00:00",
+        "current_scope": "C has received the archived-baseline comparison and historical inventory. No new three-arm graded case/list/uncertainty body was located on the checked route at that time.",
+        "implementation_revision_checked": "bf744a06e2baf6b5e36a9ae9e104cd7b54bd240f",
+        "runner_check_UTC": "2026-12-02T17:45:59.966804+00:00",
+        "runner_records_for_that_head": 0
+      },
+      "next_action": "Website publishes the immutable three-arm forecast/list freeze, case and sequential grades, outcome bindings, summaries and costs, or records its specific execution stop. B reopens and reviews the W1–12 scope; C admits the actual response."
     }
   },
   "B": {
@@ -181,11 +266,121 @@
       "actual_input_output_review": null,
       "discrepancies": null,
       "owner_spend": null,
-      "status": "NEW_SPEC_AND_RESULT_REVIEW_NOT_RECEIVED",
+      "status": "B_INDEPENDENT_W12_PREDECESSOR_REVIEW_RECEIVED;NEW_W1_W12_PROTOCOL_AND_OUTPUT_REVIEW_PENDING",
       "requested_artifacts": [
         "Website frozen specification and manifest at a10658d1788bb019ffd106b6914c61144bcb6901",
         "Actual input bindings and immutable Website forecast/list freeze, grades, outcome versions, category/weekly statistics and independent discrepancy disposition"
-      ]
+      ],
+      "review_report": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/191635bc66fa860779fe2c0105f781acafcc97f3/reports/website-w1w12-strength-review-20261202/B/REVIEW_V1.json",
+        "bytes": 18435,
+        "sha256": "1445066042f15e70436b84fa07ac0742476a0840bdb87fb8c7f498b76a10e00e",
+        "reopened_UTC": "2026-12-02T17:40:54.260347+00:00"
+      },
+      "report_readable": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/191635bc66fa860779fe2c0105f781acafcc97f3/reports/website-w1w12-strength-review-20261202/B/README.md",
+        "bytes": 6201,
+        "sha256": "abd53ba0ef4bb4473d452440f9b8db0b614d6ece0e753d30b7f1d88316bdd2a3",
+        "reopened_UTC": "2026-12-02T17:40:54.168452+00:00"
+      },
+      "B_scope_clock": "2026-12-02T17:34:59.833350+00:00",
+      "website_revision_actually_opened": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "received_study_contract_review": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/191635bc66fa860779fe2c0105f781acafcc97f3/reports/website-w1w12-strength-review-20261202/B/contract/CONTRACT_REVIEW_V1.json",
+        "bytes": 10872,
+        "sha256": "661e8f181367b0a9111b55571586b10228453169f8289607efb326de536e690c",
+        "reopened_UTC": "2026-12-02T17:40:54.175683+00:00"
+      },
+      "interpretation": "B's 17:34:59 UTC review used 6894e302. Its missing-freeze statement concerned that inspection. C subsequently reopened Website's different W1–12 freeze a10658d1 and sent its exact location. Delivery through the shared route does not establish a B review of the new freeze.",
+      "B_predecessor_verified": {
+        "scope": {
+          "new_W1_W12_freeze": "NOT_RECEIVED_IN_INSPECTED_ROUTE",
+          "W12_exact_base_saved_factor": "PASS_5013_SAVED_ALPHA_VALUES;PEER_FACTOR_REGENERATION_NOT_REPRODUCED",
+          "W12_50_category_summaries": "PASS_NUMERICAL_OWN_STRICT_MARGIN_STRATA",
+          "W12_60_paired_entries": "PASS_DECLARED_GAME_CLUSTER_ARITHMETIC",
+          "W12_independent_full_saved_board_selector": "PASS_4ARMS_ORDERED_TOP12_AND_FIRSTSIX;CURRENT_POLICY_COUNTERFACTUAL_ONLY",
+          "W12_native_outcome_and_participation": "PASS_1671_DERIVED_COMPONENT_ROWS_ON_REOPENED_CANONICAL_NATIVE_DATA_AND_TWO_ADJUDICATION_PROJECTIONS",
+          "W12_raw_official_outcomes_completeness_final_status": "NOT_INDEPENDENTLY_REPRODUCED_FOR_FULL_COHORT",
+          "W12_original_time_source_quote_and_feature_clocks": "NOT_AUTHENTICATED",
+          "full_v3_event_membership_path": "NOT_EXECUTED_BY_OLD_PROXY_STUDY;PR27_TECHNICAL_CHECK_REUSED_NOT_PROMOTED",
+          "historical_factor_cohort_regeneration": "NOT_REPRODUCED",
+          "W1_12_sequential_Top12_firstsix": "UNAVAILABLE_NEW_PROTOCOL_AND_COMPLETE_BATCHES",
+          "W1_12_primary_weighting_and_equal_week": "NOT_DEFINED_IN_DELIVERED_FULL_PERIOD_CONTRACT;ONE_WEEK_NOT_MULTI_WEEK",
+          "predictive_superiority": "NOT_ESTABLISHED",
+          "release": "SHADOW_NO_ACTIVATION"
+        },
+        "counts": {
+          "query_players": 837,
+          "games": 16,
+          "available_per_strength": 1671,
+          "known_numerical_component_outcomes": 765,
+          "unknown_numerical_component_outcomes": 906,
+          "provider_bases": 1378,
+          "history_fallback_bases": 293,
+          "raw_provider_unavailable": 293,
+          "alpha_rows_independently_checked": 5013,
+          "new_row_scalar_checks": 42751,
+          "selector_outcome_assertions": 1851,
+          "new_software_boundary_tests": 21,
+          "reported_paired_entries_reproduced": 60,
+          "checked_own_Top12_legs": 96,
+          "checked_firstsix_legs": 24,
+          "independent_weeks": 1
+        },
+        "INT_missingness": {
+          "eligible_forecasts": 42,
+          "known": 17,
+          "known_positive": 17,
+          "known_zero": 0,
+          "unknown": 25,
+          "played_with_unknown_stat": 14,
+          "participation_unknown": 11,
+          "actual_offer_decided": 13,
+          "actual_offer_unknown": 5,
+          "scope": "Whole eligible W12 component cohort checked, not just selected bets. Missing outcomes remain unknown; no imputed zeros or 80/90 claim."
+        },
+        "overlap_and_ticket_inference": "Alpha0 ownOver9-2/11 vs control5-5/10 are distinct pools. Both controls choose same side on every alpha0/half Top12 case. Identical Over bets have identical outcome/grade. Four firstsix6/6 rows are overlapping one-week statistical tickets, not independent successes or venue settlement.",
+        "case_arithmetic": {
+          "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/191635bc66fa860779fe2c0105f781acafcc97f3/reports/website-w1w12-strength-review-20261202/B/w12/ROW_REVIEW_V1.json",
+          "bytes": 187628,
+          "sha256": "9f8253bf7b56605acd2acfbfb7fac60c8137d4eab398c4d033f27a82e6552105",
+          "reopened_UTC": "2026-12-02T17:40:55.048689+00:00"
+        },
+        "selector_and_outcomes": {
+          "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/191635bc66fa860779fe2c0105f781acafcc97f3/reports/website-w1w12-strength-review-20261202/B/w12/SELECTOR_OUTCOME_REVIEW_V1.json",
+          "bytes": 7857,
+          "sha256": "a9e23d6ff009aa1dda4ee2ebecec92adaf6c3f76a6b905a3de89f00eacaee21c",
+          "reopened_UTC": "2026-12-02T17:40:54.189460+00:00"
+        },
+        "row_review_receipt": {
+          "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/191635bc66fa860779fe2c0105f781acafcc97f3/reports/website-w1w12-strength-review-20261202/B/w12/EXACT_ROW_REVIEW_RECEIPT_V1.json",
+          "bytes": 5374,
+          "sha256": "16604ba86e8b8fe22b08f23a78dca05eb68f23704f80feb540d39b52f90348d6",
+          "reopened_UTC": "2026-12-02T17:40:54.300499+00:00"
+        },
+        "opened_bodies": {
+          "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/191635bc66fa860779fe2c0105f781acafcc97f3/reports/website-w1w12-strength-review-20261202/B/OPENED_BODY_HASHES_V1.json",
+          "bytes": 4890,
+          "sha256": "0eec3798b736536d548ff82596bfc7bd1a1993ce6714a71a71f79cfbd694fe52",
+          "reopened_UTC": "2026-12-02T17:40:54.224204+00:00"
+        },
+        "final_selector_discrepancies": [],
+        "reviewer_resolution": "Initial reviewer treated raw-provider available-row list as eligible population and saw10denominator differences; corrected checker to full1671eligible/1378available/293unavailable based reopenedcontrol. An empty raw-provider fallback-stratum schema was also accounted. Website results/inputs unchanged."
+      },
+      "owner_readback": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/191635bc66fa860779fe2c0105f781acafcc97f3/reports/website-w1w12-strength-review-20261202/B/PUBLICATION_READBACK_V1.json",
+        "bytes": 2082,
+        "sha256": "c68747b00e106f8712dde89efb7aa607e912da3a4db280bc86029afb576dacfb",
+        "reopened_UTC": "2026-12-02T17:40:53.911566+00:00"
+      },
+      "handoff_to_C": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7353510246",
+      "B_receipt_checked_UTC": "2026-12-02T17:46:00.056699+00:00",
+      "owner_spend_for_this_W12_review": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/191635bc66fa860779fe2c0105f781acafcc97f3/reports/website-w1w12-strength-review-20261202/B/ACCOUNTING_V1.json",
+        "bytes": 4624,
+        "sha256": "dc73cf09da3661affecd73aede81a03c344febfde63a7558ada0e0d441646e2f",
+        "reopened_UTC": "2026-12-02T17:40:54.086094+00:00"
+      }
     }
   },
   "weekly_only": {
@@ -206,28 +401,70 @@
       "cutoff_UTC": "2026-12-02T14:30:00Z",
       "persistence_deadline_UTC": "2026-12-02T16:00:00Z",
       "tree": "https://github.com/NickNicky19/nicks-expert-nfl-picks/tree/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weekly-comparison-v1/2026/w13",
-      "status": "No primary REFERENCE.json listed in the checked directory after the deadline. The checked pre-cutoff record labels its rows EARLY_ORIGIN_SHADOW. Earlier snapshots retain their recorded status.",
+      "status": "MISSED primary Wednesday persistence deadline as reported by Website. The early capture remains EARLY_ORIGIN_SHADOW. The next registered Wednesday assessment is December 9.",
       "checked_early_expected": {
         "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weekly-comparison-v1/2026/w13/EXPECTED-8f5e94bb1008f47aa13bedd002457f94314483bf4939ac0e4e91f06d72a62ad1.json",
         "bytes": 29787,
         "sha256": "8f5e94bb1008f47aa13bedd002457f94314483bf4939ac0e4e91f06d72a62ad1",
         "reopened_UTC": "2026-12-02T17:25:22.329669+00:00"
+      },
+      "early_native_generation_UTC": "2026-12-02T12:24:12Z",
+      "run": "https://github.com/NickNicky19/nicks-expert-nfl-picks/actions/runs/46880487570",
+      "owner_disposition": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/bf744a06e2baf6b5e36a9ae9e104cd7b54bd240f/reports/matchup-strength-2026-w1-w12-v1/CHECKPOINT.md",
+        "bytes": 2818,
+        "sha256": "9a7739518c031c493a8d03ab019b478c7f54137d9858b048bda9fe09cf73f07f",
+        "reopened_UTC": "2026-12-02T17:43:15.236926+00:00"
       }
     }
   },
   "accounts": {
     "authority": "Existing public Website analysis and B review, with C reporting/intake. No incremental scientific cap granted or needed for C registration.",
-    "owner_costs": "No new-study Website/B usage statements received at this checkpoint. The PR27, weekly reviewer and closed delivery accounts are separate.",
+    "owner_costs": "B reported metered components for its independent W12 review and readback. Website's new historical worker cost receipt is pending. Keep those accounts separate from this C intake.",
     "C_account": "Existing project reporting. See measured body operations below; no research worker or grader run by C.",
     "C_measured_GitHub_retrieval": {
-      "operations": 44,
-      "returned_bytes": 5729965,
-      "CPU_seconds": 6.834216,
-      "sum_operation_wall_seconds": 26.506977,
+      "operations": 77,
+      "returned_bytes": 6705511,
+      "CPU_seconds": 12.163884,
+      "sum_operation_wall_seconds": 46.140434,
       "failed": 0,
       "scope": "Timed read and local reopen per operation up to this snapshot. Parallel elapsed intervals can overlap. Local preparation, tool/assistant time, verification and subsequent publication/readback are outside these counters."
     },
     "controlling_gap": null,
-    "additional_request": null
+    "additional_request": null,
+    "B_public_review": {
+      "usage": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/191635bc66fa860779fe2c0105f781acafcc97f3/reports/website-w1w12-strength-review-20261202/B/ACCOUNTING_V1.json",
+        "bytes": 4624,
+        "sha256": "dc73cf09da3661affecd73aede81a03c344febfde63a7558ada0e0d441646e2f",
+        "reopened_UTC": "2026-12-02T17:40:54.086094+00:00"
+      },
+      "publication": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/191635bc66fa860779fe2c0105f781acafcc97f3/reports/website-w1w12-strength-review-20261202/B/PUBLICATION_READBACK_V1.json",
+        "bytes": 2082,
+        "sha256": "c68747b00e106f8712dde89efb7aa607e912da3a4db280bc86029afb576dacfb",
+        "reopened_UTC": "2026-12-02T17:40:53.911566+00:00"
+      },
+      "known_read_attempts_at_publication_receipt": 45,
+      "selected_review_worker_cpu_seconds": [
+        2.485619115,
+        1.9588094400000002,
+        2.389388508
+      ],
+      "metering_limits": "Selected process CPU/wall/RSS only. Plugin/network and assistant/preparation/reporting/shell/Git overhead, seven exploratory syntax/schema failures and earlier correction diagnostics are incompletely measured; no complete CPU/wall total is claimed. File bytes are retained opened bytes, not full wire traffic.",
+      "new_scientific_request": null
+    }
+  },
+  "handoff": {
+    "C_published_and_reopened_registration": {
+      "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/db4ef3a2d96ae5e609ea06c6f7572468e0e59228/reports/abc-championship/weekly-forecast-20261201/website-w1w12-matchup-strength-v1/REGISTRATION.json",
+      "bytes": 6893,
+      "sha256": "1e4e49b049ab83af4c1414cf0f2db52ed6ad43dd8bae52f470d3fd9820e13a80",
+      "reopened_UTC": "2026-12-02T17:40:22.911634+00:00"
+    },
+    "C_receipt_to_B_and_Website": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7353549962",
+    "C_receipt_posted_UTC": "2026-12-02T17:41:33Z",
+    "scope": "C read back its coordination message and accepts B's W12-specific review. Owner acknowledgment/review of the newer multiweek result requires its own evidence.",
+    "B_predecessor_receipt_server_time": "2026-12-02T17:39:00Z"
   }
 }
