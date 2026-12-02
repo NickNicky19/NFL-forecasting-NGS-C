@@ -53,8 +53,8 @@
   },
   "common_protocol": {
     "path": "reports/abc-championship/CURRENT_PROTOCOL.json",
-    "bytes": 199144,
-    "SHA256": "1906d92835908aa85351a4b8601fc840f6c2a2347b0659a4be7f4ecb68331c0a"
+    "bytes": 199680,
+    "SHA256": "b0854896594d7b17db81677c80e29b713a6fb26b2d703489d2c18deb36412883"
   },
   "period_continuation_publication": {
     "producer_commit": "ad632a09294c0a7261c216318f70e389a57fb370",
@@ -3958,11 +3958,11 @@
     "coordinator": "C",
     "executor": "C",
     "review": "B with separate non-B review of B-origin arms",
-    "state": "REGISTERED_SHADOW;SOURCE_INVENTORY_AND_COVERAGE_CHECK_COMPLETE;NO_NEW_PROBABILITY_ESTIMATOR_OR_RANKED_TICKET_SCORED",
+    "state": "HISTORICAL_H1_H2_SCORED;PRE_GRADE_BYTES_HOSTED_AND_REOPENED;SHADOW;INDEPENDENT_RESULT_REVIEW_PENDING",
     "report": {
       "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/README.md",
-      "bytes": 8860,
-      "SHA256": "740015805eea9233b2bb8ed806424b715a372969ac85b210eab8d444da8e08e8"
+      "bytes": 9289,
+      "SHA256": "9ef254c0ddb37453d2d6df4f2595d35878698288ffc8fc11cb7c5e56cd9c3b51"
     },
     "protocol": {
       "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/PROTOCOL.md",
@@ -3983,6 +3983,17 @@
       "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/PANEL_READINESS.json",
       "bytes": 27664,
       "SHA256": "7fb3cf7c6b5ee8e693f77113acf126e9a163dd4383523e904df473d01feb9829"
-    }
+    },
+    "results": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/historical/README.md",
+      "bytes": 10614,
+      "SHA256": "e7b3a9cf296d489a0088e6e85b44edeb83c7c72076358d40d0be6dcd795169de"
+    },
+    "review_bodies": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/historical/REVIEW.json",
+      "bytes": 12513,
+      "SHA256": "8a73f46ab70228db892836b9605a665762abc42d0da4ac60aa2df747101da13d"
+    },
+    "forecast_freeze": "121de616ada5c0298e387044fd49f40118c9bc4d"
   }
 }
