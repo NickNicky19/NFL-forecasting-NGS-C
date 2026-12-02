@@ -60,13 +60,13 @@
   "stage": "OWNER_LOCAL_EXACT_OFFER_DIAGNOSTIC_MASKS_VERIFIED;PARTIAL_E1_A2024_AND_PARTIAL_E5_E7;NO_FULL_CHAMPIONSHIP",
   "admission": {
     "path": "reports/abc-championship/ADMISSION_LEDGER.json",
-    "bytes": 49393,
-    "SHA256": "5df1dd6002e2c6f19b791f57533e1c9b7e5574aa913c5b12ce92a12d2d95b994"
+    "bytes": 51017,
+    "SHA256": "963360e7356ae20d7be15ff57974f3fde71c6360abb4e52b21002fb7bcf56c55"
   },
   "tasks": {
     "path": "reports/abc-championship/TASK_LEDGER.json",
-    "bytes": 54513,
-    "SHA256": "cc285ca5d2cf2b04d126e295f782db4f3c67c8b0fc5d7d2cb2256c840fb0d8c8"
+    "bytes": 55228,
+    "SHA256": "afa05356b2925ae6d4a6cbb8b954db482d3518d4081c3e84065766f79ca6c6d2"
   },
   "roster_coverage": {
     "path": "reports/abc-championship/METHOD_COVERAGE.json",
@@ -4047,8 +4047,8 @@
     "state": "OWNER_PRODUCTS_RECEIVED;WEBSITE_VERIFIED_HISTORY_V3_LANDED_CAPTURED_SERVED;W13_WED_WEBSITE_B_COMPATIBLE_C;THU_A_C_WEBSITE;FOUR_OWNER_HORIZON_AND_SCIENTIFIC_ACCOUNTS_PARTIAL",
     "report": {
       "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/README.md",
-      "bytes": 14485,
-      "SHA256": "50fc488eb478b9deb8c5ade36f0b22f405c8f6133027f50982b286e0d2f59e68"
+      "bytes": 14143,
+      "SHA256": "c4133f379c98b37b6f91067e66d937b11bc754568c25846053386c00e05008ba"
     },
     "registry": {
       "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/WEEKLY_ROSTER.json",
@@ -4062,8 +4062,8 @@
     },
     "origin_adoptions": {
       "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/ORIGIN_ADOPTIONS.json",
-      "bytes": 8567,
-      "SHA256": "0116261082d23a7d9ff633af6062c8e4f8402d65f7f1c89451b888fbb4c03379"
+      "bytes": 10700,
+      "SHA256": "50f34ce907d20f3b2eb48d4768c2140a118655c94d2e8ee5d78cd698d221b55a"
     },
     "owner_acknowledgments": {
       "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/C_OWNER_ACKNOWLEDGMENTS.json",
@@ -4077,8 +4077,8 @@
     },
     "expected": {
       "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/EXPECTED.csv.gz",
-      "bytes": 2497,
-      "SHA256": "be3238bf0da363264400b2b5c4bf15edc6e07d78e2ed2fe71132d4f1aa08b0bd"
+      "bytes": 2498,
+      "SHA256": "fa4524032169aa03dc677c2c2043dab3ff3e783ee2b78529c9d78a5f530a46db"
     },
     "actual_status": {
       "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/W13_STATUS.csv",
@@ -4110,6 +4110,35 @@
     "current_M3_packet": null,
     "grant": null,
     "execution_gate": "Each independently authorized original keeps its native clock. An all-four comparison and each future producer require their own actual bindings.",
-    "evidence_scope": "Website native W13 v2 1689 and v3 1692 overlap. No W13 research original graded. Original W12 hosted Under first six 6/6, venue settlement unknown."
+    "evidence_scope": "Website native W13 v2 1689 and v3 1692 overlap. No W13 research original graded. Original W12 hosted Under first six 6/6, venue settlement unknown.",
+    "December_2_clock_receipt": "B accepts W13\u201314 Thursday conditionally. W13 has four clock/cohort returns. W14 has C and B. See current hashed origin adoptions and the W1\u201312 coordination receipts. The original December 1 decisions retain their original timestamp and scope."
+  },
+  "website_w1w12_matchup_strength_2026_v1": {
+    "experiment_id": "WEBSITE-W1W12-MATCHUP-STRENGTH-2026-V1",
+    "owner": "Website",
+    "independent_reviewer": "B",
+    "coordinator": "C",
+    "state": "FROZEN_SPEC_MANIFEST_AND_IMPLEMENTATION_RECEIVED;RESULTS_NOT_YET_RECEIVED",
+    "B_review": "NEW_SPEC_AND_RESULT_REVIEW_NOT_RECEIVED",
+    "registration": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-w1w12-matchup-strength-v1/REGISTRATION.json",
+      "bytes": 6893,
+      "SHA256": "1e4e49b049ab83af4c1414cf0f2db52ed6ad43dd8bae52f470d3fd9820e13a80"
+    },
+    "report": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-w1w12-matchup-strength-v1/README.md",
+      "bytes": 4758,
+      "SHA256": "d62bc7b8ba0bd5af389a3bccfe0a163deb66ceb50a7362a69dc812c7496b90ea"
+    },
+    "weekly_coverage": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-w1w12-matchup-strength-v1/WEEK_COVERAGE.json",
+      "bytes": 21433,
+      "SHA256": "82a111adcb9edb78edad9238360314bc0c6ff8d5b11c85ae750e1489fdbc5d06"
+    },
+    "receipts": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-w1w12-matchup-strength-v1/RECEIPTS.json",
+      "bytes": 13239,
+      "SHA256": "8266b756b7420a43a5e51d23d9679215d30db01dab5f317bf80cbd9f8b43d37c"
+    }
   }
 }

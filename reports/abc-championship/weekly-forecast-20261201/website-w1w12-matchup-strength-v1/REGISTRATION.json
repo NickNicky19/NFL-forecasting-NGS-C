@@ -1,0 +1,104 @@
+{
+  "experiment_id": "WEBSITE-W1W12-MATCHUP-STRENGTH-2026-V1",
+  "record": "C coordination registration in the existing weekly comparison. Website freezes the executable specification, inputs and code before new grading.",
+  "period": {
+    "season": 2026,
+    "season_type": "REG",
+    "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "evidence": "Retrospective development. Each week and view has its own coverage and reason for any missing result."
+  },
+  "ownership": {
+    "Website": [
+      "Inventory and source qualification",
+      "Freeze inputs, base, factor, code, selector and grader",
+      "Deterministic reconstruction, replay, grading, reporting and cost ledger"
+    ],
+    "B": [
+      "Independent review of pinned specification",
+      "Reopen actual inputs, outputs and ordered selections; specify reproduced scope, discrepancies and disposition"
+    ],
+    "C": [
+      "Register in the common ledger",
+      "Reopen and link owner receipts with their actual review scope"
+    ],
+    "A": []
+  },
+  "products": {
+    "strength_numerical": [
+      "pass_yd",
+      "pass_td",
+      "pass_cmp",
+      "pass_att",
+      "pass_int",
+      "rush_yd",
+      "rush_att",
+      "rec",
+      "rec_yd",
+      "rush_rec_yd"
+    ],
+    "anytime_td": "Separate inherited rushing-or-receiving TD event. Matchup factor bypass. Retain supported event/offer-side and participation semantics.",
+    "nick-chart-ppr-v1": "UNSUPPORTED pending exact inherited scoring components and a qualified input/target contract. Provider totals and internal fantasy lines do not qualify."
+  },
+  "comparison": {
+    "alpha": [
+      0,
+      0.5,
+      1
+    ],
+    "formula": "f_alpha = round(clip(1 + alpha * (f_v - 1), 0.75, 1.25), 3); forecast_alpha = round(b_v * f_alpha, 2)",
+    "base": "Retain the explicit source base b_v and already clipped/rounded full factor f_v for the same qualified input version v. Follow the pinned Website rounding implementation. A missing base stays unavailable.",
+    "controls": "Check alpha=1 parity with that version's full calculation. Test parity with the published original separately. The actual published reference and literal provider values where present are reference views. On provider-base cases alpha=0 uses the same provider base.",
+    "strata": [
+      "Provider-base and historical-average fallback for every supported category",
+      "Evidence tier, decision origin/horizon and completeness",
+      "Compatible offer source/book, line/period, side, tier, role/participation and outcome version"
+    ],
+    "common_cases": "Report each arm's full availability and paired same-case comparisons. Hold source, factor construction/shrinkage, caps, recency, offer admission, selector and grading fixed within each strength contrast."
+  },
+  "tiers": {
+    "ACTUAL_ORIGINAL": "Reopen issued forecast or selection, with original issue/persistence evidence and the applicable horizon. Identify any unknown clocks.",
+    "ORIGINAL_INPUT_STRENGTH_REPLAY": "Later deterministic alpha replay using the exact retained original base, factor and policy inputs for the stated view. Keep original forecasts and the replay separately.",
+    "ASOF_QUALIFIED_V3_RECONSTRUCTION": "Rebuild under v3 with event-effective membership and feature inputs shown available by the historical cutoff. Retain provenance and the actual later replay time.",
+    "LATER_CORRECTED_HISTORY_SENSITIVITY": "Later revisions, supplements or proxy populations have their own stratum and assumptions. W12's existing fixed-board-roster proxy belongs here."
+  },
+  "outputs": {
+    "numerical": "Per-category and per-week numerical errors on compatible outcomes, biases, full and paired support, native/fallback split and game-aware uncertainty. Keep opportunity, case, game and week counts distinct.",
+    "direction": "Strict same-offer direction with native ties/abstentions, integer pushes, unavailable bases, DNP/void, unknown and missing-output counts. Record each arm's own Over and Under W-L/decided and paired changes.",
+    "top_over_under": "Website selector version, frozen margins, stable ordering, tie handling, source/expiry and eligibility. Separate own Top Overs and own Top Unders by arm. Retain ordered memberships, overlaps, same-case and own-list comparisons and achieved capacity. Sequential replays require the complete compatible decision batches and that arm's own previously occupied/started-game slots.",
+    "first_six_under": "Freeze one ordered first-six Under snapshot before the earliest included kickoff, preserve all six original identities/lines and no replacements. Report leg grades and full-ticket results by week; retain insufficient/no-ticket, unknown, DNP, void, push and missing-snapshot states separately.",
+    "inference": "Keep game dependence for paired numerical and direction contrasts and week/ticket dependence for first six. State limited clusters, exposure and multiple category/side inspection. No pooled percentage across incomparable tiers/horizons."
+  },
+  "receipt_sequence": [
+    "Website inventory and coverage by week, category and product",
+    "Website pinned specification, code, input manifest and freeze",
+    "B specification review with exact scope",
+    "Website outcome/grading versions, case rows, arm-specific ordered lists, weekly/category results, uncertainty and reproduction entry point",
+    "B actual input/output-body checks, discrepancy trail and final scope",
+    "C intake of verified immutable owner bodies"
+  ],
+  "authority": {
+    "basis": "User authorized this public deterministic historical task. Website uses its existing analysis route; B uses its existing independent review route. Each owner records actual incremental work and its applicable account.",
+    "C_role": "Existing reporting and intake only. No separate C approval stage or C grading worker.",
+    "excluded_accounts": [
+      "C included 15 CPU / 90 wall review of B's weekly producer",
+      "Proposed 30 CPU / 180 wall private witness check",
+      "A protected Over-view account",
+      "Closed DEN–PIT delivery and simulator accounts"
+    ],
+    "if_stage_uncovered": "After permitted inventory and preparation, report the specific controlling limit, executor, bodies/bytes/rows, remaining operations, measured CPU/wall, memory, retention, included reserve and stop conditions in one bounded request."
+  },
+  "prospective": "Existing W13+ Wednesday programme and separately registered native/common origins continue. Preserve passing-INT numerical primary, fixed arms, expected/missing/early/late states, pre-slate first six and product-specific promotion rules. Website v3 full strength stays live. Any later category/side choice needs separate frozen future validation. This historical registration changes no release or producer setting."
+}

@@ -1,5 +1,7 @@
 # Common actual-prop championship v2
 
+Website’s [W1–12 historical matchup-strength comparison](weekly-forecast-20261201/website-w1w12-matchup-strength-v1/README.md) records the frozen inputs, per-week coverage and B’s review scope.
+
 Current weekly forecasting uses the [owner-bound W13–14 integration and corrected Website original](weekly-forecast-20261201/owner-binding-v2/README.md). The preceding December 1 prospective roster is superseded; its historical originals and grades remain linked.
 
 The [December 1 weekly comparison](weekly-forecast-20261201/README.md) contains C’s verified-zero reproduction, the original Week 12 Website grades, the matched receptions and passing-TD policy results, and the Week 13–16 forecast deadlines and owner accounts.
