@@ -2,7 +2,7 @@
   "id": "NFL-CROSS-PROJECT-PREDICTIVE-VALUE-20261203",
   "grade_sensitivity": {
     "id": "C-PROBABILITY-FROZEN-GRADE-SENSITIVITY-20261203-v1",
-    "status": "REGISTERED_AWAITING_ADMISSIBLE_ROW_CROSSWALK_AND_EXECUTION_ACCOUNT",
+    "status": "FOUR_GAME_B_WITNESS_RECEIVED_FULL_LAB_ROW_JOIN_PENDING",
     "owner": "C owns the existing scorers and append-only revision. Lab owns the later statistics. Website checks incumbent memberships. B is the independent reviewer of C. Prior checks carry only on unchanged inputs.",
     "cohorts": {
       "H1_v1": {
@@ -54,7 +54,14 @@
       "selection": "Identical pregrade list order, offer keys, size and directions are required. Report zero membership/rank/probability change or stop. Only grade or denominator transitions may change. Show exact private change log, aggregate transitions, weekly Over/Under direction, abstentions, fallback, own Top 12 on each side, matched capacity and same-case comparator, weekly first six and no-ticket/indeterminate. Keep DNP, venue void, push, conflict, unknown and unavailable separate.",
       "uncertainty": "Reuse frozen score conventions and original grade versions. For new paired binary score/accuracy differences resample entire games with replacement in the originally frozen order, preserving all dependent rows; 2,000 draws, seed 20261203, paired 95% percentile intervals, plus leave-one-week-out where multiple weeks exist. Report individual weekly ticket states. No ticket-probability inference from leg rates. No inferential promotion from exploratory secondary categories."
     },
-    "stop": "No scientific pass until live delivery has priority, exact row-level permissions/crosswalk and finite authority are bound. Stop if original bytes, membership, unique mapping or receipts differ. No calibration, refitting, changing variants or offer selection."
+    "stop": "No scientific pass until live delivery has priority, exact row-level permissions/crosswalk and finite authority are bound. Stop if original bytes, membership, unique mapping or receipts differ. No calibration, refitting, changing variants or offer selection.",
+    "admitted_subset": {
+      "owner": "B independent four-game witness, reviewed by C at aggregate and frozen-body identity scope",
+      "report": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/99f47afc5b8c6388a0de9d5df5a27b47eebbc56b/reports/probability-first-20261202/B/LAB_OUTCOME_WITNESS_V1.md",
+      "scientific_receipt": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7391381311",
+      "sample": "177 literal-provider offers, 146 known before, 153 known after, 14 statistical DNP views and 10 unresolved. Seven newly graded zeros; no discrepancy on 146 previously known. B inspected offensive appearances; independent nonoffensive-only determinations are outside these four games.",
+      "use": "Retain the append-only cases and frozen score/selection results for this witness. Broader work should take its union with additional independently admitted cases and audit disagreements. Avoid repeating the four-game scoring. Keep known strict point ties separate from missing actuals."
+    }
   },
   "agreement": {
     "id": "WEBSITE-STRENGTH-AGREEMENT-RANK-20261203-v1",
@@ -305,5 +312,14 @@
     "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/4117bbf32dedb1ec7e4d88c7da5592f06991a80e/docs/receipts/play-distribution-2026-w13-first.json",
     "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/4117bbf32dedb1ec7e4d88c7da5592f06991a80e/docs/receipts/play-distribution-2026-w13-ftn-correction.json"
   ],
-  "review_handoff": "Versioned C/B/Website scientific exchange for review. A retains protected work. All new comparisons research-only. Registration and owner retrieval have separate states."
+  "review_handoff": "Versioned C/B/Website scientific exchange for review. A retains protected work. All new comparisons research-only. Registration and owner retrieval have separate states.",
+  "additional_lab_capture": {
+    "owner": "Context Lab",
+    "version": "coherent-opportunity-allocation-v1",
+    "registration": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/12bf0d4ceb74b8eb0a54466a9182d3673917764f/docs/registrations/coherent-opportunity-allocation-v1.json",
+    "receipt": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/12bf0d4ceb74b8eb0a54466a9182d3673917764f/docs/receipts/play-distribution-2026-w13-allocations.json",
+    "issued_UTC": "2026-12-03T20:26:35.525321+00:00",
+    "hash": "1b9c0bf46825d390d5862677a85a1423900109e6d78f14cdaff8f401079278d4",
+    "scope": "84 team/opportunity groups, passing attempts, carries and targets with explicit residual. Owner witness received. Separate from conditional player laws, no grades; C has not reopened this new allocation body from the witness-only revision."
+  }
 }
