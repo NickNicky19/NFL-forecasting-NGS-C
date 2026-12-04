@@ -1,0 +1,31 @@
+{
+  "cycle": "ABC-COMMON-W13-20261204T004500Z-v1",
+  "game": "2026_13_KC_LA",
+  "reviewer": "C",
+  "owner": "B",
+  "B_original": {
+    "state": "NO_PACKET",
+    "candidate": "B-SIM01-42da71d8bb5df4f101",
+    "procedure": "empirical-player-history-control-v1:known-target-time-v1",
+    "product": "rec_yd LOWER_MEDIAN_POINT",
+    "expected": 30,
+    "expected_roles": {
+      "RB": 6,
+      "TE": 9,
+      "WR": 15
+    },
+    "issued": 0,
+    "unavailable": 30,
+    "fits": 0,
+    "inferences": 0,
+    "original_issuance_UTC": null,
+    "eligible_for_scoring": 0,
+    "body": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/ca1268bafbde6fd7e056d32184ae0b30537776f7/reports/history-repair-weekly-20261201/B/weekly/cycles/2026-W13-THU-T30/ISSUANCE_RECEIPT_V1.json",
+    "owner_receipt": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7397388444"
+  },
+  "disposition": {
+    "state": "OWNER_TERMINAL_BODY_REOPENED",
+    "scope": "Confirmed the event, product, 30 expected cases, original deadline and NO_PACKET. There are zero numerical values or selections to grade.",
+    "graded": 0
+  }
+}

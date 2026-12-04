@@ -1,0 +1,207 @@
+{
+  "origin": "ABC-COMMON-W13-20261204T004500Z-v1",
+  "event": "401873096",
+  "game": "2026_13_KC_LA",
+  "decision_cutoff_UTC": "2026-12-04T00:45:00Z",
+  "original_proof_deadline_UTC": "2026-12-04T01:00:00Z",
+  "snapshot_UTC": "2026-12-04T01:04:23.524144+00:00",
+  "Website": {
+    "origin": "ABC-COMMON-W13-20261204T004500Z-v1",
+    "Website_commit": "e70421b620544c4e6df2a8686bedb3378ca6af11",
+    "proof": "https://github.com/NickNicky19/nicks-expert-nfl-picks/actions/runs/47234760647",
+    "cutoff": "2026-12-04T00:17:21.603544Z",
+    "persistence_upper": "2026-12-04T00:17:44Z",
+    "rows": 145,
+    "players": 57,
+    "categories": {
+      "pass_yd": {
+        "rows": 2,
+        "available": 2,
+        "unavailable": 0,
+        "book_threshold_clock_unknown": 2
+      },
+      "pass_td": {
+        "rows": 2,
+        "available": 2,
+        "unavailable": 0,
+        "book_threshold_clock_unknown": 2
+      },
+      "pass_cmp": {
+        "rows": 2,
+        "available": 2,
+        "unavailable": 0,
+        "book_threshold_clock_unknown": 2
+      },
+      "pass_att": {
+        "rows": 2,
+        "available": 2,
+        "unavailable": 0,
+        "book_threshold_clock_unknown": 2
+      },
+      "pass_int": {
+        "rows": 2,
+        "available": 2,
+        "unavailable": 0,
+        "book_threshold_clock_unknown": 2
+      },
+      "rush_yd": {
+        "rows": 10,
+        "available": 10,
+        "unavailable": 0,
+        "book_threshold_clock_unknown": 6
+      },
+      "rush_att": {
+        "rows": 7,
+        "available": 7,
+        "unavailable": 0,
+        "book_threshold_clock_unknown": 4
+      },
+      "rec": {
+        "rows": 30,
+        "available": 30,
+        "unavailable": 0,
+        "book_threshold_clock_unknown": 17
+      },
+      "rec_yd": {
+        "rows": 30,
+        "available": 30,
+        "unavailable": 0,
+        "book_threshold_clock_unknown": 17
+      },
+      "rush_rec_yd": {
+        "rows": 11,
+        "available": 11,
+        "unavailable": 0,
+        "book_threshold_clock_unknown": 4
+      },
+      "anytime_td": {
+        "rows": 47,
+        "available": 10,
+        "unavailable": 37,
+        "book_threshold_clock_unknown": 0
+      },
+      "nick-chart-ppr-v1": {
+        "rows": 0,
+        "available": 0,
+        "unavailable": 0,
+        "book_threshold_clock_unknown": 0
+      }
+    },
+    "Top12_Over": 12,
+    "Top12_Under": 12,
+    "first_six_Under": 6,
+    "selected_KCLA_among_full_slate_top24": 0,
+    "native_C_P2_rows": 132,
+    "native_C_proof": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/actions/runs/47004663076",
+    "waiting_for_postgame": true,
+    "source_receipt": "https://github.com/NickNicky19/nicks-expert-nfl-picks/pull/1#issuecomment-7396650361",
+    "horizon": "Adopted common as-of T30, input age within the registered hour; issue and push precede the deadline.",
+    "scope": "Original Website baseline; Top 12 and first-six Under use the full pre-slate board; the KC\u2013LAR event supplies none of those 24 legs. Grade the first six as one weekly ticket after its actual outcomes."
+  },
+  "C_native": {
+    "horizon": "First-qualified native P2",
+    "rows": 132,
+    "types": {
+      "DISCRETE_OUTCOME_LAW": 102,
+      "EVENT_PROBABILITY": 30
+    },
+    "common_original": false,
+    "capture_commit": "41498fc51b36efe5b94bb9b194a8f29b7bc869d3",
+    "hosted": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/actions/runs/47004663076",
+    "selection_count": 0
+  },
+  "C_common_reception_mean": {
+    "product": "C-M3-v1.1::rec::M3-0::base::MEAN_POINT",
+    "target_condition": "statistical appearance",
+    "model_sha256": "99e6c1db1c31324b29e5efe812e4db2bcf3f6c35553abdf146bfe37e53a57414",
+    "source_cutoff": "2026-12-04T00:24:32.455252+00:00",
+    "issued_UTC": "2026-12-04T00:40:06.082720+00:00",
+    "late_native_UTC": "2026-12-04T00:40:03.549802+00:00",
+    "expires_UTC": "2026-12-04T01:10:00Z",
+    "issued": 17,
+    "native": 17,
+    "prior_only": 0,
+    "population": {
+      "exclusions": {
+        "CURRENT_ROSTER_CUT": 5,
+        "CURRENT_ROSTER_DEV": 7,
+        "CURRENT_ROSTER_RES": 11,
+        "MISSING_OR_AMBIGUOUS_IDENTITY": 1
+      },
+      "roster_rows": 41,
+      "supported": 17,
+      "unavailable": 24
+    },
+    "originals": {
+      "SHA256": "de055e75c82cab44d72f486fa57b22c11f1cd9cef0bef229ca8251255d19e66c",
+      "bytes": 1176,
+      "path": "prospective/runs/C-M3-REC-W13-KC-LA-THU-T30-v2/FORECASTS.json.xz"
+    },
+    "capture_commit": "fdfc8aebba9ff7f444c50b18ab47cba72f10f865",
+    "scientific_original_readback_UTC": "2026-12-04T00:40:51.584192+00:00",
+    "preissue_owner": "https://github.com/NickNicky19/nicks-expert-nfl-picks/pull/1#issuecomment-7396944598",
+    "workflow_proof": null,
+    "final_typed_envelope": null,
+    "delivery_scope": "ISSUED_AND_IMMUTABLY_REOPENED; DELIVERY_FAILURE. The normal hosted run on the exact capture completed with failure at 00:46:49Z. No successful workflow proof or final M3 typed envelope; excluded from the primary matched comparison. Original numerical values are retained for later separately labeled grading.",
+    "Website_disposition": {
+      "scope": "Actual preissue SHADOW admission; original values independently reproduced and retained. No final typed delivery or activation.",
+      "original_value_count": 17,
+      "max_abs_error_reported": 1.34e-15,
+      "owner_receipt": "https://github.com/NickNicky19/nicks-expert-nfl-picks/pull/1#issuecomment-7397243339",
+      "status_to_owner": "https://github.com/NickNicky19/nicks-expert-nfl-picks/pull/1#issuecomment-7397328689"
+    },
+    "B_delivered_output_review": {
+      "scope": "Independent original-value reproduction on 17 cases using 32 trees and 5% role prior. No fit reproduction or final envelope review.",
+      "known_max_abs_error": 1.33227e-15,
+      "owner_receipt": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7397306835"
+    },
+    "hosted_capture": {
+      "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/actions/runs/47238475093",
+      "head_sha": "fdfc8aebba9ff7f444c50b18ab47cba72f10f865",
+      "completed_UTC": "2026-12-04T00:46:49Z",
+      "conclusion": "failure"
+    },
+    "B_scientific_review": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/0a0b2b4e25d445d8770d70149cddc4ba6c424565/reports/history-repair-weekly-20261201/B/weekly/cycles/2026-W13-THU-T30/C_M3_INDEPENDENT_RECEIPT_V1.json",
+    "C_model_verification": "The safe local model reopened and reproduced the 17 means. The producer\u2019s GitHub binary model read did not return a complete body. B and Website each independently reopened the published model and checked the actual predictions.",
+    "accuracy": null
+  },
+  "A": {
+    "scope": "No new Thursday original or amendment received through C\u2019s exchange at this receipt. Owner execution remains unverified here."
+  },
+  "B": {
+    "state": "NO_PACKET",
+    "candidate": "B-SIM01-42da71d8bb5df4f101",
+    "procedure": "empirical-player-history-control-v1:known-target-time-v1",
+    "product": "rec_yd LOWER_MEDIAN_POINT",
+    "expected": 30,
+    "expected_roles": {
+      "RB": 6,
+      "TE": 9,
+      "WR": 15
+    },
+    "issued": 0,
+    "unavailable": 30,
+    "fits": 0,
+    "inferences": 0,
+    "original_issuance_UTC": null,
+    "eligible_for_scoring": 0,
+    "body": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/ca1268bafbde6fd7e056d32184ae0b30537776f7/reports/history-repair-weekly-20261201/B/weekly/cycles/2026-W13-THU-T30/ISSUANCE_RECEIPT_V1.json",
+    "owner_receipt": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7397388444"
+  },
+  "review_B": {
+    "state": "OWNER_TERMINAL_BODY_REOPENED",
+    "scope": "Confirmed the event, product, 30 expected cases, original deadline and NO_PACKET. There are zero numerical values or selections to grade.",
+    "graded": 0
+  },
+  "potential_numerical_match": {
+    "identical_event_player_category_role": 16,
+    "C_only": 1,
+    "Website_only": 14,
+    "quoted_thresholds": 12,
+    "verified_offered_sides": 0,
+    "decision": "Grade the numerical intersection only on a qualified common horizon, compatible statistical appearance and an actual outcome. Threshold snapshots lack original quote clocks and explicit offered sides."
+  },
+  "graded": 0,
+  "source_grade_state": "Pregame original; postgame grade is separate.",
+  "products": "Website live baseline. C M3 numerical SHADOW; no new direction, confidence, probability, margin or Top Picks product."
+}
