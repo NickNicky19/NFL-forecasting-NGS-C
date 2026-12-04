@@ -3714,7 +3714,35 @@
     "producer_entry": "src/m3_reception_producer.py",
     "active_producer_registration": null,
     "active_envelope": null,
-    "recovery_readback": "reports/shared-game-sim-01/focused-over-policy-v1/RECOVERY_READBACK.json"
+    "recovery_readback": "reports/shared-game-sim-01/focused-over-policy-v1/RECOVERY_READBACK.json",
+    "runs": {
+      "C-M3-REC-W13-KC-LA-THU-T30-v2": {
+        "draft": {
+          "commit": "61838aa3a9499886ee7522c76525c327babb8f12",
+          "product": "C-M3-v1.1::rec::M3-0::base::MEAN_POINT",
+          "game_id": "2026_13_KC_LA",
+          "event": "401873096",
+          "run": "C-M3-REC-W13-KC-LA-THU-T30-v2",
+          "files": [
+            {
+              "path": "prospective/runs/C-M3-REC-W13-KC-LA-THU-T30-v2/CURRENT_MODEL.json.gz",
+              "bytes": 124509,
+              "SHA256": "99e6c1db1c31324b29e5efe812e4db2bcf3f6c35553abdf146bfe37e53a57414"
+            },
+            {
+              "path": "prospective/runs/C-M3-REC-W13-KC-LA-THU-T30-v2/QUERY_PROJECTION.json",
+              "bytes": 8424,
+              "SHA256": "82554b7501d5f11a8341586949611e1ea9fb8122ea70846a1060e4f3709ac8be"
+            },
+            {
+              "path": "prospective/runs/C-M3-REC-W13-KC-LA-THU-T30-v2/INPUT_MANIFEST.json",
+              "bytes": 11312,
+              "SHA256": "603998716ef2c0107b5e620a994a6422fff9ea90a168b15ce0bc3d56b31ab35a"
+            }
+          ]
+        }
+      }
+    }
   },
   "weekly_forecast_history_repair_v3": {
     "state": "C_SENSITIVITY_REPRODUCED;W12_WEBSITE_ORIGINALS_GRADED;W13_W16_C_FROZEN;COMMON_OWNER_ADOPTION_AND_PRODUCER_ACCOUNT_PENDING",
@@ -3874,7 +3902,7 @@
     "grant": null,
     "execution_gate": "Each independently authorized original keeps its native clock. An all-four comparison and each future producer require their own actual bindings.",
     "evidence_scope": "Website native W13 v2 1689 and v3 1692 overlap. No W13 research original graded. Original W12 hosted Under first six 6/6, venue settlement unknown.",
-    "December_2_clock_receipt": "B accepts W13–14 Thursday conditionally. W13 has four clock/cohort returns. W14 has C and B. See current hashed origin adoptions and the W1–12 coordination receipts. The original December 1 decisions retain their original timestamp and scope.",
+    "December_2_clock_receipt": "B accepts W13\u201314 Thursday conditionally. W13 has four clock/cohort returns. W14 has C and B. See current hashed origin adoptions and the W1\u201312 coordination receipts. The original December 1 decisions retain their original timestamp and scope.",
     "A_recurring_body_acknowledgment": "Received the exact private recurring request and execution binding. Conditional timing accepted. Named zero-fit account unopened.",
     "A_public_return": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7355074765",
     "W13_readiness": {
