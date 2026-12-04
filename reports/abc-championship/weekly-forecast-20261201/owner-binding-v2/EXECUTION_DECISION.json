@@ -1,0 +1,565 @@
+{
+  "id": "C-WEEKLY-OWNER-BOUND-UNCOVERED-v2",
+  "supersedes": {
+    "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/39955f55b4eb4de2c74763b845330551a9af934b/reports/abc-championship/weekly-forecast-20261201/REMAINING_DECISION.json",
+    "bytes": 17742,
+    "sha256": "2274dfcfb2aa260c0b402840d8df23f34ba65766ff076c6c85d01d74a8f79e11"
+  },
+  "state": "PARTIAL_OWNER_ACKNOWLEDGMENT; NO_NEW_EXECUTION_GRANT",
+  "submission": "Single conditional C consolidation. No authorization to spend from this file. Bind the missing owner terms at the existing exchange before presenting it as fully owner-acknowledged.",
+  "scope": "Two research cycles W13\u201314. Website W13\u201318 and its four Wednesday strength weeks keep their independently owned clocks.",
+  "uncovered": {
+    "A-recurring": {
+      "controlling_owner": "A",
+      "public_description": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/README.md",
+        "bytes": 9071,
+        "sha256": "9023365904e2b85c155521163ae8c5442f13d6893e8c84def3ff4ca962748fd0"
+      },
+      "actual_private_request_state": "EXACT_BODY_RECEIVED;C_VERIFIED_NATIVE_BINDING;ACCOUNT_UNOPENED",
+      "private_id_or_digest": null,
+      "cycles": [
+        13,
+        14
+      ],
+      "allowed_new_fits": 0,
+      "frozen_artifacts": 13,
+      "scope": "Protected Thu/Sun/Mon cohorts. Zero model searches/refits. Existing prior upcoming-capture reservation used once. Carry retention failure. Renew before W15.",
+      "controls": "A\u2019s actual private two-cycle, zero-fit request controls. The previous generic C estimate is superseded. Carry prior charges and applicable reserves once.",
+      "owner_new_binding": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/81b68a6b16abebf0725588f7bb2f97dad0afdd3a/reports/abc-championship/weekly-qualified-inputs-v3/A/COORDINATION_READINESS_V1.json",
+        "bytes": 8928,
+        "sha256": "b7ab9ec9cd948c9960e6ee049752732fa593852e94de5d133523a6a66b04e199"
+      },
+      "private_body_gate": "C completed the exact-body acknowledgment. A\u2019s native preflight and the named approved account opening remain distinct."
+    },
+    "A-protected-passing-TD-Over": {
+      "controlling_owner": "A",
+      "public_description": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/shared-game-sim-01/A-follow-through-01/PASSING_TD_OVER_POLICY_HANDOFF_V1.json",
+        "bytes": 28214,
+        "sha256": "1fdc2ec0ff1b08e68882748c481336680a919ec43d2965d04e0993b34e3c1029"
+      },
+      "private_id_or_digest": null,
+      "owner_state": "A latest private ledger reported grant:false. Distinct retained result-view request, once. Original four anchors restored and independently reopened.",
+      "output": "A furnishes original candidate-selected membership, unknown split, W0/W1 directions, abstentions and weekly aggregates through authorized owner-local route. No new fits/source joins.",
+      "prior_estimate": "Earlier owner/user described 100 CPU/600 wall inclusive; actual owner ledger controls. Zero paid or recurring authority inferred."
+    },
+    "B": {
+      "actual_request": {
+        "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/C_CONSOLIDATED_UNCOVERED_PACKAGE_V2.json",
+        "bytes": 7542,
+        "sha256": "cfc0e35e7f3925c3459033e8cbdd1d9b8420159c27a3078bb617f11a0d171bd5"
+      },
+      "id": "B-REV3-ONE-CONSOLIDATED-UNCOVERED-PACKAGE-v2",
+      "components": [
+        {
+          "id": "B-WEEKLY-TWO-CYCLE-UNCOVERED-SUBPACKAGE-v2",
+          "executor": "B producer; C/Website appoint other reviewer of B",
+          "reference": "weekly/UNCOVERED_WEEKLY_SUBPACKAGE_V2.json",
+          "cycles": 2,
+          "per_cycle": {
+            "CPU_seconds": 90,
+            "controlled_wall_seconds": 600,
+            "reserve_included_CPU_wall": [
+              30,
+              180
+            ],
+            "max_fit_attempts": 13,
+            "max_threads": 2,
+            "RSS_bytes": 2147483648,
+            "peak_private_bytes": 268435456,
+            "retained_private_bytes": 67108864,
+            "public_safe_bytes": 33554432,
+            "maximum_owner_handoff_body_reads": 33,
+            "maximum_metadata_reads": 4,
+            "maximum_input_body_bytes": 33554432,
+            "body_read_reservation": {
+              "query_packet": 1,
+              "source_bodies": 8,
+              "models_or_safe_replay_records": 13,
+              "policy_code_contracts": 4,
+              "outputs_proofs_readbacks": 7
+            },
+            "role_accounts_included_in_total": {
+              "B_producer": {
+                "CPU_seconds": 75,
+                "controlled_wall_seconds": 510,
+                "completion_reserve_included_CPU_wall": [
+                  20,
+                  120
+                ],
+                "handoff_body_reads": 31,
+                "metadata_reads": 3
+              },
+              "separate_reviewer_and_common_grading_owner": {
+                "CPU_seconds": 15,
+                "controlled_wall_seconds": 90,
+                "completion_reserve_included_CPU_wall": [
+                  10,
+                  60
+                ],
+                "handoff_body_reads": 2,
+                "metadata_reads": 1
+              },
+              "rules": "Joint requested cycle ceilings only:75+15=90 and510+90=600, reserves20+10=30/120+60=180. Bound actual named separate reviewer/account before launch. No existing B/C balance is transferred. Reviewer stage is delivered-output/metadata and later canonical grading, not private fit reproduction. Controlled wall is active worker time, not calendar time until outcomes. Website release uses separately valid owner authority or stays SHADOW."
+            }
+          },
+          "cumulative": {
+            "CPU_seconds": 180,
+            "controlled_wall_seconds": 1200,
+            "max_fit_attempts": 26,
+            "public_safe_bytes": 67108864,
+            "maximum_owner_handoff_body_reads": 66,
+            "maximum_metadata_reads": 8,
+            "maximum_input_body_bytes": 67108864
+          },
+          "completion": "Expected cases predeadline, immutable original current outputs/server readback, forecast-only where offers missing, all unavailable/late cells retained, C canonical grading after outcomes, website exact policy intake only under its own admission."
+        },
+        {
+          "id": "B-FOCUSED-HISTORICAL-ROW-LIST-CHECK-SUBPACKAGE-v1",
+          "executor": "C data-local on C-private canonical bodies with B-authored checker; B reviews permitted receipts. If a direct approved B-private route is separately bound, record actual executor/scope rather than presuming access.",
+          "reference": "focused/UNALLOCATED_ROW_CHECK_SUBPACKAGE_V1.json",
+          "one_use": {
+            "CPU_seconds": 30,
+            "controlled_wall_seconds": 180,
+            "completion_reserve_included_CPU_wall": [
+              10,
+              60
+            ],
+            "workers": 1,
+            "threads": 1,
+            "RSS_bytes": 1073741824,
+            "new_source_GETs": 0,
+            "new_fits": 0,
+            "new_inference": 0,
+            "existing_private_body_reads": 2,
+            "maximum_single_source_decoded_bytes": 67108864,
+            "maximum_derived_compressed_bytes": 8388608,
+            "maximum_derived_decoded_bytes": 33554432,
+            "new_private_derived_retention_bytes": 33554432,
+            "new_working_disk_bytes": 67108864,
+            "public_receipt_bytes": 65536,
+            "B_permitted_receipt_file_reads": 2
+          },
+          "completion": "Actual raw/list witness checked with honest executor provenance, all frozen seven policies accounted, independent arithmetic/settlement scope plus explicit ranking/source/fit/interval limits, durable permitted result and readback."
+        }
+      ],
+      "totals": {
+        "CPU_seconds": 210,
+        "controlled_wall_seconds": 1380,
+        "limits": "180/1200 producer account and30/180 historical data-local account remain separate, reserves included, no transfers. C whole-project/source/retention limits still apply."
+      },
+      "fit_accounting": {
+        "ten_nonempirical_primary_models": 10,
+        "rec_yd_empirical": 0,
+        "pass_td_HGB_challenger": 1,
+        "pass_cmp_direct_GLM_challenger": 1,
+        "required_B0_companion_for_FTN_B2_fallback": 1,
+        "total_fresh_per_cycle": 13,
+        "rule": "One registered procedure/target model, not separate player/role fits; failures count. Current compatible reuse not proved. CPU/wall/reserves unchanged; no new method or extra fit beyond frozen path."
+      },
+      "owner_and_retention": "B existing private durable owner store (specific authorized route still unbound); existing B EXPORT_INDEX key history_repair_weekly_20261201_B_v3 and reports/history-repair-weekly-20261201/B/weekly/cycles/{bound_cycle_id}/ENVELOPE_V1.json.",
+      "state": "OWNER_PROPOSED; C_ACCEPTS_INCLUDED_REVIEW; EXECUTION_UNFUNDED"
+    },
+    "C-M3": {
+      "id": "C-M3-REC-DELIVERY",
+      "owner": "C registered current-query/source and producer",
+      "cycles": 2,
+      "per_cycle": {
+        "CPU_s": 300,
+        "active_wall_s": 3600,
+        "included_CPU_wall_reserve": [
+          75,
+          600
+        ],
+        "retained_MiB": 16,
+        "max_simultaneous_new_MiB": 64
+      },
+      "aggregate": {
+        "CPU_s": 600,
+        "active_wall_s": 7200,
+        "retained_MiB": 32,
+        "peak_MiB_including_prior_retention": 80
+      },
+      "fit_cap_per_cycle": 1,
+      "fit_cap_total": 2,
+      "coverage": "W13\u201314, at most one first game per cycle. The first genuine successor is one of these two cycles. Source qualification, safe reopen, model/query admission, late native observation and true persistence before expiry are funded inside the same cycle. No rollover.",
+      "RSS_bytes": 1288490188,
+      "ops_per_cycle": {
+        "sources_logical": 4,
+        "sources_wire": 6,
+        "raw_MiB": 8,
+        "max_single_raw_MiB": 4,
+        "decoded_MiB": 32,
+        "publication_stages": 5,
+        "file_readbacks": 11,
+        "metadata_ops": 6,
+        "combined_readback_MiB": 6
+      },
+      "ops_total": {
+        "sources_logical": 8,
+        "sources_wire": 12,
+        "publication_stages": 10,
+        "file_readbacks": 22,
+        "metadata_ops": 12
+      },
+      "cost_basis": "Source/identity/design 30 CPU s; exact current fit + safe reopen 120; inference/originals 30; durable accounting 20; checks/closure 75. Total 275, headroom 25. Prior three-model draft 148.939803602 CPU s, current recovery measured separately; a new single fit has no measured guarantee.",
+      "required_account_action": "C has accepted the distinct successor with the genuine terminal attached and original private ledger still missing. Bind the explicit Website admission-owner acceptance before opening. Grant/activation pointer remains absent.",
+      "runner": "Existing manual C workspace + ordinary PR check for server timing. C open/run only against an active immutable registration; no attendance appointment. Independent fresh clocks/actual bodies required."
+    },
+    "C-native-P2": {
+      "id": "C-FORWARD-P2",
+      "owner": "C native forward producer",
+      "cycles": 2,
+      "per_cycle": {
+        "CPU_s": 240,
+        "active_wall_s": 2400,
+        "included_CPU_wall_reserve": [
+          50,
+          300
+        ],
+        "retained_MiB": 16,
+        "max_simultaneous_new_MiB": 48
+      },
+      "aggregate": {
+        "CPU_s": 480,
+        "active_wall_s": 4800,
+        "retained_MiB": 32,
+        "peak_MiB_including_prior_retention": 64
+      },
+      "fit_cap_per_cycle": 12,
+      "fit_cap_total": 24,
+      "fit_worker_wall_per_cycle": 600,
+      "RSS_bytes": 1073741824,
+      "ops_per_cycle": "Maximum 24 HTTP operations inclusive of failures through approved source/issuer/status routes; up to 12 original model builds total for all games/functional views of that week, only changed design/config hashes fit. Four bounded source/issuance batches maximum under the HTTP limit. Earliest chronologically ready batch first, reuse only compatible snapshots.",
+      "cost_basis": "W8 resource receipt for the registered twelve-model P2 wave 79.21158149 CPU /83.914702881 wall s. W9 had a separately registered 240/600 fit block. Additional active wall is for source, issue, review and grading. Source responses at most 8 MiB each, 32 MiB total per cycle. Existing whole-C cap still applies.",
+      "coverage": "W13\u201314, up to 12 genuine earlier-only P2 origin updates per cycle, one fit per changed eligible target/design. Reuse compatible models across captures. Whole-board exact-chart remains unsupported; rare-zero subgroup may be disclosed as limited experimental shadow. No P3 fit or extra Thursday refit financed.",
+      "maximum_total_HTTP_operations": 48,
+      "native_worker_limits": "Fit wall <=600s; 1 worker/thread, 1 GiB RSS. Producer total includes the 50 CPU/300 wall completion reserve. Manual native writer only."
+    },
+    "C-non-B-weekly-intake": {
+      "owner": "C",
+      "cycles": 2,
+      "per_cycle": {
+        "CPU_s": 45,
+        "controlled_wall_s": 510,
+        "reserve_included": [
+          15,
+          120
+        ],
+        "retained_MiB": 4,
+        "peak_MiB_including_retained": 32,
+        "max_receipt_and_metadata_reads_combined": 21,
+        "output_versions": 2,
+        "aggregate_publications": 2,
+        "new_source_GETs": 0,
+        "new_fits": 0
+      },
+      "aggregate": {
+        "CPU_s": 90,
+        "controlled_wall_s": 1020,
+        "retained_MiB": 8,
+        "peak_including_prior_MiB": 36
+      },
+      "scoped": "A/C/Website compatible intake, postgame grading, weekly comparison and immutable append. B original grading/check resides inside B 15/90. Inference, witness preparation, Website selector and B checking C are outside this account.",
+      "basis": "Original C intake envelope 60/600/24 ops minus B-contained 15/90/3 ops per cycle; remaining 45/510/21. Existing retained C ordinary-margin/two-archive stage timings 4.47/0.65 CPU s. Incremental future cycles only."
+    },
+    "B-check-of-C-and-permitted-A": {
+      "owner": "B reviewer, distinct from C review of B",
+      "state": "APPLICABLE_NEW_CYCLE_ACCOUNT_NOT_ATTESTED",
+      "requested_action": "B identifies actual applicable nonduplicated review account or states its residual scope/cap against the approved A-private and C-M3 paths. C has not certified a limit for another owner. No use of closed 25 CPU/540 controlled-wall balance.",
+      "completion": "Check each actually delivered C mean and other lawful original, case identity, attribution and expiry, credited once. Use native shadow when production review is incomplete."
+    }
+  },
+  "already_covered_or_complete": [
+    "A byte-only restoration of 17,649,073 bytes / four anchors and A old saved-output joins.",
+    "Existing C historical masked point comparisons and 2,785 B assertions. The two prepared private witnesses already have C byte commitments.",
+    "Existing Website repair code, held-membership 44-factor sensitivity reproduction, W12 five-view strength replay and hosted Nov25 first six; separate B technical review of newly published v3 is still scoped to source/bytes it actually reviewed.",
+    "Existing Website native capture/grade/release account, W13 early original, and native Wednesday registration. No grant for old C proposed Website budgets.",
+    "Reporting, ledger reconciliation, adapters and intake of owner publications under existing owner reporting authority. C\u2019s admitted B review is inside B\u2019s per-cycle ceiling.",
+    "C acceptance of predecessor treatment. New origin-specific inputs/formal model admission remain future work; no reversion to DEN\u2013PIT or earlier fit balance.",
+    "Website landed PR27, deployed, captured, browser-verified and published its current corrected W13. B/Website accepted Wednesday W13. Website accepted the separate first-game Thursday ID; C adopts the ID and A has adopted those first-game clocks. No new execution funding for any completed act.",
+    "Existing Website manual W13 Thursday writer account confirmed. Real dispatch and event qualification remain pending. No separate Website funding line."
+  ],
+  "owner_routes": {
+    "A": {
+      "owner_commit": "19edc607cf7f8ff534d3b405cbc47a464cf20051",
+      "supplier": "A protected native source adapter, permitted-nfl-source-features-v1-20261023 and cutoff-features-v2-audit-clockunit-20261105. A qualifies event, clock, current roster and 7-day history. Website genuine lines only if separately supported.",
+      "runner": "A owns operational_sources.acquire_operational_history and weekly_current_query.build_current_queries, exact feature adapter, eleven frozen Leaf sessions, original Count A core, CatBoost capsule. Existing A controller single writer; guard enforced at source and immutable capture.",
+      "direct_intake": "A private original route with its checkpoint callback; permitted metadata and immutable output commitments via reports/abc-championship/EXPORT_INDEX.json. C has no private row/worker lease.",
+      "timing": "C accepts the documented first-game native timing conditions. The selected origin in the supplied execution binding is W13 KC\u2013LA. W14 MIN\u2013NE is listed separately and needs its selected-origin binding when used. Other native cohorts retain separate horizons.",
+      "review": "B scope limited to permitted outputs; applicable current reviewer account to be identified by A/B. Protected historical selection membership stays with A.",
+      "owner_evidence": [
+        {
+          "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/WEEKLY_ROSTER_V3.json",
+          "bytes": 66052,
+          "sha256": "aae0ac84b3e13f9887f4b6650bf28574683df06f006e7d8315806e4a79589558"
+        },
+        {
+          "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/FIRST_CYCLE_READINESS_V3.json",
+          "bytes": 2965,
+          "sha256": "1bc45516336baaec076f7dcd4627c678263fd006b09b57e8e8df2f7d3314488a"
+        },
+        {
+          "url": "https://github.com/NickNicky19/NFL-forecasting/blob/19edc607cf7f8ff534d3b405cbc47a464cf20051/reports/abc-championship/weekly-qualified-inputs-v3/A/READINESS_RETENTION_STOP_V1.json",
+          "bytes": 663,
+          "sha256": "d6847751cb22b81f4e190a2c442581a90389dee95b125296a28a24c78b8234ab"
+        }
+      ],
+      "pending": "Authorized account owner opens the exact named two-cycle zero-fit request under A\u2019s existing route with limits and prior consumption bound. A then qualifies the timely source/query and full protected run/readback path before inference.",
+      "source_query_supplier": {
+        "feature_code_sha256": "c3dcc6f3dd3cf019b358ffc86434e2659351c0aeb60c00256ab23be2039a4ade",
+        "feature_version": "cutoff-features-v2-audit-clockunit-20261105",
+        "fresh_bodies": [
+          "players.parquet",
+          "schedules.csv",
+          "roster_weekly_2026.parquet",
+          "stats_player_week_2026.parquet"
+        ],
+        "license": "Reuse already-qualified license body/receipt; no unaccounted fifth GET",
+        "native_freshness_seconds": {
+          "players": 604800,
+          "roster": 86400,
+          "schedule": 86400,
+          "statistics": 86400
+        },
+        "owner": "A root research producer/protected executor NickNicky19",
+        "packet_state": "NOT_YET_CAPTURED_QUALIFIED_OR_REOPENED",
+        "projection": "Source-S=maxactualobservation/asof; preserve declared native-query Q separately; require original rawbody/decodedprojection witness and original full identity/quarantine/coverage sidecar",
+        "query": "weekly_current_query.build_current_queries; exact GSIS/Sleeper/team/game bridge",
+        "query_code_sha256": "9a41a6c1ce606b4b3c1c1114867fd2d961eef47ffc2e360a663017365e105dff",
+        "source": "operational_sources.acquire_operational_history; existing permitted original source route",
+        "source_code_sha256": "0c79adea3eb0feb9c5f634f48e546578ed3632e4d20dfdd05dc323c523dafc3c",
+        "source_policy_sha256": "e7f54213218031c978c766af7a1a3b22a57c2a424b51f62056742162154fe441"
+      }
+    },
+    "B": {
+      "owner_commit": "27c5d956a3e64ae10569a3e580f264acaf3d3e10",
+      "supplier": "B native qualified earlier player/PBP and defense history; FTN B2 only with qualified charting and B0 companion. Actual immutable current source/model/query and rights need the already approved handoff bodies. Website supplies its case/offer when timely; C reconciles the expected event. No new football/price collection.",
+      "runner": "B per-family origin routines and nfl_v2/weekly_producer.py. B-owned scheduled research checks are software CI. The available W8-specific worker is insufficient as a current runner without validating the origin binding.",
+      "settings": {
+        "outer_fit_order": "Serial per target; total numerical threads <=2 as requested by B. No parallel model fits under the single B producer stage.",
+        "source_checked": "The registered qualified-defense, HGB, ordered-ablation and FTN implementations include threadpool_limits; see code hashes in the roster and intake. Some explicitly set limits=2. The producer cap is the owner two-thread cap, not C\u2019s one-thread fit rule.",
+        "remaining": "B confirms actual chosen launch command/thread controls, safe current update mode and live query/retention supplier. No observed current worker launch."
+      },
+      "direct_intake": "B existing private durable owner store (specific authorized route still unbound); existing B EXPORT_INDEX key history_repair_weekly_20261201_B_v3 and reports/history-repair-weekly-20261201/B/weekly/cycles/{bound_cycle_id}/ENVELOPE_V1.json.",
+      "review": "C is the separate reviewer of B. Two bodies/one metadata, 15 CPU/90 controlled wall inclusive as registered by B. B self-checks remain separate. C data-local historical verification and B receipt review share the one 30/180 historical component.",
+      "timing": "Adopt Website Wednesday W13 as the B whole-board timing target. Preserve its native contract per case, no T30 conversion. W14 follows B\u2019s two-cycle request subject to its own actual binding.",
+      "owner_evidence": [
+        {
+          "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/WEEKLY_ROSTER_V1.json",
+          "bytes": 46923,
+          "sha256": "c25040f46575029ef5c516d66acc291dde180285f4cdddbc067e3402075503c5"
+        },
+        {
+          "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/C_CONSOLIDATED_UNCOVERED_PACKAGE_V2.json",
+          "bytes": 7542,
+          "sha256": "cfc0e35e7f3925c3459033e8cbdd1d9b8420159c27a3078bb617f11a0d171bd5"
+        },
+        {
+          "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/weekly/UNCOVERED_WEEKLY_SUBPACKAGE_V2.json",
+          "bytes": 4891,
+          "sha256": "2baf3d3f9c512d654ef119dd66bef4ef26f645773af3d0aa15d08658833e1dc5"
+        },
+        {
+          "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/27c5d956a3e64ae10569a3e580f264acaf3d3e10/reports/history-repair-weekly-20261201/B/PUBLICATION_READBACK_V1.json",
+          "bytes": 7395,
+          "sha256": "df012874629017d74525ab9f2a82117d765f33abeca9cfaf840a3344d3fe6c7c"
+        }
+      ],
+      "thread_confirmation": "Owner reconfirmed <=2. Inspected matching implementations use a two-thread context at registered stages. Actual current command, enclosure and enforcement record still due from B.",
+      "owner_coordination": [
+        "https://github.com/NickNicky19/nicks-expert-nfl-picks/pull/27#issuecomment-7326148921",
+        "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7326122967"
+      ]
+    },
+    "C": {
+      "owner_commit": "39955f55b4eb4de2c74763b845330551a9af934b",
+      "supplier": "C current-query owner binds verified weekly NFL facts, numerical schedule, exact roster identities and native PRE event. M3 uses weekly training boundary, seven-day player-query rule, late native status and true expiry. P2 uses observed prior completed games, ACT roster and native status under PROSPECTIVE_V4.",
+      "runner": "Existing manual C workspace single writer. src/m3_reception_producer.py open/run on an active immutable registration; src/prospective_v4.py native P2. Existing c-checks-pages.yml supplies GitHub timing at capture commit. No active weekly numerical account.",
+      "direct_intake": "C approved GitHub-only artifact paths under prospective/runs/<run>, prospective/receipts and EXPORT_INDEX; restricted/unauthorized source material stays off that route. Existing Website source-neutral numerical intake and B actual-output check.",
+      "review": "B checks C original under a distinct actually funded reviewer scope. C does not independently review itself. Website alone pre-admits real current model/query and later decides numerical use.",
+      "timing": "M3 on proposed Thursday for KC\u2013LA and MIN\u2013NE. One native source observation in (00:40,00:45] UTC, proof by 01:00, expiry no later than 01:10 and no later than observation +30m. Individual native captures retain their true time, including late status. P2 may use a qualified separate native origin only once per unchanged fit.",
+      "former_ledger": {
+        "predecessor": {
+          "revision": "da04664cef34635aa1e8a9385f8707e09ec0667b",
+          "path": "reports/shared-game-sim-01/saved-method-follow-through-v1/DEN_PIT_TERMINAL_V1.json",
+          "sha256": "f304a1062f8fea273d7deed3308d2c5f34abe04171cd413c89062f6d68066650",
+          "final_CPU_s": 61.585681,
+          "active_elapsed_s": 2246.139,
+          "postpublication_CPU_s": 0.987256,
+          "fit_attempts": 0,
+          "forecasts": 0
+        },
+        "restored_design_sha256": "341847450ce773cfe038bc7f6c0b9747264bbf511c5e340b0c0aa0547f3d00a6",
+        "original_segments": "MISSING",
+        "C_accounting": "ACCEPT_DISTINCT_SUCCESSOR_ONLY",
+        "Website_admission": "REQUESTED_NO_RECEIPT",
+        "website_owner_prior": {
+          "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/e5c25d5766cd6f50d2fdaf8f1a52bade1599d2d0/docs/m3-reusable-delivery-v1/C_CONSOLIDATED_REQUIREMENTS_V1.json",
+          "sha256": "4ac2d488f55aa024d5319c3f63c9ba0e3eb0d556e128d4dc14323a5b0fa900cd"
+        }
+      },
+      "accepted_Thursday_W13_id": "ABC-COMMON-W13-20261204T004500Z-v1"
+    },
+    "Website": {
+      "owner_commit": "3375803feac7fe05341140e11594e76e9319086d",
+      "supplier": "Website retains its native Sleeper/provider/current feature build, selected board and first-six ordering. Unknown source publication remains unknown. Technical v3 must follow release + actual corrected current source consumption.",
+      "runner": "Existing .github/workflows/hourly.yml; landed code. Observed pushed corrected-native run 46747087502. First eligible new Wednesday 14:06UTC trigger and source cutoff still future.",
+      "direct_intake": "Wednesday uses create-only output/data/weekly-comparison-v1/2026/wNN/REFERENCE.json; early uses early/REFERENCE.json. Thursday uses its own future immutable data commit, content-addressed native capture and typed ranking, workflow ID and PR1 CODEX_RESULT. Thursday never occupies the Wednesday reference path.",
+      "review": "Website sole release, selector and M3 consumer. B independent repair/scope check is distinct from Website\u2019s checks. C source-intake verifies pinned bytes and aggregates.",
+      "timing": "Website owns W13\u201318 Wednesday schedule and explicitly adopts the distinct W13 Thursday capture ID using its existing production writer/account. The actual Thursday dispatch remains to be bound; NO current Thursday packet.",
+      "owner_evidence": [
+        {
+          "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/config/weekly-comparison-v1.json",
+          "bytes": 3721,
+          "sha256": "a61abd89416a75026c7bbf9670015aa1b0708e452544c409e64e71340801085c"
+        },
+        {
+          "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/docs/matchup-strength-v1/PREREGISTRATION_V1.json",
+          "bytes": 5598,
+          "sha256": "af4ad8ee3e542604c235d46ef94ee207afc0675538b89cf9c0d6d37ba1b93dfd"
+        },
+        {
+          "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/verified-history-repair-v1/CATEGORY_PRODUCT_DECISIONS_V2.json",
+          "bytes": 17564,
+          "sha256": "84aae0c6b4a28b9f40ee86dcd079ede71b16f72a98225ccfe43ece54987552e8"
+        },
+        {
+          "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/e5c25d5766cd6f50d2fdaf8f1a52bade1599d2d0/docs/m3-reusable-delivery-v1/C_CONSOLIDATED_REQUIREMENTS_V1.json",
+          "sha256": "4ac2d488f55aa024d5319c3f63c9ba0e3eb0d556e128d4dc14323a5b0fa900cd"
+        }
+      ],
+      "landed": {
+        "approved_source_head": "3375803feac7fe05341140e11594e76e9319086d",
+        "actual_merge": "420fb9d390a1c84d11ed5a67d027d75fcf031117",
+        "merged_at": "2026-12-01T21:16:50Z",
+        "verified_parents": [
+          "eeb055285fb994f22ca4bd2d8766bd3db83f2328",
+          "3375803feac7fe05341140e11594e76e9319086d"
+        ],
+        "native_output_commit": "446a20316363bdf851902d607c35121e6bfd9b6c",
+        "native_workflow": "https://github.com/NickNicky19/nicks-expert-nfl-picks/actions/runs/46747087502",
+        "workflow_completed_at": "2026-12-01T21:19:33Z",
+        "served_verification": "C matched current GitHub Pages meta, board and ranking pointer to the exact landed-output bytes. Repository health records legacy parity as not evaluated for this current input closure."
+      },
+      "current_source": "Website native verified-history-v3, source-qualified target history/fallback and peer matchup inputs. PR27 now landed; C independently reopened matching Pages bytes.",
+      "accepted_Thursday_W13": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/881b8de8215a3f3a792f0220fcff078e63fcfc9f/docs/verified-history-repair-v1/release-20261201/COMMON_ORIGIN_WEBSITE_ACCEPTANCE_V1.json",
+        "sha256": "1f8989e8b0fe32cfd98676f749f22d7520ad96be0acdf5e271500830ccece88a",
+        "bytes": 10518
+      },
+      "thursday_owner_contract": {
+        "account": "Existing Website writer/capture/reporting authority, no new CPU allowance created",
+        "account_binding": {
+          "Thursday_dispatcher": "NOT_YET_BOUND",
+          "id": "NFL-WEB-PRODUCTION-REPORT-INTEGRATION-20261025-122500Z",
+          "owner": "NickNicky19",
+          "owner_id": 208912933,
+          "receipt_revision": "420fb9d390a1c84d11ed5a67d027d75fcf031117",
+          "retained_own_account_receipt": {
+            "bytes": 8193,
+            "path": "docs/m3-rec-mean-current-delivery-v1/CONSUMER_READINESS_V1.json",
+            "sha256": "07c84a0ad83b018408697025dc7e528d32bf5138700c3895c9eab0e0a5e97878"
+          },
+          "scope": "Actual retained Website writer identity/account, extended only by applicable user-authorized Website production/capture/reporting work; no new numeric allowance or revival of a closed C/B attempt",
+          "writer_lease_revision": 178
+        },
+        "categories": [
+          "pass_yd",
+          "pass_td",
+          "pass_cmp",
+          "pass_att",
+          "pass_int",
+          "rush_yd",
+          "rush_att",
+          "rec",
+          "rec_yd",
+          "rush_rec_yd",
+          "anytime_td",
+          "nick-chart-ppr-v1"
+        ],
+        "conditioning": "Exact category/native source product contract, explicit participation and missingness; absence is not zero",
+        "consumer_admission": "Challenger source/model/query registration and product/expiry validation remain required before issuance; general-origin acceptance is not M3 admission",
+        "direct_output_route": "Actual future immutable data commit/native capture/fullboard/typed ranking and run identity published via existing PR1 CODEX_RESULT route; no present Dec1 body relabeled as Thursday",
+        "engine_sha256": "34e15646a5abe808c0ed0b4eb49acd1a57364c6fd71114cd473fbe2516173194",
+        "execution_contract": {
+          "capture_schema": "baseline-capture-classic-verified-history-v3",
+          "correction_kind": "verified-history-input-and-membership-v1",
+          "correction_of_model": "sleeper-matchup-classic-presence-strict-v2",
+          "correction_of_source": "ab10cbe2dd3e1d3dbd20fb6d54e45902a1e5cd6f",
+          "engine_sha256": {
+            "pull/books.py": "0b89744960136a4f2e594b61e6df754d357706d8c66a8ae359d8eb02bbfa53f8",
+            "pull/build.py": "2e21a75c016ad97597c3456c5ff7cdcc9e9926ab4e845f8da5673c5873143f55",
+            "pull/gamemodel.py": "2a2519a12ad4993da02ae6bdcdb6c86f2b5a6554ce93a702b550ecde17fb7d1f",
+            "pull/grade.py": "59b1c6b0044c8571f5695b178ede5469b34e6db77c46a75eb98b7780cd184d1e",
+            "pull/history_admission_v1.py": "1ff3dc1c320a8bccaa4fad0711aa84aa1313e11edc06371c0e351f0a1281a3b9",
+            "pull/history_source_anchors_v1.json": "0c416bafec3dd8a33150814f964323fd3703fea657f24b6a4e758d64c8838c5d",
+            "pull/matchup.py": "9c986ed1a96f0cc805a14a1778ad9c33f4b679367928236f0ba7b8a368da1118",
+            "pull/news.py": "17ce1b3b6b72694e6b543bd767e287c26a9d1f6dd5dba2de6c873543036842e9",
+            "pull/scoring.py": "2f99a10341024de523853d71011737d40b88edde1781bb45d2b9dadf5ae617a9",
+            "pull/sources.py": "36555cdbc55d73ba632d5adae1130288f4f532073857c642ac3ebc7e626b0061"
+          },
+          "grading_version": "statistical-presence-verified-int-v7-20261112",
+          "historical_feature_view": "verified-history-admission-v1",
+          "historical_source_index_sha256": "89d755d633f6d3e939b997c2ee7cf638c56be8f3f2ad263e0506d3fce58c1164",
+          "matchup_strength": 1,
+          "model": "sleeper-matchup-classic-verified-history-v3",
+          "normalized_stats_cache": "stat-keys-presence-strict-v3",
+          "original_shadow_model": "original_sleeper_matchup_baseline",
+          "original_shadow_procedure": "original-builder-default-refresh-v1",
+          "original_shadow_source": "89512ed952308dacc1f6a930915ddbcdccd460d9",
+          "schema_version": "weekly-classic-verified-history-execution-v3"
+        },
+        "execution_contract_sha256": "843054d5fcb47c9249b9b382dc7fee6e7f28e8c11c7f86556a580f231a53ada2",
+        "execution_route": "existing .github/workflows/hourly.yml workflow_dispatch on main with same concurrency and publication guards",
+        "fallback": "Actual provider_projection or qualified_history_average base attribution; missing components remain unavailable; no hybrid silently counted as native",
+        "freshness": "Existing maximum-board-age limit plus native source freshness; actual source observation must be at/before cutoff and persistence by issue deadline",
+        "horizon": "player_game;this separate common-asof capture only",
+        "maximum_board_age_seconds": 3600,
+        "model": "sleeper-matchup-classic-verified-history-v3",
+        "policy_sha256": "551ee07861774ba2c90ad0e8097136c359807f92843dde5cd4b96ecffbe958ed",
+        "repository": "NickNicky19/nicks-expert-nfl-picks",
+        "source_implementation": "420fb9d390a1c84d11ed5a67d027d75fcf031117",
+        "unsupported": "Exact nick-chart-ppr-v1 unsupported; legacy fpts retained separately; native availability per category, not forced complete coverage",
+        "weekly_rule": "Existing native build; prior-week-only history; actual model/source clocks and retained event membership"
+      },
+      "thursday_capture_status": "Not scheduled or executed; existing daily08:06Chicago trigger is insufficient for this Thursday origin. Bind actual authorized same-writer manual trigger/dispatcher before calling capture operating. No new scheduler or peer workflow dispatch.",
+      "current_B_review": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/881b8de8215a3f3a792f0220fcff078e63fcfc9f/docs/verified-history-repair-v1/release-20261201/B_REVIEW_HANDOFF_V1.json",
+        "sha256": "891fbad3f27cf191ca8cc8615e6ed245d79f481d4bb2e3d53800d22dc8a15389",
+        "bytes": 5313
+      }
+    }
+  },
+  "owner_returns": {
+    "A": "Exact private recurring handoff received, roster and conditional clock/expiry compatible, named execution account unopened. The historical Over task remains separate.",
+    "B": "B\u2019s full roster, caps and Wednesday W13 preference received. Still needed: current specific supplier/query/serialization/allowed durable model route and live controller enforcement, and applicable checks of A/C. No duplicate fit/cycle to create a Thursday view.",
+    "Website": "Existing Thursday account and publication route received. Bind actual manual dispatcher and execution-specific immutable originals; separately accept or decline the missing-ledger M3 successor and retain genuine model/query preissue source admission."
+  },
+  "charging": "Nonfungible ceilings, including failures and reserves. CPU/controlled wall \u2260 calendar wait. Carry legitimate stage charges once and log an uncertain fit as consumed. Failed gates retain partial originals. No transfers between historic, weekly, review or production accounts.",
+  "renewal": "Research stops after W14, earlier on a scoped terminal gate. A/B/C owners renew before W15 if separately authorized. Website\u2019s Wednesday lane has its own W18 endpoint. No automatic renewal or missed-case makeup.",
+  "scoring": "Website actual grade, source and issue clocks; C grades compatible originals after final qualified outcomes, next existing owner intake and seven-day follow-up. Preserve unknown, DNP, push and void. Each method own selections/matched capacity; ticket success distinct. No combined cross-category numerical score.",
+  "decision": "Native owner execution may proceed when that specific account, event, legal retained bodies and deadline qualify. Four-owner status requires actual four-party origin adoption and issued records. Five scored weeks remains exact-product specific. New forecasts stay SHADOW.",
+  "original_issue": "M3 mean only. C private/reproducible design \u2192 one durable fit claim \u2192 safe model/query \u2192 Website genuine preissue registry/catalog \u2192 late PRE native status \u2192 immutable original, GitHub proof, envelope/readback \u2192 B and Website decisions. Point outputs carry no probability product.",
+  "origin_resolution": {
+    "Wednesday": "Website and B explicitly adopt W13 whole board. C accepts the compatible P2 origin conditionally; first M3 is excluded. A has acknowledged Thursday only. No four-owner Wednesday adoption.",
+    "Thursday": "All four owners accept the conditional W13 first-game clock and cohort. Common eligibility still requires actual native inputs, original and timely persistence.",
+    "request": "Use the recorded conditional origin returns. Match only genuinely compatible issued packets.",
+    "common_latest_reply": "2026-12-02T13:45:00Z",
+    "native_independence": "An unacknowledged all-four origin is not a veto on an individually funded and qualified producer."
+  },
+  "operational_dependencies_with_existing_authority": {
+    "Website-W13-Thursday": {
+      "receipt": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/881b8de8215a3f3a792f0220fcff078e63fcfc9f/docs/verified-history-repair-v1/release-20261201/COMMON_ORIGIN_WEBSITE_ACCEPTANCE_V1.json",
+        "sha256": "1f8989e8b0fe32cfd98676f749f22d7520ad96be0acdf5e271500830ccece88a",
+        "bytes": 10518
+      },
+      "execution_account": "NFL-WEB-PRODUCTION-REPORT-INTEGRATION-20261025-122500Z",
+      "scope": "Existing Website writer/capture/reporting account covers its own accepted W13 Thursday baseline. No supplemental Website CPU request. Need the actual designated authorized manual operator/trigger and a genuine original before deadline.",
+      "existing_packet_route": "Actual future immutable data commit/native capture/fullboard/typed ranking and run identity published via existing PR1 CODEX_RESULT route; no present Dec1 body relabeled as Thursday"
+    }
+  }
+}

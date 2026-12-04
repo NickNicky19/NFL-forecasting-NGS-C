@@ -1,0 +1,669 @@
+{
+  "W12": {
+    "website_registration": "NOV25_UNDER_FIRST_SIX_SNAPSHOT_V1",
+    "ordered_original": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/6815eaa3e3b57eacc4833f43a5710c7bc09d49a5/output/data/weekly-selected-rankings/6e5d3d2af88ef887cefba88a37783ec0c2184a4cce3de305c8266662da07eada.json",
+      "bytes": 11956,
+      "sha256": "6e5d3d2af88ef887cefba88a37783ec0c2184a4cce3de305c8266662da07eada"
+    },
+    "grading": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/displayed-selection-attribution-v1/bae5711e8175827ca0cd28a393d03f8fe767cb271e53abb4e5f533620cce68e6.json",
+      "bytes": 174483,
+      "sha256": "bae5711e8175827ca0cd28a393d03f8fe767cb271e53abb4e5f533620cce68e6"
+    },
+    "immutable_hosted_proof": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/displayed-selection-attribution-v1/FIRST_SIX_HOST_PROOF_V1.json",
+      "bytes": 1426,
+      "sha256": "63b3c658fb3caf973d090afc2df0f3fe9669a69a21d09ffac7496a62f0c7c2f1"
+    },
+    "publication_fence": "2026-11-25T23:02:27.8331881Z",
+    "hosted_by": "2026-11-25T23:03:00Z",
+    "frozen": "2026-11-25T23:02:24.186053+00:00",
+    "earliest_kickoff": "2026-11-26T01:00:00+00:00",
+    "tally": {
+      "dnp": 0,
+      "forecast_sources": {
+        "CURRENT_BASELINE": 6
+      },
+      "hit": 6,
+      "miss": 0,
+      "n_decided": 6,
+      "pct": 100.0,
+      "push": 0,
+      "selected": 6,
+      "unresolved": 0
+    },
+    "ticket_result": "hit",
+    "verification": "C reopened the published ordered six and matched both IDs, threshold, book, side, value, order and model to the Website grades. Website owns outcomes and hosted proof.",
+    "settlement": "Statistical all-six-hit record; price, venue settlement and payout unverified. No later leg replacement.",
+    "unavailable": "Sequential per-arm decision batches and occupied-slot histories are a separate unavailable replay. MISSING_WEEK12_FORECAST_EVIDENCE for a compatible four-owner panel / NOT_ESTABLISHED."
+  },
+  "W13_early": {
+    "owner": "Website",
+    "origin": "EARLY_ORIGIN_SHADOW",
+    "raw_reference": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/weekly-comparison-v1/2026/w13/early/REFERENCE.json",
+      "bytes": 2575107,
+      "sha256": "8c12133b725d5c4945790b220b76bf1e4c1fb01cee4f797e3869b7dc387f8ae9"
+    },
+    "board": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/weekly-comparison-v1/2026/w13/early/BOARD-ad0f6c9b26d7d6050682b2e549b5962c87dde7aac41871828f72b1e53b4b619e.json",
+      "bytes": 4103779,
+      "sha256": "ad0f6c9b26d7d6050682b2e549b5962c87dde7aac41871828f72b1e53b4b619e"
+    },
+    "ranking": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/weekly-comparison-v1/2026/w13/early/RANKING-16168ecd85291a35aa9035f1075f2ca71f6f7b920b586877170648cd35232e84.json",
+      "bytes": 11920,
+      "sha256": "16168ecd85291a35aa9035f1075f2ca71f6f7b920b586877170648cd35232e84"
+    },
+    "server": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/weekly-comparison-v1/2026/w13/early/SERVER-a342a455c2a0719a6ef554e3da43f59b84958d5de706b44bfcdb887c7592b635.json",
+      "bytes": 789,
+      "sha256": "a342a455c2a0719a6ef554e3da43f59b84958d5de706b44bfcdb887c7592b635"
+    },
+    "native_issue": null,
+    "native_generated_UTC": "2026-12-01T19:06:46Z",
+    "native_available_by": "2026-12-01T19:07:21Z",
+    "comparison_packet_issued": "2026-12-01T19:31:16.590733Z",
+    "persistence_not_after": "2026-12-01T19:47:49Z",
+    "full_board": 2118,
+    "issued": 1689,
+    "unavailable": 429,
+    "by_product": {
+      "legacy_reference_point": 1491,
+      "uncalibrated_event_probability": 198
+    },
+    "games": 14,
+    "available_player_games": 447,
+    "selected": {
+      "over": 12,
+      "under": 12
+    },
+    "first_six": 6,
+    "graded": 0,
+    "by_category": [
+      {
+        "category": "pass_yd",
+        "eligible": 47,
+        "issued": 47,
+        "unavailable": 0,
+        "graded": 0,
+        "selected": 3,
+        "fallbacks": 19,
+        "fallback_attribution_unknown": 0
+      },
+      {
+        "category": "pass_td",
+        "eligible": 40,
+        "issued": 40,
+        "unavailable": 0,
+        "graded": 0,
+        "selected": 1,
+        "fallbacks": 12,
+        "fallback_attribution_unknown": 0
+      },
+      {
+        "category": "pass_cmp",
+        "eligible": 47,
+        "issued": 47,
+        "unavailable": 0,
+        "graded": 0,
+        "selected": 2,
+        "fallbacks": 19,
+        "fallback_attribution_unknown": 0
+      },
+      {
+        "category": "pass_att",
+        "eligible": 48,
+        "issued": 48,
+        "unavailable": 0,
+        "graded": 0,
+        "selected": 1,
+        "fallbacks": 20,
+        "fallback_attribution_unknown": 0
+      },
+      {
+        "category": "pass_int",
+        "eligible": 38,
+        "issued": 38,
+        "unavailable": 0,
+        "graded": 0,
+        "selected": 0,
+        "fallbacks": 10,
+        "fallback_attribution_unknown": 0
+      },
+      {
+        "category": "rush_yd",
+        "eligible": 160,
+        "issued": 160,
+        "unavailable": 0,
+        "graded": 0,
+        "selected": 2,
+        "fallbacks": 39,
+        "fallback_attribution_unknown": 0
+      },
+      {
+        "category": "rush_att",
+        "eligible": 113,
+        "issued": 113,
+        "unavailable": 0,
+        "graded": 0,
+        "selected": 3,
+        "fallbacks": 20,
+        "fallback_attribution_unknown": 0
+      },
+      {
+        "category": "rec",
+        "eligible": 394,
+        "issued": 394,
+        "unavailable": 0,
+        "graded": 0,
+        "selected": 6,
+        "fallbacks": 52,
+        "fallback_attribution_unknown": 0
+      },
+      {
+        "category": "rec_yd",
+        "eligible": 394,
+        "issued": 394,
+        "unavailable": 0,
+        "graded": 0,
+        "selected": 4,
+        "fallbacks": 52,
+        "fallback_attribution_unknown": 0
+      },
+      {
+        "category": "rush_rec_yd",
+        "eligible": 210,
+        "issued": 210,
+        "unavailable": 0,
+        "graded": 0,
+        "selected": 2,
+        "fallbacks": 19,
+        "fallback_attribution_unknown": 0
+      },
+      {
+        "category": "anytime_td",
+        "eligible": 627,
+        "issued": 198,
+        "unavailable": 429,
+        "graded": 0,
+        "selected": 0,
+        "fallbacks": 0,
+        "fallback_attribution_unknown": 0
+      },
+      {
+        "category": "nick-chart-ppr-v1",
+        "eligible": 0,
+        "issued": 0,
+        "unavailable": 0,
+        "graded": 0,
+        "selected": 0,
+        "fallbacks": 0,
+        "fallback_attribution_unknown": 0
+      }
+    ],
+    "received_by_C": true,
+    "reviewed": "C checked original reference/board/ranking/proof hashes and available/eligible counts. Native outcomes and independent B output review pending.",
+    "publication_scope": "Already-issued baseline. Early reference readback bounds persistence. Native quote publication and exact original post-acquisition issue remain unknown."
+  },
+  "W12_strength": {
+    "reference": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/output/data/matchup-strength-v1/W12_STRENGTH_RESULTS_V1.json",
+      "bytes": 292286,
+      "sha256": "da8fb8a7889cb7fce2a6976596bcb2747804e45f913ecd3c5c8c6c0688c1566c"
+    },
+    "preregistration": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/3375803feac7fe05341140e11594e76e9319086d/docs/matchup-strength-v1/PREREGISTRATION_V1.json",
+      "bytes": 5598,
+      "sha256": "af4ad8ee3e542604c235d46ef94ee207afc0675538b89cf9c0d6d37ba1b93dfd"
+    },
+    "primary": "pass_int alpha0 vs corrected alpha1 paired point MAE",
+    "secondary": "alpha0.5 vs corrected alpha1",
+    "pair": {
+      "0": {
+        "MAE": {
+          "bootstrap_draws": 1000,
+          "difference_candidate_minus_control": -0.04588235294117644,
+          "duplicate_offer_views_not_independent": {
+            "candidate": 0,
+            "control": 0
+          },
+          "games": 13,
+          "historical": "Descriptive exposed-history interval, not confirmation.",
+          "lower": -0.0717647058823529,
+          "paired_cases": 17,
+          "seed": 20261201,
+          "uncertainty": "PAIRED_GAME_CLUSTER_PERCENTILE_95",
+          "upper": -0.01999999999999999
+        },
+        "ordinary_margin": {
+          "accuracy_difference_candidate_minus_control": 0,
+          "bootstrap_draws": 1000,
+          "candidate_only_correct": 0,
+          "control_only_correct": 0,
+          "games": 5,
+          "lower": 0,
+          "paired_decided": 6,
+          "product": "ordinary_margin",
+          "scope": "Same actual offered cases, both procedures decided; own-system coverage remains separate.",
+          "seed": 20261201,
+          "side_disagreements": 0,
+          "uncertainty": "PAIRED_GAME_CLUSTER_PERCENTILE_95_DESCRIPTIVE",
+          "upper": 0
+        },
+        "strict": {
+          "accuracy_difference_candidate_minus_control": 0,
+          "bootstrap_draws": 1000,
+          "candidate_only_correct": 0,
+          "control_only_correct": 0,
+          "games": 10,
+          "lower": 0,
+          "paired_decided": 13,
+          "product": "strict",
+          "scope": "Same actual offered cases, both procedures decided; own-system coverage remains separate.",
+          "seed": 20261201,
+          "side_disagreements": 0,
+          "uncertainty": "PAIRED_GAME_CLUSTER_PERCENTILE_95_DESCRIPTIVE",
+          "upper": 0
+        }
+      },
+      "0.5": {
+        "MAE": {
+          "bootstrap_draws": 1000,
+          "difference_candidate_minus_control": -0.027058823529411743,
+          "duplicate_offer_views_not_independent": {
+            "candidate": 0,
+            "control": 0
+          },
+          "games": 13,
+          "historical": "Descriptive exposed-history interval, not confirmation.",
+          "lower": -0.0438095238095238,
+          "paired_cases": 17,
+          "seed": 20261201,
+          "uncertainty": "PAIRED_GAME_CLUSTER_PERCENTILE_95",
+          "upper": -0.011111111111111108
+        },
+        "ordinary_margin": {
+          "accuracy_difference_candidate_minus_control": 0,
+          "bootstrap_draws": 1000,
+          "candidate_only_correct": 0,
+          "control_only_correct": 0,
+          "games": 6,
+          "lower": 0,
+          "paired_decided": 7,
+          "product": "ordinary_margin",
+          "scope": "Same actual offered cases, both procedures decided; own-system coverage remains separate.",
+          "seed": 20261201,
+          "side_disagreements": 0,
+          "uncertainty": "PAIRED_GAME_CLUSTER_PERCENTILE_95_DESCRIPTIVE",
+          "upper": 0
+        },
+        "strict": {
+          "accuracy_difference_candidate_minus_control": 0,
+          "bootstrap_draws": 1000,
+          "candidate_only_correct": 0,
+          "control_only_correct": 0,
+          "games": 10,
+          "lower": 0,
+          "paired_decided": 13,
+          "product": "strict",
+          "scope": "Same actual offered cases, both procedures decided; own-system coverage remains separate.",
+          "seed": 20261201,
+          "side_disagreements": 0,
+          "uncertainty": "PAIRED_GAME_CLUSTER_PERCENTILE_95_DESCRIPTIVE",
+          "upper": 0
+        }
+      }
+    },
+    "release": "Exposed retrospective; other categories exploratory. Prospective W13–16 is the Website Wednesday protocol."
+  },
+  "closed_tasks": "W12 archive grades, prior masks and all other frozen studies remain at their original scope. No new comparative outcomes in this intake.",
+  "W13_corrected_native": {
+    "product": "sleeper-matchup-classic-verified-history-v3",
+    "previous": "sleeper-matchup-classic-presence-strict-v2",
+    "capture": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/data/current-classic-verified-history/2026/w13/6a8dbfde470dab956cf3af943318f90de456cf852338ba477ed0511a2365223e.json.gz",
+      "bytes": 112423,
+      "sha256": "33c07e73eb4bb475bf75e4409ed46d77902ecab9589c915f45a50259ac5f9ce2"
+    },
+    "receipt_payload_sha256": "dc955d206e5c8f6895e0450763730abf120f4b44fd04f134609183a1fd039fab",
+    "board": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/output/data/week.json",
+      "bytes": 5317099,
+      "sha256": "5835f3f3db3ea9225f23fbb8c4ec4145c04627f2a3fa06136782011802749256"
+    },
+    "ranked_original": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/output/data/weekly-selected-rankings/b573fd405e50f2857b029c5a8847adbb22c0539f4de77f5eb186f50d1d963833.json",
+      "bytes": 11986,
+      "sha256": "b573fd405e50f2857b029c5a8847adbb22c0539f4de77f5eb186f50d1d963833"
+    },
+    "health": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/446a20316363bdf851902d607c35121e6bfd9b6c/output/data/health.json",
+      "bytes": 1365,
+      "sha256": "93a56f08ef947de5dbe833b8e8414aa5d552dbdcd1d1b8d80e38519486aaf7db"
+    },
+    "repo_commit": "446a20316363bdf851902d607c35121e6bfd9b6c",
+    "first_native_capture": "2026-12-01T21:18:51.369176Z",
+    "feature_cutoff": "2026-12-01T21:18:42.166390+00:00",
+    "generator_clock": "2026-12-01T21:18:48.704593+00:00",
+    "server_run": "https://github.com/NickNicky19/nicks-expert-nfl-picks/actions/runs/46747087502",
+    "persisted_by_UTC": "2026-12-01T21:19:33Z",
+    "scope": "Separate native W13 refresh. Original early v2 packet, Wednesday primary and Thursday proposal have independent identities.",
+    "full_native_board_props": 2122,
+    "native_capture_rows": 1692,
+    "issue_scope": "Observed original website capture, bounded by the hosted workflow completion; no invented provider quote timestamps.",
+    "by_category": {
+      "pass_yd": 48,
+      "pass_td": 41,
+      "pass_cmp": 48,
+      "pass_att": 49,
+      "pass_int": 39,
+      "rush_yd": 161,
+      "rush_att": 113,
+      "rec": 393,
+      "rec_yd": 393,
+      "rush_rec_yd": 210,
+      "anytime_td": 197,
+      "nick-chart-ppr-v1": 0
+    },
+    "point_forecasts": 1495,
+    "native_anytime_event_values": 197,
+    "original_anytime_value_field": "On the original served board use props[].td_chance as an uncalibrated binary event estimate. The companion compressed capture preserves raw_projection=proj with probability=null. Do not grade that raw numeric projection as event probability or as a complete TD count.",
+    "numeric_base_source": {
+      "provider_projection": 1218,
+      "qualified_history_average": 277
+    },
+    "games": 14,
+    "player_games": 447,
+    "native_real_line_props": 216,
+    "native_reference_only_props": 1906,
+    "selected_source_counts": {
+      "over": {
+        "CURRENT_BASELINE": 12
+      },
+      "under": {
+        "CURRENT_BASELINE": 12
+      }
+    },
+    "technical_repair": {
+      "CORROBORATED_NATIVE_KNOWN": 40,
+      "SUPPLEMENTAL_KNOWN": 48
+    },
+    "feature_version": "verified-history-admission-v1-event-membership",
+    "source_validation": {
+      "explicit_zero_cases": 48,
+      "first_verified_available_at": "2026-12-01T19:01:52.625543+00:00",
+      "index_sha256": "89d755d633f6d3e939b997c2ee7cf638c56be8f3f2ad263e0506d3fce58c1164",
+      "population_limit": "Selected-case collected partial88; population reporting separately covers native history rows.",
+      "positive_cases": 40,
+      "reopened_at": "2026-12-01T21:18:32.405261+00:00",
+      "schema_version": "verified-history-admission-v1",
+      "source_bodies": 63,
+      "source_clock_scope": "Conservative actual availability now; no original W4-W9 backdating.",
+      "validated_cases": 88
+    },
+    "population_coverage": {
+      "anytime_td": {
+        "all_native_universe_rows": 8784,
+        "eligible_rows": 6775,
+        "membership_conflict_rows": 1,
+        "native_known": 22,
+        "participation_unknown": 2564,
+        "played_rows": 4211,
+        "role_current_roster_proxy": 1350,
+        "role_excluded_or_unknown": 2009,
+        "role_retained_event_record": 5425,
+        "still_unknown": 4189
+      },
+      "fpts": {
+        "all_native_universe_rows": 8784,
+        "eligible_rows": 7724,
+        "membership_conflict_rows": 1,
+        "participation_unknown": 3079,
+        "played_rows": 4645,
+        "role_current_roster_proxy": 1727,
+        "role_excluded_or_unknown": 1060,
+        "role_retained_event_record": 5997,
+        "still_unknown": 4645
+      },
+      "pass_att": {
+        "all_native_universe_rows": 8784,
+        "eligible_rows": 949,
+        "membership_conflict_rows": 1,
+        "native_known": 402,
+        "participation_unknown": 515,
+        "played_rows": 434,
+        "role_current_roster_proxy": 377,
+        "role_excluded_or_unknown": 7835,
+        "role_retained_event_record": 572,
+        "still_unknown": 32
+      },
+      "pass_cmp": {
+        "all_native_universe_rows": 8784,
+        "eligible_rows": 949,
+        "membership_conflict_rows": 1,
+        "native_known": 391,
+        "participation_unknown": 515,
+        "played_rows": 434,
+        "role_current_roster_proxy": 377,
+        "role_excluded_or_unknown": 7835,
+        "role_retained_event_record": 572,
+        "still_unknown": 43
+      },
+      "pass_int": {
+        "all_native_universe_rows": 8784,
+        "eligible_rows": 949,
+        "membership_conflict_rows": 1,
+        "native_known": 200,
+        "participation_unknown": 515,
+        "played_rows": 434,
+        "role_current_roster_proxy": 377,
+        "role_excluded_or_unknown": 7835,
+        "role_retained_event_record": 572,
+        "still_unknown": 186,
+        "supplemental_known": 48
+      },
+      "pass_td": {
+        "all_native_universe_rows": 8784,
+        "eligible_rows": 949,
+        "membership_conflict_rows": 1,
+        "native_known": 285,
+        "participation_unknown": 515,
+        "played_rows": 434,
+        "role_current_roster_proxy": 377,
+        "role_excluded_or_unknown": 7835,
+        "role_retained_event_record": 572,
+        "still_unknown": 149
+      },
+      "pass_yd": {
+        "all_native_universe_rows": 8784,
+        "eligible_rows": 949,
+        "membership_conflict_rows": 1,
+        "native_known": 389,
+        "participation_unknown": 515,
+        "played_rows": 434,
+        "role_current_roster_proxy": 377,
+        "role_excluded_or_unknown": 7835,
+        "role_retained_event_record": 572,
+        "still_unknown": 45
+      },
+      "rec": {
+        "all_native_universe_rows": 8784,
+        "eligible_rows": 6775,
+        "membership_conflict_rows": 1,
+        "native_known": 2510,
+        "participation_unknown": 2564,
+        "played_rows": 4211,
+        "role_current_roster_proxy": 1350,
+        "role_excluded_or_unknown": 2009,
+        "role_retained_event_record": 5425,
+        "still_unknown": 1701
+      },
+      "rec_yd": {
+        "all_native_universe_rows": 8784,
+        "eligible_rows": 6775,
+        "membership_conflict_rows": 1,
+        "native_known": 2491,
+        "participation_unknown": 2564,
+        "played_rows": 4211,
+        "role_current_roster_proxy": 1350,
+        "role_excluded_or_unknown": 2009,
+        "role_retained_event_record": 5425,
+        "still_unknown": 1720
+      },
+      "rush_att": {
+        "all_native_universe_rows": 8784,
+        "eligible_rows": 1829,
+        "membership_conflict_rows": 1,
+        "native_known": 829,
+        "participation_unknown": 691,
+        "played_rows": 1138,
+        "role_current_roster_proxy": 360,
+        "role_excluded_or_unknown": 6955,
+        "role_retained_event_record": 1469,
+        "still_unknown": 309
+      },
+      "rush_rec_yd": {
+        "all_native_universe_rows": 8784,
+        "eligible_rows": 4935,
+        "membership_conflict_rows": 1,
+        "native_known": 706,
+        "participation_unknown": 1962,
+        "played_rows": 2973,
+        "role_current_roster_proxy": 1011,
+        "role_excluded_or_unknown": 3849,
+        "role_retained_event_record": 3924,
+        "still_unknown": 2267
+      },
+      "rush_yd": {
+        "all_native_universe_rows": 8784,
+        "eligible_rows": 2778,
+        "membership_conflict_rows": 1,
+        "native_known": 1179,
+        "participation_unknown": 1206,
+        "played_rows": 1572,
+        "role_current_roster_proxy": 737,
+        "role_excluded_or_unknown": 6006,
+        "role_retained_event_record": 2041,
+        "still_unknown": 393
+      }
+    },
+    "exact_source_commit": "420fb9d390a1c84d11ed5a67d027d75fcf031117",
+    "outcomes_graded": 0,
+    "served": {
+      "observed_UTC": [
+        "2026-12-01T21:40:44.893221+00:00",
+        "2026-12-01T21:40:45.503895+00:00",
+        "2026-12-01T21:40:45.696212+00:00"
+      ],
+      "body_matches": [
+        true,
+        true,
+        true
+      ],
+      "board_sha256": "5835f3f3db3ea9225f23fbb8c4ec4145c04627f2a3fa06136782011802749256",
+      "scope": "Website observed eight matching Pages responses, Chromium widths 320/390/1280 and exact typed ordering/values. C separately matched three served objects. Rollback documented and unexecuted; B disposition pending in the owner release.",
+      "website_release": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/881b8de8215a3f3a792f0220fcff078e63fcfc9f/docs/verified-history-repair-v1/release-20261201/RELEASE_RECEIPT_V1.json",
+        "sha256": "05f35436117c01594d7ee3642ce755f85fe8a78b304cf8a5ceb35f884e556d07",
+        "bytes": 27813
+      },
+      "website_direct_browser": {
+        "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/881b8de8215a3f3a792f0220fcff078e63fcfc9f/docs/verified-history-repair-v1/release-20261201/SERVED_CONSUMPTION_V1.json",
+        "sha256": "473369fd6e6fcb6e6ea8f0e4d725f8826fcc7870727772c461330d23244764ad",
+        "bytes": 6706
+      },
+      "representative_values": [
+        {
+          "name": "Jordan Love",
+          "player_id": "6804",
+          "category": "pass_int",
+          "forecast": 0.5,
+          "provider_projection": 0.51,
+          "forecast_base": 0.51,
+          "forecast_base_source": "provider_projection",
+          "factor": 0.977,
+          "line": 0.5,
+          "line_source": "ours",
+          "lean": null,
+          "kind": "changed_INT_provider"
+        },
+        {
+          "name": "Davis Allen",
+          "player_id": "10214",
+          "category": "rec",
+          "forecast": 2.14,
+          "provider_projection": null,
+          "forecast_base": 1.875,
+          "forecast_base_source": "qualified_history_average",
+          "factor": 1.139,
+          "line": 2.5,
+          "line_source": "ours",
+          "lean": null,
+          "kind": "history_fallback_missing_provider"
+        },
+        {
+          "name": "Gregory Desrosiers Jr.",
+          "player_id": "13603",
+          "category": "rec",
+          "forecast": 0,
+          "provider_projection": 0,
+          "forecast_base": 0,
+          "forecast_base_source": "provider_projection",
+          "factor": 1.163,
+          "line": 0.5,
+          "line_source": "ours",
+          "lean": null,
+          "kind": "genuine_zero_projection"
+        },
+        {
+          "name": "Davis Allen",
+          "player_id": "10214",
+          "category": "anytime_td",
+          "forecast": null,
+          "provider_projection": null,
+          "forecast_base": null,
+          "forecast_base_source": null,
+          "factor": null,
+          "line": 0.5,
+          "line_source": null,
+          "lean": null,
+          "kind": "unavailable_probability"
+        }
+      ]
+    },
+    "comparison": "Separate full-system native capture. Do not add repeated players/forecasts to EARLY_ORIGIN_SHADOW. No comparative accuracy before qualified game outcomes.",
+    "count_versus_event_check": {
+      "paired_nonnull": 197,
+      "raw_projection_differs_from_board_td_chance": 160
+    },
+    "eligible_physical_props": 2122,
+    "exact_unavailable": 430,
+    "unavailable_by_category": {
+      "anytime_td": 430
+    },
+    "missing_state": "All 430 unmapped keys were anytime_td with null proj, td_chance and adj. Exact chart PPR is unsupported outside this native board.",
+    "proof_scope": "C verified the original compressed payload checksum, board checksum, served model and actual capture rows by player/event/category. Original provider and line publication remain unknown.",
+    "native_capture_ATD_semantics": {
+      "fullboard_anytime_props": 627,
+      "fullboard_uncalibrated_event_probabilities": 197,
+      "native_row_probability_field": "NULL;these are ATD-related projected-TD-count rows, not encoded probability rows",
+      "native_rows": 197,
+      "prior_v2_clarification": "Earlier v2 ATD-related native rows similarly did not encode the associated fullboard probabilities. Do not change the original packet or interpret them as actual-line wins.",
+      "probability_source": "bound fullboard input output/data/week.json; not native probability field"
+    },
+    "funding_and_runtime": {
+      "A_B_C_scientific_accounts_used": false,
+      "account": "existing Website writer/production/capture/reporting authority",
+      "full_preparation_overhead_metered": false,
+      "scheduling_reliability": "One successful push-triggered run; next configured daily trigger is not an observed unattended success",
+      "wall_measures": "153-second hosted job;158 seconds created-to-complete; not CPU charges"
+    },
+    "B_review_handoff": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/881b8de8215a3f3a792f0220fcff078e63fcfc9f/docs/verified-history-repair-v1/release-20261201/B_REVIEW_HANDOFF_V1.json",
+      "sha256": "891fbad3f27cf191ca8cc8615e6ed245d79f481d4bb2e3d53800d22dc8a15389",
+      "bytes": 5313
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "C-INT-FEATURE-REPAIR-INTAKE-20261201-v1",
+  "implementation_owner": "NickNicky19/nicks-expert-nfl-picks",
+  "reviewer": "B",
+  "coordinator": "C",
+  "evidence": "HISTORY_REPAIR_EVIDENCE.json",
+  "production_head_checked": "ab10cbe2dd3e1d3dbd20fb6d54e45902a1e5cd6f",
+  "current_state": "GRADING_OVERRIDE_PRESENT;SPARSE_HISTORY_AND_MATCHUP_PATHS_CONFIRMED;C_FIXED_MEMBERSHIP_REPLAY_COMPLETE;OWNER_FEATURE_RELEASE_UNRECEIVED",
+  "proof": {
+    "path": "output/data/verified-int-v1/index-v2.json",
+    "sha256": "89d755d633f6d3e939b997c2ee7cf638c56be8f3f2ad263e0506d3fce58c1164",
+    "bytes": 261990,
+    "initial_revision": "64793c414c6052ca3d3bb1100c8180add0d2c771",
+    "github_run": 43336056601,
+    "server_present_by_UTC": "2026-11-13T00:18:48Z",
+    "scope": "86 W5–9 rows under prior review plus the Website's distinct two-row W4 append. Real observed final-player INT counts. Statistical settlement and input historical eligibility are separate."
+  },
+  "owner_change": [
+    "Introduce a separately versioned, origin-as-of football observation adapter upstream of pull/build.py::build_history, player_props and pull/matchup.py::Matchups. Preserve pull/grade.py and all previous archives. Admit direct explicit native values first; matching supplement confirms, disagreement is a conflict, missing stays unknown. Never infer game entry from the supplemented value.",
+    "Key by season, week, native game and stable player, with source-version hash, source cell, game finality, historical event team/opponent/position and separate participation evidence. Track event, original observation, publication/server proof, version effective time, revision and as-of cutoff. Both peer rows against D and their other-game denominators use exactly the same admitted history. Apply the rule to every compatible verified observation independent of the old choice of player, line, side, or result. The selected 88 alone cannot certify the rest of the league.",
+    "Enumerate intended historical population as actual eligible quarterback player-games from each event's as-of team/position and independent participation evidence; include all cases, all exclusions and unknowns. Persist that membership separate from the forecast-time target roster. Do not apply today's positions/teams to earlier games to qualify a release. Report eligible, native, supplemented, unknown, conflict, excluded, distinct games and source availability by week.",
+    "Compare three separately versioned inputs on the same code: original archived board; fixed membership with only the explicit-zero additions; effective historical membership/new coverage. Document roster and coverage effects separately. For each target and factor retain member/source IDs and eligibility/exclusion reasons, target known history/base, opponent actual numerator, other-game expectations and peer denominator, n and distinct games, raw ratio, n/(n+8), clipping, Python rounding and final point. Preserve priors and rounded vs unrounded inputs.",
+    "Save reusable source snapshots, derived admission ledger, exact starter/roster and source/model/selector/grader hashes before genuine issuance, then original values and server proof. Compare old/new numerical, ordinary-margin, full-selector membership and abstentions separately. Replay one future original from a clean checkout and bind readback. B checks the actual eligible evidence. Website uses its existing release and rollback path and verifies fresh served rows with versions and expiry. PR26 landing remains separate."
+  ],
+  "regressions": [
+    "Explicit count 0 with independent participation is admissible. Unknowns, DNP, wrong player/game/stat, nonfinal, future observation, conflict, duplicate observations and role/team changes preserve their exact dispositions.",
+    "A source arriving in November cannot alter an original October forecast. Source-neutral numerical feed unchanged. Combined outcomes require their component contracts; verify grading-v7 fixture and original archive hashes before/after.",
+    "Both target and opponent/other-game inputs reflect the same version. Counts reconcile on the event-effective universe, replay fixed zero-only factors against workbook, retain full case diffs even if no recommendation changed."
+  ],
+  "follow_through": [
+    {
+      "target": "anytime_td",
+      "executor": "Website evidence owner; C checks own inherited event",
+      "deliverable": "Separate YES-known-positive, complete historical TD count, projected TD magnitude, complete rate denominator and calibrated probability. Missing parts can preclude count or rate even when YES is known; no invented NO side."
+    },
+    {
+      "target": "nick-chart-ppr-v1",
+      "executor": "Website for its source feed; C for exact inherited weights",
+      "deliverable": "Bind every required component, including rare terms and qualified explicit zeros, or leave chart unknown. Propose any provider-total comparison under a distinct identity."
+    },
+    {
+      "target": "snaps and participation",
+      "executor": "Website source owner; A/B/C each check their own adapters",
+      "deliverable": "Unit, numerator, denominator, source age, offense/team scope, actual historical event position; distinguish appeared, inactive, reported zero, unknown and incomplete snap share."
+    },
+    {
+      "target": "aggregate identities",
+      "executor": "Website for its intake; C for compatible comparison",
+      "deliverable": "Check exact additive counts/yards and shared game/player scope. Keep signed yards and unknown components; numerical median additivity is not a source contract."
+    }
+  ],
+  "applicability": {
+    "A": {
+      "source": "NFL-forecasting@1afba509cfb34558a50c5d360e41b58471cb47c7/reports/abc-championship/audit-remediation-20261105/README.md",
+      "state": "Earlier owner audit admitted. No same-88 input/feature trace received for current A producers. A checks its protected history by original key and version; unchanged eligible products remain eligible."
+    },
+    "B": {
+      "source": "NFL-forecasting-V2@ac4d1447834b3510f0a7df81756c97684be81275/reports/audit-remediation-20261105-v1/B/B_AUDIT_REMEDIATION_REPORT.md",
+      "state": "B previously checked 439 required source cells including 46 explicit zero component cells. That population is distinct. B binds the relevant current B intake and cached features before claiming effect; C verifies B's own contribution."
+    },
+    "C": {
+      "source": "sources/category-decision-release-01/current_facts_2026.csv.gz",
+      "state": "84 bound counts agree (45 explicit zeros, 39 positives), four have no qualified C identity binding. C M3-0 reception E0_OP does not use INT as an input. Preserve fitted semantics and historical results. Other source versions are not inferred."
+    },
+    "Website": {
+      "deployed_source": "stat-keys-presence-strict-v3",
+      "deployed_model": "sleeper-matchup-classic-presence-strict-v2",
+      "deployed_grader": "statistical-presence-verified-int-v7-20261112",
+      "reviewed_site_policy": "e5c25d5766cd6f50d2fdaf8f1a52bade1599d2d0",
+      "feature_successor": null,
+      "first_corrected_original": null,
+      "served_corrected_values": null
+    }
+  },
+  "strength": "The Website may run the frozen five views on admitted corrected b_v and f_v only. C's read-only checker src/weekly_matchup_acceptance.py verifies produced arithmetic. Presence correction needs no hit-rate hurdle; scientific test and activation have distinct evidence."
+}

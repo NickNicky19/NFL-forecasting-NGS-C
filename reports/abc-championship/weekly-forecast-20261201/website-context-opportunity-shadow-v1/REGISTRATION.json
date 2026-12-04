@@ -1,0 +1,181 @@
+{
+  "id": "WEBSITE-CONTEXT-OPPORTUNITY-SHADOW-2026-V1",
+  "status": "HISTORICAL_GRADES_AND_W13_COMPANIONS_RECEIVED;B_REVIEW_COMPLETE_IN_SCOPE;O1_SHADOW",
+  "owner": "Website existing writer implements, captures, freezes, reopens, grades and reports",
+  "review": "B independently reviews new code, field admission, frozen forecast/list and outcome bodies when published. The supplied adapter review and B’s strength review are separate.",
+  "coordinator": "C records versions, clocks, actual receipts and scoped review in existing ledgers. A has no new task.",
+  "controlling_owner_protocol": {
+    "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/7f1f962eb2949516c884c4dd2f3b7bda2609f536/reports/context-opportunity-shadow-v1/PROTOCOL.md",
+    "bytes": 6013,
+    "sha256": "63bfb80919863238131a2b62b7805eacee0a8bf2527dfbb78d9be39983f2e5d5"
+  },
+  "submitted": "https://github.com/NickNicky19/nicks-expert-nfl-picks/pull/1#issuecomment-7357548015",
+  "parent_evidence": "WEBSITE-W1W12-MATCHUP-STRENGTH-2026-V1",
+  "received_package": "HANDOFF_RECEIPT.json",
+  "roster": {
+    "O0": "Literal saved Website point for each historical board or verified-history-v3 point on a new board.",
+    "O1": "QB passing yards only. For exact native provider or qualified native reconstructed fallback bases Y (yards), A (attempts), estimate the two frozen increments against a prior-week paired QB peer cohort. O0 for the other eleven contracts in the hybrid full-board selector.",
+    "C2": "RESERVED_INACTIVE. Weather, venue and injury may be captured under their own clocks. No numerical coefficient or enabled context arm."
+  },
+  "functional": {
+    "target": "Website point for full-game passing yards, including injury-shortened and low-volume outcomes. Statistical appearance, DNP, missing, zero and abstention retain native meanings. No probability output.",
+    "equation": "workload = (Y/A)*sum(a_i-m_i)/(n+8); efficiency = A*sum(y_i-a_i*r_i)/(sum(a_i)+8*mean(m_i)); O1 = round(clip(Y+workload+efficiency, 0.75*Y, 1.25*Y), 2) with native Python rounding.",
+    "inputs": "a_i,y_i are actual earlier attempts and yards versus the target opponent. m_i is mean attempts over other paired prior games; r_i is total other paired yards divided by total other paired attempts. Positive other attempt total, distinct weeks and valid role are required; retain genuine zeros. Board-QB cohort is a proxy; incumbent similarity band is one half to twice the target’s known mean yards, otherwise the native minimum.",
+    "history": "Same season, earlier weeks only, pair on week and opponent; accumulate eligible earlier observations without fitting. Never supply target-game attempts or award full-game imputed yards.",
+    "fallback": "Website executable: unavailable on nonfinite/missing control. Otherwise use O0 if the peer pool is empty, yard base missing/negative, or attempt base missing/nonpositive; all other valid rows use O1."
+  },
+  "evaluation": {
+    "historical": "W6–8 exposed development; W9–12 separate exposed chronological comparison on boarded origins T−30, source age at most 24h; W1–3 missing common boards, W4 partial, W5 too old. W6–7/W8/W9–12 keep their own model strata.",
+    "optional_W13": "At most one genuinely late W13 SHADOW capture using a published board <24h old for still-unstarted games. No Wednesday backfill.",
+    "prospective": [
+      {
+        "week": 14,
+        "prepare_UTC": "2026-12-09T14:06:00Z",
+        "cutoff_UTC": "2026-12-09T14:30:00Z",
+        "deadline_UTC": "2026-12-09T16:00:00Z",
+        "cutoff_Chicago": "2026-12-09T08:30:00-06:00",
+        "deadline_Chicago": "2026-12-09T10:00:00-06:00"
+      },
+      {
+        "week": 15,
+        "prepare_UTC": "2026-12-16T14:06:00Z",
+        "cutoff_UTC": "2026-12-16T14:30:00Z",
+        "deadline_UTC": "2026-12-16T16:00:00Z",
+        "cutoff_Chicago": "2026-12-16T08:30:00-06:00",
+        "deadline_Chicago": "2026-12-16T10:00:00-06:00"
+      },
+      {
+        "week": 16,
+        "prepare_UTC": "2026-12-23T14:06:00Z",
+        "cutoff_UTC": "2026-12-23T14:30:00Z",
+        "deadline_UTC": "2026-12-23T16:00:00Z",
+        "cutoff_Chicago": "2026-12-23T08:30:00-06:00",
+        "deadline_Chicago": "2026-12-23T10:00:00-06:00"
+      },
+      {
+        "week": 17,
+        "prepare_UTC": "2026-12-30T14:06:00Z",
+        "cutoff_UTC": "2026-12-30T14:30:00Z",
+        "deadline_UTC": "2026-12-30T16:00:00Z",
+        "cutoff_Chicago": "2026-12-30T08:30:00-06:00",
+        "deadline_Chicago": "2026-12-30T10:00:00-06:00"
+      },
+      {
+        "week": 18,
+        "prepare_UTC": "2027-01-06T14:06:00Z",
+        "cutoff_UTC": "2027-01-06T14:30:00Z",
+        "deadline_UTC": "2027-01-06T16:00:00Z",
+        "cutoff_Chicago": "2027-01-06T08:30:00-06:00",
+        "deadline_Chicago": "2027-01-06T10:00:00-06:00"
+      }
+    ],
+    "coverage": "Count all five consecutive W14–18 Wednesdays, including late/missed/unsupported; immutable creation and persistence before the 16:00 UTC deadline, actual materialization before 14:30 UTC cutoff. Preserve true native horizons.",
+    "primary": "One prospective paired O1 minus O0 QB passing-yard MAE contrast. Track signed prediction-minus-actual bias, RMSE, above/below/exact, eligible/issued/available/known, fallback, unknown and DNP.",
+    "practical_rule": "Website froze >=1 yard paired MAE improvement, <=2 percentage points availability loss, <=2 yards worse absolute bias and a game-cluster interval supporting improvement. Existing product-specific five-week and source rules apply.",
+    "policies": "Score strict and ordinary sides, each hybrid arm’s own common pre-slate Top 12 lists and overlaps, supported arm-specific started-slot prefixes, and weekly first-six outcomes separately. Preserve baseline abstentions and selected unknowns. No ticket inference from leg rate.",
+    "uncertainty": "1,000 draws; seed 20261202. Resample games for point/direction and weeks for lists/tickets. No interval below two clusters. Other outcomes exploratory."
+  },
+  "authority": {
+    "owner": "Use Website existing analysis, retention and sole writer; separate B existing independent-review route. C uses coordinator reporting. No new scientific allowance inferred; no shortfall demonstrated.",
+    "bounds": "One deterministic pilot, zero fits. Per capture at most one scoreboard and one coordinate lookup, at most three NWS requests per matched venue, no retries, 128 MiB total source bytes, 90s acquisition, per-request timeouts. Preserve source-specific rights, no third-party full-body publication without permission. No new scheduler.",
+    "handoff": "Website publishes protocol, code, frozen points/lists, separately bound grades and timing on its existing PR1 CODEX_RESULT route. B returns scoped review to C PR65. Fresh actions use actual executed owner accounts."
+  },
+  "four_required_repairs": [
+    "Verify actuals against admitted event/player/stat fields and the forecast player/team/opponent relationship; quarantine unresolved mappings.",
+    "Bind neutral-site flag to event evidence and qualify venue identity, coordinates, roof/field exposure separately.",
+    "Reject or mark unverified each raw NWS update that postdates the earliest claimed observation; retain valid intervals, revisions and persistence anchors.",
+    "Cross-bind target category, opponent, role and target mean to its referenced factor trace; independent arithmetic does not establish that link."
+  ],
+  "state": {
+    "prepared": "Owner protocol, executable and freeze received",
+    "captured": "14 W13 event-bound contexts; weather qualified for context only in 8, unsupported in 6. Supplied earlier samples have separate clocks.",
+    "issued": 48,
+    "successor_forecasts_received_by_C": 48,
+    "forecast_persistence_evidence_received": true,
+    "independently_reviewed": "B completed scoped source, frozen output, historical grades, ranks and W13 original/companion checks at 1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2",
+    "graded_by_C": false,
+    "successor_grade_body_received": true,
+    "deployed": false,
+    "activated": false,
+    "issued_population": "51 W13 late-shadow QB player-games, 47 native O1, one O0 fallback and three unavailable.",
+    "scope": "forecast-only W13 LATE_SHADOW; Wednesday primary missed. Historical predictions/lists frozen separately. No new Thursday original evidenced.",
+    "historical_grades": "W6–12, by model and origin",
+    "W13_grades": 0
+  },
+  "category_statuses": {
+    "anytime_td": {
+      "retained_board_rows": 629,
+      "opportunity_arm": "Separate factor-bypass event",
+      "successor_issued_evidence_received": false,
+      "prospective_gain": "NOT_ESTABLISHED"
+    },
+    "nick-chart-ppr-v1": {
+      "retained_board_rows": 0,
+      "opportunity_arm": "Exact inherited PPR unsupported",
+      "successor_issued_evidence_received": false,
+      "prospective_gain": "NOT_ESTABLISHED"
+    },
+    "pass_att": {
+      "retained_board_rows": 49,
+      "opportunity_arm": "O0 unchanged",
+      "successor_issued_evidence_received": false,
+      "prospective_gain": "NOT_ESTABLISHED"
+    },
+    "pass_cmp": {
+      "retained_board_rows": 48,
+      "opportunity_arm": "O0 unchanged",
+      "successor_issued_evidence_received": false,
+      "prospective_gain": "NOT_ESTABLISHED"
+    },
+    "pass_int": {
+      "retained_board_rows": 39,
+      "opportunity_arm": "O0 unchanged",
+      "successor_issued_evidence_received": false,
+      "prospective_gain": "NOT_ESTABLISHED"
+    },
+    "pass_td": {
+      "retained_board_rows": 41,
+      "opportunity_arm": "O0 unchanged",
+      "successor_issued_evidence_received": false,
+      "prospective_gain": "NOT_ESTABLISHED"
+    },
+    "pass_yd": {
+      "retained_board_rows": 48,
+      "opportunity_arm": "O1 historical points frozen and W13 late capture received",
+      "successor_issued_evidence_received": true,
+      "prospective_gain": "NOT_ESTABLISHED"
+    },
+    "rec": {
+      "retained_board_rows": 395,
+      "opportunity_arm": "O0 unchanged",
+      "successor_issued_evidence_received": false,
+      "prospective_gain": "NOT_ESTABLISHED"
+    },
+    "rec_yd": {
+      "retained_board_rows": 395,
+      "opportunity_arm": "O0 unchanged",
+      "successor_issued_evidence_received": false,
+      "prospective_gain": "NOT_ESTABLISHED"
+    },
+    "rush_att": {
+      "retained_board_rows": 113,
+      "opportunity_arm": "O0 unchanged",
+      "successor_issued_evidence_received": false,
+      "prospective_gain": "NOT_ESTABLISHED"
+    },
+    "rush_rec_yd": {
+      "retained_board_rows": 210,
+      "opportunity_arm": "O0 unchanged",
+      "successor_issued_evidence_received": false,
+      "prospective_gain": "NOT_ESTABLISHED"
+    },
+    "rush_yd": {
+      "retained_board_rows": 161,
+      "opportunity_arm": "O0 unchanged",
+      "successor_issued_evidence_received": false,
+      "prospective_gain": "NOT_ESTABLISHED"
+    }
+  },
+  "actual_intake": "FORECAST_RECEIPT.json",
+  "result_review": "INDEPENDENT_RESULT_RECEIPT.json"
+}

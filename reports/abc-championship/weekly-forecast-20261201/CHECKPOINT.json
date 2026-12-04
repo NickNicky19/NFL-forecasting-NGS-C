@@ -1,0 +1,691 @@
+{
+  "id": "COORDINATED-HISTORY-REPAIR-WEEKLY-v3/C",
+  "freeze": "7e70995646a3e28a32262d025b89e4ec96971ce3",
+  "phase": "C_REPRODUCED_AND_GRADED;RESEARCH_SHADOW;OWNER_RELEASE_PENDING",
+  "verified_zero_sensitivity": {
+    "scope": {
+      "verified_cases": 88,
+      "verified_zeros": 48,
+      "games": 63,
+      "by_week": {
+        "4": 2,
+        "5": 20,
+        "6": 17,
+        "7": 15,
+        "8": 16,
+        "9": 18
+      },
+      "observed_UTC_range": [
+        "2026-11-12T20:57:49.612544+00:00",
+        "2026-11-12T23:52:20.926248+00:00"
+      ],
+      "index_created_UTC": "2026-11-13T00:03:16.765367+00:00",
+      "diagnostic_board_UTC": "2026-12-01T04:37:17Z"
+    },
+    "overlay": {
+      "already_native": 40,
+      "supplemented": 48
+    },
+    "fixed_2026_W1_W11_board_proxy_population": {
+      "outside_fixed_board_QB_opponent_appearance": 7628,
+      "eligible": 360,
+      "unknown": 148,
+      "native_known": 166,
+      "supplemented_known": 46
+    },
+    "factors": {
+      "stored_changed": 42,
+      "Vendor projection_rows": 32,
+      "Vendor projection_changed": 30,
+      "stored_unchanged": 2,
+      "Known-history mean_rows": 12,
+      "Known-history mean_changed": 12
+    },
+    "workbook_replay_discrepancies": {},
+    "C_native_W4_W9_applicability": {
+      "counts": {
+        "C_explicit_positive": 39,
+        "C_explicit_zero": 45,
+        "no_qualified_C_binding": 4
+      },
+      "facts_sha256": "7f73c05da0b01e76023c070c1ec43d5c372e5badc6ca8fcd8298cdf4901b7b21",
+      "identity_sha256": "e01dfa51555680772144ed89bd6c26a62c135bb6d3795dae5e0976a81f816d0e",
+      "limit": "C's earlier public football fact table and retained prior-team identities. Absent bindings stay unknown. M3-0 rec E0_OP does not consume pass_int. No fit or forecast changed."
+    }
+  },
+  "website": {
+    "current_head": "ab10cbe2dd3e1d3dbd20fb6d54e45902a1e5cd6f",
+    "feature_version": "stat-keys-presence-strict-v3",
+    "model_version": "sleeper-matchup-classic-presence-strict-v2",
+    "graded_index_version": "verified-int-v1/index-v2",
+    "grader": "statistical-presence-verified-int-v7-20261112",
+    "feature_repair_implementation_observed": false,
+    "first_corrected_future_packet_received": null,
+    "repaired_version_deployed": null,
+    "served_research_activated": false,
+    "owner_policy_receipt": 7244852635,
+    "PR26": "OPEN_SEPARATE_OWNER_DECISION"
+  },
+  "stored_W12_snapshots": [
+    {
+      "commit": "9e15a823bc0731027d8b9bd68d6c652c105c74f4",
+      "archive_sha256": "c0d2807a1bdfa5d8362b1ae7fcb7a62f42d7593cdf12070eb3ac44bc63db4030",
+      "proof_run": 45509968908,
+      "saved_UTC": "2026-11-24T23:27:28Z",
+      "server_persistence_upper_bound_UTC": "2026-11-24T23:28:22Z",
+      "games": 16,
+      "issued_numeric": 1677,
+      "gradeable": 761
+    },
+    {
+      "commit": "6815eaa3e3b57eacc4833f43a5710c7bc09d49a5",
+      "archive_sha256": "3afa2fa8570028ec1c56c6e9c6a366f29e57acd491dc6f037d402ac22eb88e9d",
+      "proof_run": 45718019312,
+      "saved_UTC": "2026-11-25T23:02:15Z",
+      "server_persistence_upper_bound_UTC": "2026-11-25T23:03:00Z",
+      "games": 16,
+      "issued_numeric": 1671,
+      "gradeable": 764
+    }
+  ],
+  "W12_four_owner_comparison": "MISSING_WEEK12_FORECAST_EVIDENCE / NOT_ESTABLISHED",
+  "categories": [
+    {
+      "category": "pass_yd",
+      "W12_website_numerical": {
+        "issued": 51,
+        "graded": 29,
+        "unknown": 22,
+        "MAE": 49.702413793103446,
+        "bias": 1.4541379310344764,
+        "native_provider": 32,
+        "fallback": 19
+      },
+      "W12_website_margin": {
+        "hit": 15,
+        "miss": 7,
+        "unresolved": 1,
+        "push": 0,
+        "dnp": 0
+      },
+      "W12_other_owner_originals": "MISSING_WEEK12_FORECAST_EVIDENCE",
+      "current_production": "KEEP_INCUMBENT",
+      "weekly_owners": {
+        "A": {
+          "procedure": "pass_yd__HGB_MAE_DIRECT",
+          "product": "mae_objective_point",
+          "challengers": []
+        },
+        "B": {
+          "procedure": "B-SIM-pass_yd-D2_LEAF",
+          "product": "mean",
+          "challengers": []
+        },
+        "C": {
+          "procedure": "C-FORWARD-P2-v4/pass_yd",
+          "product": "MEAN_POINT",
+          "challengers": []
+        },
+        "Website": {
+          "procedure": "sleeper-matchup-classic-presence-strict-v2",
+          "product": "literal saved adj",
+          "challengers": []
+        }
+      },
+      "W13_originals_received": 0,
+      "next_action": "Collect owner-native QB means and real passing-yard offers at origin."
+    },
+    {
+      "category": "pass_td",
+      "W12_website_numerical": {
+        "issued": 44,
+        "graded": 21,
+        "unknown": 23,
+        "MAE": 0.5057142857142858,
+        "bias": 0.06571428571428566,
+        "native_provider": 32,
+        "fallback": 12
+      },
+      "W12_website_margin": {
+        "hit": 12,
+        "miss": 5,
+        "unresolved": 6,
+        "push": 0,
+        "dnp": 0
+      },
+      "W12_other_owner_originals": "MISSING_WEEK12_FORECAST_EVIDENCE",
+      "current_production": "KEEP_INCUMBENT",
+      "weekly_owners": {
+        "A": {
+          "procedure": "pass_td__COUNT_A_MEAN",
+          "product": "mean_objective_point",
+          "challengers": [
+            "pass_td__CATBOOST_MEDIUM"
+          ]
+        },
+        "B": {
+          "procedure": "B-SIM-pass_td-D2_LEAF",
+          "product": "lower_median",
+          "challengers": [
+            "B-SIM-pass_td-HGB"
+          ]
+        },
+        "C": {
+          "procedure": "C-FORWARD-P2-v4/pass_td",
+          "product": "MEAN_POINT",
+          "challengers": []
+        },
+        "Website": {
+          "procedure": "sleeper-matchup-classic-presence-strict-v2",
+          "product": "literal saved adj",
+          "challengers": []
+        }
+      },
+      "W13_originals_received": 0,
+      "next_action": "A supplies protected Count A and CatBoost selected Over membership and baseline decisions."
+    },
+    {
+      "category": "pass_cmp",
+      "W12_website_numerical": {
+        "issued": 51,
+        "graded": 29,
+        "unknown": 22,
+        "MAE": 4.978620689655173,
+        "bias": 1.2799999999999998,
+        "native_provider": 32,
+        "fallback": 19
+      },
+      "W12_website_margin": {
+        "hit": 11,
+        "miss": 10,
+        "unresolved": 0,
+        "push": 0,
+        "dnp": 0
+      },
+      "W12_other_owner_originals": "MISSING_WEEK12_FORECAST_EVIDENCE",
+      "current_production": "KEEP_INCUMBENT",
+      "weekly_owners": {
+        "A": {
+          "procedure": "pass_cmp__CATBOOST_MEDIUM",
+          "product": "mean_objective_point",
+          "challengers": [
+            "pass_cmp__HGB_MAE_DIRECT"
+          ]
+        },
+        "B": {
+          "procedure": "B-SIM-pass_cmp-R3_FTN_LEAF",
+          "product": "exact_count_law",
+          "challengers": [
+            "B-SIM-pass_cmp-SKILL_R0_MIX"
+          ]
+        },
+        "C": {
+          "procedure": "C-FORWARD-P2-v4/pass_cmp",
+          "product": "MEAN_POINT",
+          "challengers": []
+        },
+        "Website": {
+          "procedure": "sleeper-matchup-classic-presence-strict-v2",
+          "product": "literal saved adj",
+          "challengers": []
+        }
+      },
+      "W13_originals_received": 0,
+      "next_action": "B issues its frozen QB procedure. C independently checks the B original."
+    },
+    {
+      "category": "pass_att",
+      "W12_website_numerical": {
+        "issued": 52,
+        "graded": 30,
+        "unknown": 22,
+        "MAE": 7.163666666666667,
+        "bias": 2.3356666666666666,
+        "native_provider": 32,
+        "fallback": 20
+      },
+      "W12_website_margin": {
+        "hit": 10,
+        "miss": 7,
+        "unresolved": 0,
+        "push": 0,
+        "dnp": 0
+      },
+      "W12_other_owner_originals": "MISSING_WEEK12_FORECAST_EVIDENCE",
+      "current_production": "KEEP_INCUMBENT",
+      "weekly_owners": {
+        "A": {
+          "procedure": "pass_att__COUNT_A_MEAN",
+          "product": "mean_objective_point",
+          "challengers": []
+        },
+        "B": {
+          "procedure": "B-SIM-pass_att-C02_LEAF",
+          "product": "lower_median",
+          "challengers": []
+        },
+        "C": {
+          "procedure": "C-FORWARD-P2-v4/pass_att",
+          "product": "MEAN_POINT",
+          "challengers": []
+        },
+        "Website": {
+          "procedure": "sleeper-matchup-classic-presence-strict-v2",
+          "product": "literal saved adj",
+          "challengers": []
+        }
+      },
+      "W13_originals_received": 0,
+      "next_action": "Keep the QB attempt product and its own available offers."
+    },
+    {
+      "category": "pass_int",
+      "W12_website_numerical": {
+        "issued": 42,
+        "graded": 17,
+        "unknown": 25,
+        "MAE": 0.8376470588235294,
+        "bias": -0.8117647058823528,
+        "native_provider": 32,
+        "fallback": 10
+      },
+      "W12_website_margin": {
+        "hit": 6,
+        "miss": 2,
+        "unresolved": 3,
+        "push": 0,
+        "dnp": 0
+      },
+      "W12_other_owner_originals": "MISSING_WEEK12_FORECAST_EVIDENCE",
+      "current_production": "KEEP_INCUMBENT",
+      "weekly_owners": {
+        "A": {
+          "procedure": "pass_int__LEAF_CDF",
+          "product": "mean",
+          "challengers": []
+        },
+        "B": {
+          "procedure": "B-SIM-pass_int-C02_LEAF",
+          "product": "lower_median",
+          "challengers": []
+        },
+        "C": {
+          "procedure": "C-FORWARD-P2-v4/pass_int",
+          "product": "MEAN_POINT",
+          "challengers": []
+        },
+        "Website": {
+          "procedure": "sleeper-matchup-classic-presence-strict-v2",
+          "product": "literal saved adj",
+          "challengers": []
+        }
+      },
+      "W13_originals_received": 0,
+      "next_action": "Website admits verified zeros into target and peer history, issues the versioned successor and retains the unknowns."
+    },
+    {
+      "category": "rush_yd",
+      "W12_website_numerical": {
+        "issued": 179,
+        "graded": 97,
+        "unknown": 82,
+        "MAE": 21.239793814432993,
+        "bias": -4.8070103092783505,
+        "native_provider": 135,
+        "fallback": 44
+      },
+      "W12_website_margin": {
+        "hit": 26,
+        "miss": 21,
+        "unresolved": 7,
+        "push": 0,
+        "dnp": 0
+      },
+      "W12_other_owner_originals": "MISSING_WEEK12_FORECAST_EVIDENCE",
+      "current_production": "KEEP_INCUMBENT",
+      "weekly_owners": {
+        "A": {
+          "procedure": "rush_yd__LEAF_CDF",
+          "product": "median",
+          "challengers": []
+        },
+        "B": {
+          "procedure": "B-SIM01-9e315e876799c2e77d",
+          "product": "absolute_error_point",
+          "challengers": []
+        },
+        "C": {
+          "procedure": "C-FORWARD-P2-v4/rush_yd",
+          "product": "MEAN_POINT",
+          "challengers": []
+        },
+        "Website": {
+          "procedure": "sleeper-matchup-classic-presence-strict-v2",
+          "product": "literal saved adj",
+          "challengers": []
+        }
+      },
+      "W13_originals_received": 0,
+      "next_action": "Qualify signed rushing yards, event team and source participation."
+    },
+    {
+      "category": "rush_att",
+      "W12_website_numerical": {
+        "issued": 127,
+        "graded": 69,
+        "unknown": 58,
+        "MAE": 3.7994202898550737,
+        "bias": -0.9707246376811592,
+        "native_provider": 103,
+        "fallback": 24
+      },
+      "W12_website_margin": {
+        "hit": 13,
+        "miss": 15,
+        "unresolved": 0,
+        "push": 0,
+        "dnp": 0
+      },
+      "W12_other_owner_originals": "MISSING_WEEK12_FORECAST_EVIDENCE",
+      "current_production": "KEEP_INCUMBENT",
+      "weekly_owners": {
+        "A": {
+          "procedure": "rush_att__BACKFIELD_CDF",
+          "product": "mean",
+          "challengers": []
+        },
+        "B": {
+          "procedure": "B-SIM01-6bac0483d2935fa2c3",
+          "product": "lower_median",
+          "challengers": []
+        },
+        "C": {
+          "procedure": "C-FORWARD-P2-v4/rush_att",
+          "product": "MEAN_POINT",
+          "challengers": []
+        },
+        "Website": {
+          "procedure": "sleeper-matchup-classic-presence-strict-v2",
+          "product": "literal saved adj",
+          "challengers": []
+        }
+      },
+      "W13_originals_received": 0,
+      "next_action": "Preserve RB and mixed-role masks. Attribute the active model or fallback."
+    },
+    {
+      "category": "rec",
+      "W12_website_numerical": {
+        "issued": 443,
+        "graded": 208,
+        "unknown": 235,
+        "MAE": 1.343990384615385,
+        "bias": -0.4490865384615383,
+        "native_provider": 383,
+        "fallback": 60
+      },
+      "W12_website_margin": {
+        "hit": 61,
+        "miss": 27,
+        "unresolved": 17,
+        "push": 0,
+        "dnp": 0
+      },
+      "W12_other_owner_originals": "MISSING_WEEK12_FORECAST_EVIDENCE",
+      "current_production": "KEEP_INCUMBENT",
+      "weekly_owners": {
+        "A": {
+          "procedure": "rec__LEAF_CDF",
+          "product": "median",
+          "challengers": [
+            "rec__ORDERED_CDF"
+          ]
+        },
+        "B": {
+          "procedure": "B-SIM01-2d9fb1d864929a32c4",
+          "product": "mean",
+          "challengers": [
+            "B-SIM01-c0b1b9acab53581d97"
+          ]
+        },
+        "C": {
+          "procedure": "C-M3-v1.1::rec::M3-0::base",
+          "product": "MEAN_POINT",
+          "challengers": [
+            "C-FORWARD-P2-v4/rec"
+          ]
+        },
+        "Website": {
+          "procedure": "sleeper-matchup-classic-presence-strict-v2",
+          "product": "literal saved adj",
+          "challengers": []
+        }
+      },
+      "W13_originals_received": 0,
+      "next_action": "C issues the WR/TE Leaf appearance-conditioned mean once a successor account and actual model/query admission exist."
+    },
+    {
+      "category": "rec_yd",
+      "W12_website_numerical": {
+        "issued": 443,
+        "graded": 206,
+        "unknown": 237,
+        "MAE": 18.905000000000005,
+        "bias": -6.824223300970872,
+        "native_provider": 383,
+        "fallback": 60
+      },
+      "W12_website_margin": {
+        "hit": 51,
+        "miss": 33,
+        "unresolved": 20,
+        "push": 0,
+        "dnp": 0
+      },
+      "W12_other_owner_originals": "MISSING_WEEK12_FORECAST_EVIDENCE",
+      "current_production": "KEEP_INCUMBENT",
+      "weekly_owners": {
+        "A": {
+          "procedure": "rec_yd__LEAF_CDF",
+          "product": "mean",
+          "challengers": []
+        },
+        "B": {
+          "procedure": "B-SIM01-42da71d8bb5df4f101",
+          "product": "lower_median",
+          "challengers": []
+        },
+        "C": {
+          "procedure": "C-FORWARD-P2-v4/rec_yd",
+          "product": "MEAN_POINT",
+          "challengers": []
+        },
+        "Website": {
+          "procedure": "sleeper-matchup-classic-presence-strict-v2",
+          "product": "literal saved adj",
+          "challengers": []
+        }
+      },
+      "W13_originals_received": 0,
+      "next_action": "Keep receiving-yard mean, median and law independently typed. The reception-mean delivery route covers receptions only."
+    },
+    {
+      "category": "rush_rec_yd",
+      "W12_website_numerical": {
+        "issued": 239,
+        "graded": 58,
+        "unknown": 181,
+        "MAE": 32.436896551724146,
+        "bias": -17.055862068965517,
+        "native_provider": 214,
+        "fallback": 25
+      },
+      "W12_website_margin": {
+        "hit": 11,
+        "miss": 10,
+        "unresolved": 3,
+        "push": 0,
+        "dnp": 0
+      },
+      "W12_other_owner_originals": "MISSING_WEEK12_FORECAST_EVIDENCE",
+      "current_production": "KEEP_INCUMBENT",
+      "weekly_owners": {
+        "A": {
+          "procedure": "rush_rec_yd__RESPONSE_CDF",
+          "product": "mean",
+          "challengers": []
+        },
+        "B": {
+          "procedure": "B-SIM01-2e4ee2f3e48fa5acd5",
+          "product": "lower_median",
+          "challengers": []
+        },
+        "C": {
+          "procedure": "C-FORWARD-P2-v4/rush_rec_yd",
+          "product": "MEAN_POINT",
+          "challengers": []
+        },
+        "Website": {
+          "procedure": "sleeper-matchup-classic-presence-strict-v2",
+          "product": "literal saved adj",
+          "challengers": []
+        }
+      },
+      "W13_originals_received": 0,
+      "next_action": "Require both yardage components from the same player-game, preserving signed yards."
+    },
+    {
+      "category": "anytime_td",
+      "W12_website_numerical": null,
+      "W12_website_margin": null,
+      "W12_other_owner_originals": "MISSING_WEEK12_FORECAST_EVIDENCE",
+      "current_production": "KEEP_INCUMBENT",
+      "weekly_owners": {
+        "A": {
+          "procedure": "anytime_td__CATBOOST_MEDIUM",
+          "product": "probability",
+          "challengers": []
+        },
+        "B": {
+          "procedure": "B-SIM01-7c0f4afad04b58e53f",
+          "product": "event_probability",
+          "challengers": []
+        },
+        "C": {
+          "procedure": "C-FORWARD-P2-v4/anytime_td",
+          "product": "EVENT_PROBABILITY",
+          "challengers": []
+        },
+        "Website": {
+          "procedure": "sleeper-matchup-classic-presence-strict-v2",
+          "product": "inherited rush-or-rec event; count/td_chance alone insufficient",
+          "challengers": []
+        }
+      },
+      "W13_originals_received": 0,
+      "next_action": "Require defined rushing/receiving YES, participation, complete count when used, and an actually offered side."
+    },
+    {
+      "category": "nick-chart-ppr-v1",
+      "W12_website_numerical": null,
+      "W12_website_margin": null,
+      "W12_other_owner_originals": "MISSING_WEEK12_FORECAST_EVIDENCE",
+      "current_production": "KEEP_INCUMBENT",
+      "weekly_owners": {
+        "A": {
+          "procedure": "nick-chart-ppr-v1__RESPONSE_CDF",
+          "product": "median",
+          "challengers": []
+        },
+        "B": {
+          "procedure": "B-SIM01-b0c10fe4c98abf87b3",
+          "product": "lower_median",
+          "challengers": []
+        },
+        "C": {
+          "procedure": "C-FORWARD-P2-v4/fpts",
+          "product": "MEAN_POINT",
+          "challengers": []
+        },
+        "Website": {
+          "procedure": "sleeper-matchup-classic-presence-strict-v2",
+          "product": "exact nick-chart-ppr-v1; site fpts/provider PPR is a different endpoint",
+          "challengers": []
+        }
+      },
+      "W13_originals_received": 0,
+      "next_action": "Verify every required component and exact inherited scoring contract. A provider-total forecast has its own endpoint."
+    }
+  ],
+  "first_common_origin": {
+    "season": 2026,
+    "week": 13,
+    "game": "2026_13_KC_LA",
+    "native_event": "401873096",
+    "away": "KC",
+    "home": "LA",
+    "kickoff_UTC": "2026-12-04T01:15:00Z",
+    "kickoff_Chicago": "2026-12-03T19:15:00-06:00",
+    "prepare_UTC": "2026-12-04T00:15:00Z",
+    "prepare_Chicago": "2026-12-03T18:15:00-06:00",
+    "cutoff_UTC": "2026-12-04T00:45:00Z",
+    "cutoff_Chicago": "2026-12-03T18:45:00-06:00",
+    "deadline_UTC": "2026-12-04T01:00:00Z",
+    "deadline_Chicago": "2026-12-03T19:00:00-06:00",
+    "maximum_M3_expiry_UTC": "2026-12-04T01:10:00Z",
+    "maximum_M3_expiry_Chicago": "2026-12-03T19:10:00-06:00",
+    "panel": "PRIMARY_FIRST_GAME",
+    "historical_training_query_sets_compatible_at_prep_cutoff": true
+  },
+  "expected_slots_by_week": {
+    "13": 770,
+    "14": 825,
+    "15": 880,
+    "16": 880
+  },
+  "first_game_slots": 55,
+  "expected_total": 3355,
+  "role_player_counts": "Freeze at origin when qualified roster/query exists.",
+  "W13_as_of_checkpoint": {
+    "received_qualified_originals": 0,
+    "graded": 0,
+    "passed_registered_deadlines": 0,
+    "weekly_common_success": false,
+    "owner_common_origin_adoption": {
+      "A": "UNCONFIRMED",
+      "B": "UNCONFIRMED",
+      "C": "FROZEN_ACCOUNT_PENDING",
+      "Website": "EXACT_SELECTOR_CONTRACT_RECEIVED_COMMON_ORIGIN_UNCONFIRMED"
+    }
+  },
+  "research_production": {
+    "exact_mean": "C-M3-v1.1::rec::M3-0::base::MEAN_POINT",
+    "forecast_count": 0,
+    "fit_attempts": 0,
+    "decision": "SHADOW",
+    "prior_event": "DEN_PIT_CLOSED",
+    "prior_CPU": 61.585681
+  },
+  "received_and_checked": {
+    "A": "Published protected aggregates and audit metadata received by C; candidate-selected raw memberships remain owner-local and pending.",
+    "B": "Frozen exact products, published retained aggregate review and B-specific accounts received. 2,785 prior assertions preserved; new private witness checks pending.",
+    "Website": "Native originals and policy contract received, W12 snapshots graded by C. No new Website admission, corrected packet or four-owner timing acknowledgement received.",
+    "C": "Fixed sensitivity, stored margins, W12 grading, advance registry and successor integration executed. Generated zero new current forecasts."
+  },
+  "phase_artifacts": {
+    "weekly_capture": "CAPTURE_CONTRACT.json",
+    "frozen_roster": "WEEKLY_ROSTER.json",
+    "expected": "EXPECTED.csv.gz",
+    "actual_website_grades": "WEEK12_ORIGINALS.json",
+    "current_account": "ACCOUNTING.json",
+    "site_owner_repair": "WEBSITE_REPAIR_HANDOFF.json",
+    "released_corrected_packet": null,
+    "uncovered_decision": "REMAINING_DECISION.json",
+    "ordinary_margins": "SAVED_MARGIN_RESULTS.json.gz",
+    "matched_lists_weekly": "SAVED_MARGIN_WEEKLY.csv",
+    "historical_private_review": "B_VERIFICATION_INPUTS.json",
+    "historical_selector_scope": "SELECTOR_BINDING.json",
+    "matchup_protocol": "PROTOCOL.json",
+    "matchup_strength_scored": false
+  }
+}

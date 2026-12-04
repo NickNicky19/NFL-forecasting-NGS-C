@@ -1,0 +1,5 @@
+# W12 design recovery inputs
+
+The player table contains the approved ordinary factual columns for the 14 Week 10 regular-season games in the frozen weekly calendar. All positions are included. Names are omitted. The schedule projection retains the 2026 regular-season calendar and scores through Week 10. The source for the statistics was revised on November 28. Reconstructive use is limited to reproducing the November 26 commitments.
+
+The source owner publishes ordinary player statistics under CC BY 4.0. C's manual source policy permits retaining the consumed factual projection. The column contract comes from the existing ordinary-facts archive. The private training array, roster, query, raw response and operational account stay outside this distribution. [nflverse player statistics](https://github.com/nflverse/nflverse-data/releases/tag/stats_player) · [License](https://creativecommons.org/licenses/by/4.0/) · [Original schedule revision](https://github.com/nflverse/nfldata/blob/f357185519e58f8c0272792c3cd9445fc2b1d49a/data/games.csv) · [C manual source authority](../../protocol/FORWARD_RUNBOOK_V4.md)

@@ -1,0 +1,148 @@
+{
+  "schema": "C-WEBSITE-OPPORTUNITY-INTAKE-v1",
+  "commit": "b7cd50b369d97190110a5c291f78ec68d419e79d",
+  "as_of_UTC": "2026-12-02T20:31:19.811199+00:00",
+  "owner_freeze": {
+    "original_archive": "13a63adf9630b4d0f4b83bdcbfcb061771a87861",
+    "weeks": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "board_count": 7,
+    "case_rows": 311,
+    "row_states": {
+      "NATIVE_OPPORTUNITY": 286,
+      "CONTROL_FALLBACK": 12,
+      "UNAVAILABLE_CONTROL": 13
+    },
+    "weekly_list_snapshots": 7,
+    "sequential_prefix_updates": 44,
+    "historical_grade_intake": "Frozen points/lists reopened. Grade and interval bodies unreceived at this version."
+  },
+  "W13": {
+    "product": "QB passing-yard O0 and O1 point capture; C2 inactive",
+    "track": "LATE_SHADOW",
+    "unique_player_games": 51,
+    "finite_O1_points": 48,
+    "row_states": {
+      "NATIVE_OPPORTUNITY": 47,
+      "CONTROL_FALLBACK": 1,
+      "UNAVAILABLE_CONTROL": 3
+    },
+    "games": 14,
+    "control_source_counts": {
+      "provider_projection": 28,
+      "qualified_history_average": 20,
+      "UNAVAILABLE_EXACT_BASE": 3
+    },
+    "source": {
+      "board_generated_at": "2026-12-02T12:24:12.954391+00:00",
+      "board_path": "output/data/week.json",
+      "board_ref": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "board_sha256": "37e907a800133ccdb52f3a0794023746aea91eb28bef9dfda257e63f3301c133"
+    },
+    "source_age_seconds": 28710.582258,
+    "common_cutoff_UTC": "2026-12-02T14:30:00+00:00",
+    "missed_deadline_UTC": "2026-12-02T16:00:00+00:00",
+    "issued_UTC": "2026-12-02T20:22:43.536649+00:00",
+    "materialized_UTC": "2026-12-02T20:22:43.775504+00:00",
+    "server_evidence": "C reopened the actual model-output and sidecar bytes from the immutable GitHub commit by as_of_UTC. This supplies an observed persistence upper bound, not the first-publication time. The commit author/committer timestamp alone is not used for original issuance.",
+    "context_coverage": {
+      "captured": 14,
+      "event": {
+        "QUALIFIED_EVENT_FIELDS": 14
+      },
+      "expected": 14,
+      "personnel": "Skill-position board only; other team members, OL and defensive availability unsupported absent event-bound sources",
+      "weather": {
+        "QUALIFIED_CONTEXT_ONLY": 8,
+        "UNSUPPORTED": 6
+      }
+    },
+    "source_bytes_observed": 3674915,
+    "capture_worker_CPU_wall_seconds": [
+      0.739412539,
+      6.644586
+    ],
+    "W13_review_and_grading": "C checked identity counts, finite/missing outputs and body/freeze SHA commitments; B’s independent new-output return unreceived. Games were future at capture; no grades are recorded.",
+    "release": "Research SHADOW only. The branch capture demonstrates one execution; recurring hosted operation, production deployment and activation are unverified."
+  },
+  "admission": {
+    "reviewed_initial_findings": "HANDOFF_RECEIPT.json",
+    "website_implementation": "Delivered adapter has actual-stat, relationship, venue and first-capture checks. The Website factor audit reports 1,499 target metadata bindings checked and zero mismatches. C inspected the implementation and receipt; independent review of fixes and actual successor bodies belongs to B.",
+    "independently_reopened_source_limits": "C verified the committed forecast/sidecar and frozen panels. C did not independently reopen each third-party raw input/venue, reconstruct the factor graph or rerun numerical replay."
+  },
+  "readback": {
+    "reports/context-opportunity-shadow-v1/frozen/FREEZE.json": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/b7cd50b369d97190110a5c291f78ec68d419e79d/reports/context-opportunity-shadow-v1/frozen/FREEZE.json",
+      "git_blob": "cc608663a281aec4179c4c8dfc1a57461e5e1aeb",
+      "bytes": 8723,
+      "sha256": "23e6e7c355d9b5cfaa310dcabd6e4a0a1750154e142d4589534d54272f478165"
+    },
+    "reports/context-opportunity-shadow-v1/w13-capture/RECEIPT.json": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/b7cd50b369d97190110a5c291f78ec68d419e79d/reports/context-opportunity-shadow-v1/w13-capture/RECEIPT.json",
+      "git_blob": "06297605d9cd581be312a6ad2268d49759c5a362",
+      "bytes": 653,
+      "sha256": "45d76932127e9c0e426155e51402acdf55d8678d7b186cc00954a0cf35c9d73f"
+    },
+    "reports/context-opportunity-shadow-v1/frozen/lists.json.gz": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/b7cd50b369d97190110a5c291f78ec68d419e79d/reports/context-opportunity-shadow-v1/frozen/lists.json.gz",
+      "git_blob": "f16dba6ec5840933c96d031940b8b9fe23d343d8",
+      "bytes": 6149,
+      "sha256": "760e836148cc145c5192f15b1a77dc82407049e7c1d9f6a49dc96dbcca4a61d9"
+    },
+    "reports/context-opportunity-shadow-v1/frozen/points.json.gz": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/b7cd50b369d97190110a5c291f78ec68d419e79d/reports/context-opportunity-shadow-v1/frozen/points.json.gz",
+      "git_blob": "337cc1a3240f1091da3d74dad5d8c9cbd7a9ab20",
+      "bytes": 22367,
+      "sha256": "24615ebcbbba3ffac23b751470f390a2899c14040939d09b8d04946064ab91f2"
+    },
+    "reports/context-opportunity-shadow-v1/frozen/prefixes.json.gz": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/b7cd50b369d97190110a5c291f78ec68d419e79d/reports/context-opportunity-shadow-v1/frozen/prefixes.json.gz",
+      "git_blob": "4cf833061d54414b4e2ec0f84c9f53c70fc62637",
+      "bytes": 25363,
+      "sha256": "20056a551b21914d720e16a519653cb35b3108f1252ef1b003c246198c34a638"
+    },
+    "reports/context-opportunity-shadow-v1/w13-capture/context.json.gz": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/b7cd50b369d97190110a5c291f78ec68d419e79d/reports/context-opportunity-shadow-v1/w13-capture/context.json.gz",
+      "git_blob": "3f48bde1025f15841dc98eddf5256eca577dfe0f",
+      "bytes": 10547,
+      "sha256": "823cd9e9867d039ef385086cd1d1b8695bb3cf4f801cab8ae025e4fecbc28331"
+    },
+    "reports/context-opportunity-shadow-v1/w13-capture/qb-shadow.json": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/b7cd50b369d97190110a5c291f78ec68d419e79d/reports/context-opportunity-shadow-v1/w13-capture/qb-shadow.json",
+      "git_blob": "c0e6aa276a45185f05ae8042a03b9f3906eb5769",
+      "bytes": 23171,
+      "sha256": "850620b94634b1737d8116d8f5ebc7a908383709f698f203a570f3d7232581c1"
+    },
+    "reports/context-opportunity-shadow-v1/evidence/factor_audit_summary.json": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/b7cd50b369d97190110a5c291f78ec68d419e79d/reports/context-opportunity-shadow-v1/evidence/factor_audit_summary.json",
+      "git_blob": "366551e9a37cf1e82c35b7241478d296a66968af",
+      "bytes": 16860,
+      "sha256": "24fd120f7f6d488069cd7f82b1a97d1a3a6ed43b65525e7ab9c912e3f5779c76"
+    },
+    "tools/context_shadow/context_evidence.py": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/b7cd50b369d97190110a5c291f78ec68d419e79d/tools/context_shadow/context_evidence.py",
+      "git_blob": "19ffdc5a79249b34240357a77219e84c96e815a7",
+      "bytes": 24130,
+      "sha256": "cb14e2a059be739c5080d8e626719e9a787b619bddfb40ca079f369e8d151c4e"
+    },
+    "tools/context_shadow/opportunity.py": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/b7cd50b369d97190110a5c291f78ec68d419e79d/tools/context_shadow/opportunity.py",
+      "git_blob": "67dac167e55807e113f690f2698cfb08eea13260",
+      "bytes": 4057,
+      "sha256": "de53cca002409e159230e708b4956ac94fffc3b58db58399301ba3d04c480b82"
+    },
+    "tools/context_shadow/capture.py": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/b7cd50b369d97190110a5c291f78ec68d419e79d/tools/context_shadow/capture.py",
+      "git_blob": "efeab8e696dfbcc1129308203592166cd1448e59",
+      "bytes": 11785,
+      "sha256": "781c7da489dc5092196287656b250fe228c8ef8d44c98c1b459c94f55cc5837e"
+    }
+  }
+}

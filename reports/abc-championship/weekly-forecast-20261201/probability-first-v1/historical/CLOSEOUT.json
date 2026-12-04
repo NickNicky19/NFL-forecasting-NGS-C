@@ -1,0 +1,244 @@
+{
+  "id": "NFL-PROBABILITY-FIRST-2026-V1/C/HISTORICAL-H1-H2",
+  "closed": "COMPLETED_SHADOW",
+  "at": "2026-12-02T22:33:53.901564+00:00",
+  "scientific_passes": 1,
+  "outcome_free_fixtures": 1,
+  "football_fits": 0,
+  "raw_football_or_market_acquisitions": 0,
+  "paid_calls": 0,
+  "pregrade": {
+    "commit": "121de616ada5c0298e387044fd49f40118c9bc4d",
+    "bodies": {
+      "FORECAST_FREEZE.json": {
+        "sha256": "a653d635cf33a340c17049cb7464566f54aba08906b608d49039c825bc0d144a",
+        "bytes": 1112,
+        "git_blob": "796ed5c06e5d8cc47f3ca486294a7fd13424060f"
+      },
+      "fixture.json.gz": {
+        "sha256": "5163e8e61f5d4039959fad7b32c26f6097eea1279be90278538d8a5e260cc73b",
+        "bytes": 10359,
+        "git_blob": "a74d7baa57bcccde8471c6e9451d3bf0443feac1"
+      },
+      "fit.json.gz": {
+        "sha256": "b0408ded4e1eed4ab4b03b011e1be35359c5c682f29507b10b290cd686d8c564",
+        "bytes": 9344,
+        "git_blob": "b326ead1e6f3538ac179bd94bdf362f530ca0540"
+      },
+      "probabilities.json.gz": {
+        "sha256": "cd95a78049ebb7ecbfd98a981e7d94352349b5cee1e39512661b70dfd712f28f",
+        "bytes": 352104,
+        "git_blob": "6e6bedd3975f403b571052a0aa22b5c95e9d0ab6"
+      },
+      "ordered-lists.json.gz": {
+        "sha256": "7c312fc79d5b064dfd37ad90201b50061c696f4fbf5b26cca547dc42c8a9fb97",
+        "bytes": 1178,
+        "git_blob": "94df2303c2c2134146bdc2f584be8cb2f7a93809"
+      }
+    },
+    "CPU": 0.69297,
+    "wall": 2.5741702920022362
+  },
+  "result_readback": {
+    "commit": "b4bfa05674f0180f52ffdd655f980d6519095f7c",
+    "bodies": {
+      "H1-scores.json.gz": {
+        "sha256": "988dad96fd8981be6ae0d6b048b7c7345839ef6e1bd4563de8cfecebd6d4d8ce",
+        "bytes": 87157,
+        "git_blob": "23dc769c94fc15397fe5d04546d36166048266a4"
+      },
+      "H1-strata.json.gz": {
+        "sha256": "c76a4fc8ee58a4c1a7ab17e1d65ac03c0f021671a6c9787bbb7fa405b2539247",
+        "bytes": 21795,
+        "git_blob": "af36cd6a3eb7239dc7a93b84f9c40d9f82f3391c"
+      },
+      "H1-paired.json.gz": {
+        "sha256": "4eb3fb2140a830a6451df474f0a96cf199aba838ea01cfab4a0abd314719fb10",
+        "bytes": 22107,
+        "git_blob": "51eb30b02685dde97e63a7c4c09e13e1a9401e97"
+      },
+      "H2-saved-comparisons.json.gz": {
+        "sha256": "db3cf5cbdc0048c5f57e1d2cd9bb42f45899a77b807410b5be80ac226de8dfb5",
+        "bytes": 8659,
+        "git_blob": "5b83d9132236bae6499a349beede6af04dd76bfb"
+      },
+      "outcomes.json.gz": {
+        "sha256": "fed7183d7f435abba4cf9513457ea198089f4d0f737bef54da3e2ea021d921f9",
+        "bytes": 11198,
+        "git_blob": "07f30625eb6f5a0d5734c9ff00365298ad514f8c"
+      },
+      "list-grades.json.gz": {
+        "sha256": "9a356f285959dd062279dea6481aeb1ec1a2396ffdf339501c18138811804371",
+        "bytes": 9639,
+        "git_blob": "bb82e671e072d78b37436ec24e720179f8a2dd87"
+      },
+      "list-summary.json": {
+        "sha256": "4f67aeb8d5c8a6ac3d8ba893f013c51569586b9eead8dbdba16c17fb188e0f27",
+        "bytes": 18414,
+        "git_blob": "58812717da34ce5038511ec09dea88e5746cb860"
+      },
+      "WEEKLY_MEMBERSHIPS.csv": {
+        "sha256": "bab2eb67f1829edaed4495977e1264602e13ef07624ba2985d25f18da8273477",
+        "bytes": 70846,
+        "git_blob": "b36bd69ab89edcc2b7e5c23fcc3f5dedd3bb2eeb"
+      },
+      "SELECTED_RELIABILITY.json": {
+        "sha256": "f19be9f8e9602fb1b07a5c45f409874c4b87db09541ab1d49353436365271c44",
+        "bytes": 28241,
+        "git_blob": "ddd649696379d5e2fa650b0bcb8778a747382ca6"
+      },
+      "REVIEW.json": {
+        "sha256": "8a73f46ab70228db892836b9605a665762abc42d0da4ac60aa2df747101da13d",
+        "bytes": 12513,
+        "git_blob": "c75d3560ffb7298ca2228e14be9f7c7194cb1e2e"
+      },
+      "README.md": {
+        "sha256": "e7b3a9cf296d489a0088e6e85b44edeb83c7c72076358d40d0be6dcd795169de",
+        "bytes": 10614,
+        "git_blob": "b5a3aa04db3b13d8a9f442782a4e59f9187f9bdb"
+      }
+    },
+    "CPU": 1.418439,
+    "wall": 6.398506924000685
+  },
+  "handoff": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7360843649",
+  "handoff_body_reopened": true,
+  "status": "Published and reopened by C; reviewer receipt/reproduction pending. No new prospective or live activation.",
+  "counted": {
+    "science": {
+      "fixture": {
+        "state": "COMPLETE",
+        "CPU": 1.0873709999999999,
+        "controlled_wall": 1.042272803002561,
+        "peak_RSS_KiB": 153160,
+        "closed": "2026-12-02T22:27:18.905355+00:00"
+      },
+      "freeze": {
+        "state": "COMPLETE",
+        "CPU": 2.344586,
+        "controlled_wall": 2.314495024998905,
+        "peak_RSS_KiB": 262304,
+        "closed": "2026-12-02T22:27:27.037579+00:00"
+      },
+      "grade": {
+        "state": "COMPLETE",
+        "CPU": 3.0622510000000003,
+        "controlled_wall": 2.954871597001329,
+        "peak_RSS_KiB": 240368,
+        "closed": "2026-12-02T22:28:11.779036+00:00"
+      }
+    },
+    "science_CPU_wall": [
+      6.494208,
+      6.311639425002795
+    ],
+    "other_metered_CPU_wall": [
+      3.56797,
+      14.77212661700105
+    ],
+    "metered_result_operations": [
+      {
+        "stage": "render",
+        "CPU": 0.683697,
+        "wall": 0.6460391610016814,
+        "code": 0,
+        "RSS_KiB": 75216
+      },
+      {
+        "stage": "bind-results",
+        "CPU": 0.09678099999999999,
+        "wall": 0.06614664999870001,
+        "code": 0,
+        "RSS_KiB": 13328
+      },
+      {
+        "stage": "release-check",
+        "CPU": 0.219865,
+        "wall": 0.18662123200192582,
+        "code": 0,
+        "RSS_KiB": 26004
+      },
+      {
+        "stage": "publish-results",
+        "CPU": 0.115145,
+        "wall": 2.5958668579987716,
+        "code": 0,
+        "RSS_KiB": 11008
+      },
+      {
+        "stage": "handoff",
+        "CPU": 0.157693,
+        "wall": 1.6376602739983355,
+        "code": 0,
+        "RSS_KiB": 24704
+      },
+      {
+        "stage": "check-handoff",
+        "CPU": 0.18338,
+        "wall": 0.6671152259987139,
+        "code": 0,
+        "RSS_KiB": 25088
+      }
+    ],
+    "separate_weekly_coordination_meter": [
+      {
+        "stage": "weekly-receipt",
+        "CPU": 0.148061,
+        "wall": 0.5691045750027115,
+        "code": 0,
+        "RSS_KiB": 24704
+      }
+    ],
+    "preparation_charge_CPU_wall": [
+      15,
+      45
+    ],
+    "preparation_includes_measured_snapshot_reopening_CPU_wall": [
+      1.820101,
+      5.030517
+    ],
+    "supplementary_charge_CPU_wall": [
+      5,
+      15
+    ],
+    "supplementary_scope": "Pregrade publication, Git/command startup, first GH raw binary transport error and metadata inspection. Bound for operations without full process-tree meters; successful byte readbacks are metered separately.",
+    "terminal_charge_CPU_wall": [
+      5,
+      30
+    ],
+    "terminal_scope": "Conservative closeout/reporting charge inclusive of ledger generation, normal terminal push and hosted receipt check. Not represented as a measured end-to-end CPU history.",
+    "inclusive_charged_CPU_wall": [
+      35.062178,
+      111.083766
+    ],
+    "cap_CPU_wall": [
+      240,
+      900
+    ],
+    "included_reserve_CPU_wall": [
+      60,
+      180
+    ],
+    "unspent_on_close_CPU_wall": [
+      204.937822,
+      788.916234
+    ],
+    "meter_exclusions": "Author/idle and permission-review elapsed time, hosted service CPU, provider time. Hard stage limits; one worker/thread.",
+    "peak_worker_RSS_KiB": 262304,
+    "cap_RSS_KiB": 1048576,
+    "storage": {
+      "retained_scientific_files_and_scripts_before_terminal_receipt_bytes": 711700,
+      "compressed_restored_source_bytes": 2204073,
+      "private_scratch_directory_bytes_at_handoff": 2233214,
+      "public_worktree_directory_bytes_at_handoff": 711700,
+      "incremental_local_git_disk_bytes_at_handoff": 766177,
+      "maximum_simultaneous_new_footprint_conservative_MiB": 10,
+      "basis": "Less than 4 MiB measured private workspace, worktree and incremental Git objects combined at handoff. Allow a second copy, checkouts of the four small changed ledgers, terminal record, publication pack and transient files within the stated 10 MiB bound; raw decompression, GitHub readbacks and CSV rendering used memory. No continuous filesystem high-water meter. New output below 16 MiB retained and 48 MiB peak."
+    }
+  },
+  "procedural_exceptions": [
+    "/usr/bin/time was unavailable during restore preparation; the retrieval used Python process-tree meters.",
+    "A raw binary GH transport read failed. The same frozen Git blobs were reopened in their native base64 encoding and matched before grading. Zero changed bytes, scientific reruns or relaxed acceptance."
+  ],
+  "evidence": "W9–12 retrospective H1. W4–9 distinct H2. No new joint/peer/weekly account."
+}

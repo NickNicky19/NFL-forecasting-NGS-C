@@ -1,0 +1,68 @@
+{
+  "schema": "M3-REC-ORDINARY-FACT-REPLAY-v1",
+  "rights": "C established minimum ordinary-fact projection, CC BY 4.0 for nflverse-data. Agreed history source projection only. No offer, query, member mask, model design or operational account.",
+  "origin": "2026-W12",
+  "retrieval_date_UTC": "2026-11-28",
+  "original_schedule_commit": "f357185519e58f8c0272792c3cd9445fc2b1d49a",
+  "original_schedule_sha256": "75664633fe3dccfccf8a0dbed31b0c29c6ee97e4769f704b838756e4e9039c7b",
+  "reconstruction_weekly_asset_id": 805392941,
+  "reconstruction_weekly_sha256": "2d8ab2d1a61e61a83a7870f93b151bfbaa4fc160e96d0f3d4177f1bc19d02515",
+  "publisher_revision_UTC": "2026-11-28T17:30:33Z",
+  "projections": [
+    {
+      "file": "w10-ordinary-facts.csv.gz",
+      "fields": [
+        "player_id",
+        "position",
+        "season",
+        "week",
+        "season_type",
+        "game_id",
+        "team",
+        "opponent_team",
+        "attempts",
+        "carries",
+        "targets",
+        "receptions",
+        "sacks_suffered",
+        "passing_tds",
+        "rushing_tds",
+        "receiving_tds",
+        "passing_2pt_conversions",
+        "rushing_2pt_conversions",
+        "receiving_2pt_conversions",
+        "kickoff_returns",
+        "punt_returns",
+        "special_teams_tds",
+        "passing_interceptions",
+        "rushing_yards",
+        "passing_yards",
+        "receiving_yards",
+        "fumbles_lost_total",
+        "fumble_recovery_tds",
+        "completions"
+      ],
+      "rows": 982,
+      "bytes": 8526,
+      "sha256": "4398bb5b5270693e6dd57a6c7b2915fed32bb50b5a776d0de8c7c10efe40de66"
+    },
+    {
+      "file": "weekly-origin-schedule.csv.gz",
+      "fields": [
+        "game_id",
+        "season",
+        "game_type",
+        "week",
+        "gameday",
+        "gametime",
+        "away_team",
+        "home_team",
+        "home_score",
+        "away_score"
+      ],
+      "rows": 272,
+      "bytes": 3643,
+      "sha256": "1ae17eaf8088a947cd5864d2ba3b89792ba1260e45b2f96a42fdf9e1a103417b"
+    }
+  ]
+}

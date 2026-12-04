@@ -1,0 +1,107 @@
+{
+  "evidence": "C read-only controlled W12 board-proxy reconstruction; Website implementation and independent B review separate",
+  "pins": {
+    "int-index.json": "89d755d633f6d3e939b997c2ee7cf638c56be8f3f2ad263e0506d3fce58c1164",
+    "web-matchup.py": "eaf627730041060ad16dd9930accfe54a54cf5fb49bb42d18680b5c572ddd7a5",
+    "web-scoring.py": "90a9d201581b20c4e757912ce7dbf4941a6a90784d721c80367341511c652a2d",
+    "web-board.json": "ce6a68ea71c61326fd4fdecdc0bd35546021719f5a93a13548c0e525ee5490fe"
+  },
+  "workbook_sha256": "b0fe332b765cd0ef72887e06f36debef76829089e4f3ceb563f0ed85d93d0762",
+  "cache_pins": [
+    {
+      "path": "data/cache/stat-keys-presence-strict-v3/stats_2026_01.json",
+      "sha256": "0ab6d60a50a7b78fa08a5b35d77ede9b0583a9b08c5a49ff3f896f174e748728"
+    },
+    {
+      "path": "data/cache/stat-keys-presence-strict-v3/stats_2026_02.json",
+      "sha256": "2b1333bdc804684717ed3258ac68b17249ea6802985642ff56da0c1e63376877"
+    },
+    {
+      "path": "data/cache/stat-keys-presence-strict-v3/stats_2026_03.json",
+      "sha256": "fcbcd389a8b6567624293667f72746413859aff42444f8e10b33d0a843fc987d"
+    },
+    {
+      "path": "data/cache/stat-keys-presence-strict-v3/stats_2026_04.json",
+      "sha256": "4b618df9cd01579a0fd9642213c655e5793024d0297bd3bfeafa789fcee81993"
+    },
+    {
+      "path": "data/cache/stat-keys-presence-strict-v3/stats_2026_05.json",
+      "sha256": "ae55b422151d663046a5847d2e567536a5fab82501fcb7b26db3d2d5921b21ea"
+    },
+    {
+      "path": "data/cache/stat-keys-presence-strict-v3/stats_2026_06.json",
+      "sha256": "4838c66cbcf9547e4a5d96d4c33f6ccfa48193645c70c82f62c3e330d27b9cb0"
+    },
+    {
+      "path": "data/cache/stat-keys-presence-strict-v3/stats_2026_07.json",
+      "sha256": "efe22d66d995b44192faf95fe54d441efbcb7fa250d5971aaf0bafc30418cdf7"
+    },
+    {
+      "path": "data/cache/stat-keys-presence-strict-v3/stats_2026_08.json",
+      "sha256": "4a2e12bdc8238d26b5ee1ca6f8243310bde00369c68066768a68664facfab03a"
+    },
+    {
+      "path": "data/cache/stat-keys-presence-strict-v3/stats_2026_09.json",
+      "sha256": "43a6899c5c83a1c130df5b9f777a4080f36bbdfdccb8ce143a6911121d8fa3a1"
+    },
+    {
+      "path": "data/cache/stat-keys-presence-strict-v3/stats_2026_10.json",
+      "sha256": "dad00a3428c5619136136ab458f8d0d214c21b81f863f2fdb590d0f8fa2640d6"
+    },
+    {
+      "path": "data/cache/stat-keys-presence-strict-v3/stats_2026_11.json",
+      "sha256": "c346b67471c0062a23ef2b45a78ff1a7fbb42547f850bea6c6068c531ba5d3a6"
+    }
+  ],
+  "scope": {
+    "verified_cases": 88,
+    "verified_zeros": 48,
+    "games": 63,
+    "by_week": {
+      "4": 2,
+      "5": 20,
+      "6": 17,
+      "7": 15,
+      "8": 16,
+      "9": 18
+    },
+    "observed_UTC_range": [
+      "2026-11-12T20:57:49.612544+00:00",
+      "2026-11-12T23:52:20.926248+00:00"
+    ],
+    "index_created_UTC": "2026-11-13T00:03:16.765367+00:00",
+    "diagnostic_board_UTC": "2026-12-01T04:37:17Z"
+  },
+  "index_integrity_scope": "Validated pinned index/metadata, final INT cell identity, declared source hashes and clocks. Native ESPN bodies not re-fetched. Only the published selected 88 have this proof.",
+  "overlay": {
+    "already_native": 40,
+    "supplemented": 48
+  },
+  "fixed_2026_W1_W11_board_proxy_population": {
+    "outside_fixed_board_QB_opponent_appearance": 7628,
+    "eligible": 360,
+    "unknown": 148,
+    "native_known": 166,
+    "supplemented_known": 46
+  },
+  "factors": {
+    "stored_changed": 42,
+    "Vendor projection_rows": 32,
+    "Vendor projection_changed": 30,
+    "stored_unchanged": 2,
+    "Known-history mean_rows": 12,
+    "Known-history mean_changed": 12
+  },
+  "workbook_replay_discrepancies": {},
+  "C_native_W4_W9_applicability": {
+    "counts": {
+      "C_explicit_positive": 39,
+      "C_explicit_zero": 45,
+      "no_qualified_C_binding": 4
+    },
+    "facts_sha256": "7f73c05da0b01e76023c070c1ec43d5c372e5badc6ca8fcd8298cdf4901b7b21",
+    "identity_sha256": "e01dfa51555680772144ed89bd6c26a62c135bb6d3795dae5e0976a81f816d0e",
+    "limit": "C's earlier public football fact table and retained prior-team identities. Absent bindings stay unknown. M3-0 rec E0_OP does not consume pass_int. No fit or forecast changed."
+  },
+  "limitations": "Fixed published W12 board positions applied to both arms. Calendar-historical effective membership and all league player-games remain unproved. Valid only for the retrospective zero-only sensitivity, without a predictive score. No change to published picks, historical grading or production source admission."
+}

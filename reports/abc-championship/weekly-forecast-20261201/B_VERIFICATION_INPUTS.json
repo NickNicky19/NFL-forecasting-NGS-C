@@ -1,0 +1,24 @@
+{
+  "state": "PREPARED_PRIVATE_BODIES;B_ROW_CHECK_PENDING",
+  "packages": [
+    {
+      "policy": "OVER_THEN_CAP",
+      "sha256": "04358570c74174277e35bad7d23f72f5b1275d0e5dbfe49ce6d04bb7db8a33fa",
+      "bytes": 1290052,
+      "decoded": 8584546,
+      "raw_procedure_rows": 12544,
+      "lists": 88
+    },
+    {
+      "policy": "EXISTING_CAP_THEN_OVER",
+      "sha256": "7e26f50d9e232998de85181a983e7472546ce1eee5ec7b61894ccf8e0d0d24d1",
+      "bytes": 1286674,
+      "decoded": 8439632,
+      "raw_procedure_rows": 12544,
+      "lists": 88
+    }
+  ],
+  "scope": "Prior strict-crossing views; A's protected memberships belong to A. Shared W0/W1 and overlapping cases remain dependent. Includes both Over list orders separately. Prior numerical and threshold rankings intact; two files must not be summed as new cases. No external row transfer or new test of prediction skill.",
+  "verifier": "B/.../tools/verify_over_policy_artifacts_b_v1.py @ ac4d1447834b3510f0a7df81756c97684be81275",
+  "review": "One registered B stage with read-only data-local invocation by C if private access requires it. B independently checks allowed output and states scope."
+}

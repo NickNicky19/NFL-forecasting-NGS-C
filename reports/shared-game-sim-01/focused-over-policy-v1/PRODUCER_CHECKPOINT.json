@@ -1,0 +1,39 @@
+{
+  "schema": "C-M3-RECEPTION-MANUAL-CHECKPOINT-v1",
+  "state": "CLOSED_UNOPENED",
+  "run": "C-M3-REC-MEAN-20261127-DEN-PIT-01",
+  "event": "401873083",
+  "product": "C-M3-v1.1::rec::M3-0::base::MEAN_POINT",
+  "original_terminal_revision": "da04664cef34635aa1e8a9385f8707e09ec0667b",
+  "terminal_sha256": "f304a1062f8fea273d7deed3308d2c5f34abe04171cd413c89062f6d68066650",
+  "parked_private_body": "UNRECOVERED; no original body hash or lawful replay from terminal aggregates",
+  "evidence": "Append-only public terminal projection. Original metering segments and private operation bodies are not reconstructed.",
+  "final_C_CPU_seconds_carry": "61.585681",
+  "terminal_prepublication_CPU_seconds_attested": "60.598425",
+  "carry_scope": "Final producer carry as reported at prior close. The immutable terminal JSON covers the earlier boundary only. The post-publication delta 0.987256 s is not separately reproduced from the private meter.",
+  "closed_unspent_CPU_seconds": "238.414319",
+  "elapsed_carried_active_seconds": "2246.139",
+  "new_window_active_seconds": 0,
+  "source_logical_wire_bytes": [
+    3,
+    5,
+    3918325
+  ],
+  "operational_files_and_metadata": [
+    23,
+    6
+  ],
+  "fit_attempts": 0,
+  "forecasts": 0,
+  "active_run": null,
+  "remaining_spend_authority": 0,
+  "active_model": null,
+  "immutable_current_envelope": null,
+  "next_original_route": "prospective/runs/<approved run>/FORECASTS.json.xz",
+  "next_server_receipt": "prospective/receipts/<approved run>-server.json",
+  "next_envelope": "prospective/runs/<approved run>/REC_MEAN_ENVELOPE.json",
+  "discovery": "reports/abc-championship/EXPORT_INDEX.json",
+  "consumer": "original website on its existing manual numerical route",
+  "B": "registered independent delivered-mean check only",
+  "disposition": "KEEP_INCUMBENT; zero new research rows served"
+}

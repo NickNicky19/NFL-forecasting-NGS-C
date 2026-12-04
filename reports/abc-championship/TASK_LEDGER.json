@@ -607,7 +607,7 @@
     "owner": "C",
     "state": "SUPERSEDED_CLOSED_WAVE;B_NEW_FTN_RECEIVED_NO_MEAN_DIRECTION_GAIN",
     "artifact": "reports/information-first-20261112-01/CHECKPOINT.json",
-    "next_action": "Do not repeat newFTN/profile/timing fits. See C_WAVE_CLOSURE_NEXT_VALID_20261114_01 exact savedW1\u20134 join/Bgrade/selectorreview/personnel/source/nativequeue.",
+    "next_action": "Do not repeat newFTN/profile/timing fits. See C_WAVE_CLOSURE_NEXT_VALID_20261114_01 exact savedW1–4 join/Bgrade/selectorreview/personnel/source/nativequeue.",
     "updated_UTC": "2026-11-14T15:07:10.877093+00:00"
   },
   {
@@ -795,8 +795,136 @@
   {
     "task_id": "C_SHARED_GAME_SIM_01",
     "owner": "C",
-    "state": "BOUNDED_NUMERICAL_STOP;SAVED_METHOD_COMPARISONS_COMPLETED",
-    "artifact": "reports/shared-game-sim-01/execution-v1/README.md",
-    "next_action": "Current60CPUcanaryguardclosed;one scopednumericalcompletion revision before changingguard;A/B ownedjoins;independenteligibleoldreleasescontinue"
+    "state": "CLOSED_FIRST_FIXED_CANARY_COUNT_CORE_500_ITERATION_FAILURE",
+    "artifact": "reports/shared-game-sim-01/numerical-repair-v1/README.md",
+    "next_action": "Numerical repair closed at its first failed canary. No further simulator work authorized."
+  },
+  {
+    "task_id": "A_SHARED_SIM_SAVED_JOIN_FOLLOWUP",
+    "owner": "A",
+    "state": "COMPLETED_CLOSED;C_PUBLIC_AGGREGATE_ADMISSION",
+    "artifact": "reports/shared-game-sim-01/follow-through-v1/intake/A_RESULTS_V1.json",
+    "next_action": "None;no repeat/privateaccessinferred"
+  },
+  {
+    "task_id": "B_SHARED_SIM_SAVED_BINDINGS_FOLLOWUP",
+    "owner": "B join;C commongrade",
+    "state": "COMPLETE_C_GRADED_B_AND_WEBSITE_RECEIVED;B_INDEPENDENT_SCOPE_ADMITTED",
+    "artifact": "reports/shared-game-sim-01/follow-through-v1/B_COMPARISON_RESULTS.json.gz",
+    "next_action": "B checks the actual delivered current product when C supplies the immutable feed.",
+    "verification_scope": "reports/shared-game-sim-01/saved-method-follow-through-v1/B_VERIFICATION_ADMISSION_V2.json"
+  },
+  {
+    "task_id": "C_RECEIVING_MASK_AND_TWO_MEANS",
+    "owner": "B independent verifier; C evidence intake",
+    "state": "COMPLETE",
+    "artifact": "reports/shared-game-sim-01/saved-method-follow-through-v1/B_VERIFICATION_ADMISSION_V2.json",
+    "next_action": "None. Retain original scores and the stated verification limits."
+  },
+  {
+    "task_id": "C-CURRENT-REFERENCE-CHALLENGER",
+    "owner": "C registered C06 current-query/source executor",
+    "state": "C_ACCEPTED_SEPARATE_SUCCESSOR;ORIGINAL_LEDGER_MISSING;NO_CURRENT_ACCOUNT_OR_FORECAST",
+    "artifact": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/EXECUTION_DECISION.json",
+    "next_action": "Website confirms successor accounting treatment and real preissue consumer route. Fund the first genuine M3 mean inside the first accepted cycle.",
+    "previous_terminal": {
+      "state": "CLOSED_UNISSUED_FIXED_WINDOW_NO_SAFE_COMPLETE_PATH",
+      "artifact": "reports/shared-game-sim-01/saved-method-follow-through-v1/REC_MEAN_CURRENT_EXECUTION_V1.json",
+      "event": "2026_12_PHI_DAL"
+    },
+    "prior_DEN_PIT_request": {
+      "state": "NEXT_WINDOW_AMENDMENT_REQUESTED_NO_EXECUTION",
+      "artifact": "reports/shared-game-sim-01/saved-method-follow-through-v1/REC_MEAN_NEXT_WINDOW_AMENDMENT_V1.json",
+      "next_action": "Await the DEN–PIT window authorization and an attended pre-issue website slot. C owns the single current fit and publication. B and the website use their bound accounts. PHI–DAL closed with zero fits and forecasts."
+    }
+  },
+  {
+    "task_id": "WEBSITE_M3_RECEPTION_MEAN_ADMISSION",
+    "owner": "Original website consumer and release owner",
+    "state": "TECHNICAL_COMPATIBILITY_RETAINED;NO_ACTUAL_M3_PACKET",
+    "artifact": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/C_OWNER_ACKNOWLEDGMENTS.json",
+    "next_action": "Keep incumbent corrected v3. Bind distinct successor treatment and reviewed current model/query before issuance. Website owns numerical consumer disposition.",
+    "prior_consumer_receipt": {
+      "state": "KEEP_INCUMBENT;CONSUMER_FIXED_AND_VERIFIED;CURRENT_M3_UNISSUED_WINDOW_CLOSED",
+      "artifact": "reports/shared-game-sim-01/saved-method-follow-through-v1/WEBSITE_CONSUMER_STATUS_V2.json",
+      "next_action": "Exact observed-statistical-appearance target, expiry implementation and owner accounts resolved. A later authorized current packet still requires genuine model/source catalog admission before issue and actual validation at consumption."
+    }
+  },
+  {
+    "task_id": "WEBSITE-INT-OBSERVATIONS-V3",
+    "owner": "Original Website source and release owner",
+    "state": "LANDED_420FB9D;CORRECTED_NATIVE_PACKET_446A203;C_REOPENED_LIVE_V3",
+    "artifact": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/ORIGINAL_EVIDENCE.json",
+    "next_action": "Preserve source/role/participation gaps. Website retains release/rollback; B supplies its scoped post-implementation review."
+  },
+  {
+    "task_id": "WEEKLY-COMMON-ORIGIN-2026-W13-W16",
+    "owner": "C coordinates, with one registered producer for each repository",
+    "state": "SUPERSEDED_FOR_PROSPECTIVE_SCHEDULING;HISTORICAL_REGISTRATION_RETAINED",
+    "artifact": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/ORIGINS.json",
+    "next_action": "Use new owner-bound W13–14 research package and separate already registered Website W13–18 Wednesday schedule."
+  },
+  {
+    "task_id": "A-TD-OVER-RETAINED-V3",
+    "owner": "A protected execution owner",
+    "state": "ARCHIVE_RESTORATION_COMPLETE;SEPARATE_PRIVATE_OVER_VIEW_UNGRANTED",
+    "artifact": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/EXECUTION_DECISION.json",
+    "next_action": "A enforces its protected ledger. Use the current private request and permitted aggregate output, after applicable authority."
+  },
+  {
+    "task_id": "B-REVIEW-FOCUSED-OVER-V3",
+    "owner": "B independent checker, C data-local as required",
+    "state": "PREPARED_WITNESSES_CREDITED;B_30_180_REQUEST_UNGRANTED",
+    "artifact": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/EXECUTION_DECISION.json",
+    "next_action": "C data-local and B receipt review use a single 30/180 allowance only after grant. The earlier 2,785 assertions remain complete."
+  },
+  {
+    "task_id": "C-SAVED-MARGINS-W4-W9",
+    "owner": "C canonical retained-data executor",
+    "state": "WEBSITE_ORDINARY_MARGINS_SCORED;FULL_CHANGED_SELECTOR_PARTIAL_SOURCE",
+    "artifact": "reports/abc-championship/weekly-forecast-20261201/SAVED_MARGIN_RESULTS.json.gz",
+    "next_action": "Website retains full replay ownership. It can bind genuinely earlier complete ordered batches and arm-specific occupied slots if available."
+  },
+  {
+    "task_id": "WEBSITE-MATCHUP-STRENGTH-V1",
+    "owner": "Website implements and replays; B checks; C coordinates",
+    "state": "W12_EXPOSED_REPLAY_RECEIVED;W13_16_WEDNESDAY_PREREGISTERED",
+    "artifact": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/ORIGINAL_EVIDENCE.json",
+    "next_action": "Grade first four original Wednesday packets if captured, alpha0 vs corrected alpha1 primary pass_int MAE, half-strength secondary. Website owns sequential replay limits."
+  },
+  {
+    "task_id": "W12-ORIGINAL-COVERAGE-2026",
+    "owner": "C canonical intake",
+    "state": "HOSTED_NOV25_ORDERED_UNDER_SIX_VERIFIED_6_OF_6;FOUR_OWNER_PANEL_NOT_ESTABLISHED",
+    "artifact": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/ORIGINAL_EVIDENCE.json",
+    "next_action": "Retain separate later ranked and archive products. No reconstructed W12 research winner or venue payout."
+  },
+  {
+    "task_id": "C-WEEKLY-OWNER-BOUND-W13-W14",
+    "owner": "C coordinator, execution by original owner",
+    "state": "W13_THURSDAY_CLOCK_COHORT_ACKNOWLEDGED_CONDITIONALLY_BY_ALL_FOUR;NO_NEW_FORECAST_OR_BUDGET_FROM_TIMING",
+    "artifact": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/EXECUTION_DECISION.json",
+    "next_action": "A exact recurring body received and conditional native contract accepted. A account remains unopened. Each owner continues its independently authorized stages on actual source and receipt clocks."
+  },
+  {
+    "task_id": "WEBSITE-W1W12-MATCHUP-STRENGTH-2026-V1",
+    "owner": "Website historical inputs, deterministic replay, grader and report. B independently reviews. C coordinates.",
+    "state": "FINAL_NATIVE_AND_PROVIDER_RESULTS_RECEIVED;W6_W12_COMMON;SCOPED_SEQUENTIAL_PREFIXES;B_PROVIDER_AND_HOSTED_NATIVE_LISTS_AND_PREFIXES_REVIEWED;SIX_W6_PROXY_ADDITIONS_OUTSIDE_ORIGINAL_REVIEW",
+    "artifact": "reports/abc-championship/weekly-forecast-20261201/website-w1w12-matchup-strength-v1/README.md",
+    "next_action": "Retain scoped historical conclusions; prospective strength and the separate opportunity successor stay on their owner clocks."
+  },
+  {
+    "task_id": "WEBSITE-CONTEXT-OPPORTUNITY-SHADOW-2026-V1",
+    "owner": "Website executor, B independent reviewer, C intake",
+    "state": "HISTORICAL_GRADES_AND_W13_COMPANIONS_RECEIVED;B_REVIEW_COMPLETE_IN_SCOPE;O1_SHADOW",
+    "artifact": "reports/abc-championship/weekly-forecast-20261201/website-context-opportunity-shadow-v1/README.md",
+    "next_action": "Preserve O0/O1 Wednesday W14–18 origins. Grade genuinely issued W13 late-shadow forecasts when outcomes qualify."
+  },
+  {
+    "task_id": "NFL-PROBABILITY-FIRST-2026-V1",
+    "owner": "C primary execution, B independent review, Website owns selector and release",
+    "state": "HISTORICAL_H1_H2_SCORED;PRE_GRADE_BYTES_HOSTED_AND_REOPENED;SHADOW;INDEPENDENT_RESULT_REVIEW_PENDING",
+    "artifact": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/historical/README.md",
+    "next_action": "B checks the C estimates and rankings; Website checks selector parity and B-origin arithmetic through the existing C exchange. W14–18 prospective authority is separate."
   }
 ]

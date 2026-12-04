@@ -1,0 +1,94 @@
+{
+  "id": "COORDINATED-HISTORY-REPAIR-WEEKLY-v3",
+  "owner": "C; original website owns source/selector/replay/admission",
+  "as_of_date": "2026-12-01",
+  "period": {
+    "season": 2026,
+    "weeks": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "renewal": "Stop after final W16 grading plus seven days for unresolved outcomes. Review before W17; no automatic renewal, extension or missed-origin replay."
+  },
+  "authority": "Reversible integration, existing-data reports and case commitments only where already covered. No producer/fitting account is created by registration. Website, A and B owners must bind their own accepted versions.",
+  "origin": {
+    "id": "COMMON-ASOF-T30-ISSUE-T15-v1",
+    "basis": "First scheduled eligible REG game per week is the resource-bounded primary four-owner pilot. Keep any other owner-issued games as native shadow, and the website whole-slate policy as a separate board. Additional covered games can only enter a newly predeclared cohort, never a post-outcome expansion.",
+    "preparation_minutes_before": 60,
+    "input_and_offer_cutoff_minutes_before": 30,
+    "issue_and_server_proof_deadline_minutes_before": 15,
+    "late_native_capture": "Within (T-35,T-30] after actual website model/source registration. Statistical values can be prepared earlier. For the M3 cohort expiry T-5 requires genuine minimum of roster publication+36h, native observation+30m and kickoff-5m. Otherwise mark stale/unavailable.",
+    "end_minutes_before": 0,
+    "eligibility": "Original, immutable, unique, valid as of cutoff, original source/feature/model/offer clocks no later than cutoff. Require persisted by deadline and explicit common-origin/update opt-in. Later native originals before kickoff are separately LATE_ORIGIN_SHADOW. Unadopted different horizons are NATIVE_ONLY. Slack permits publication, never new information. Retain original values/points; exact offers required for directions.",
+    "reschedule": "Preserve frozen deadlines. If an event moves or identity/freshness fails, close that scope with a reason. No replacement selected from outcomes.",
+    "timezone": "America/Chicago",
+    "origin_agreement": "C bound. The website's already published selection/consumer contract is received. Acceptance of this new time/runner by each peer is not yet attested."
+  },
+  "first_six": {
+    "owner": "Website",
+    "origin": "One ordered whole-slate snapshot at the same fixed cutoff/issuance deadline before the week's earliest included kickoff. This is separate from one-game product coverage and later live rankings.",
+    "identity": "Publisher must bind exact first-six product, side/list ordering and complete board under its owner-defined rules. Do not invent an interleaving of the two up-to-12 lists or a forced ticket.",
+    "policy": "Take the original website-defined ordered six only when its full selection/participation/line and validity contract qualifies. Store legs, list/dedup IDs and order, or explicit NO_TICKET. NO_TICKET requires a complete evaluated board. Unissued/unavailable snapshot is a distinct status. Freeze once. Never refill from a later refresh.",
+    "grading": "Grade exact leg outcomes with Website's settlement. One eligible all-win ticket counts once; a settled losing leg can establish failure where the ticket contract so specifies. Unknown/push/void treatment follows recorded venue/product rules; no invented win on an unresolved or reduced ticket."
+  },
+  "historical_margin": {
+    "targets": [
+      "rec",
+      "pass_td"
+    ],
+    "weeks": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "prior_freeze": "reports/shared-game-sim-01/focused-over-policy-v1/POLICY_FREEZE.json",
+    "website_policy": "e5c25d5766cd6f50d2fdaf8f1a52bade1599d2d0/docs/exact-policy-admission-v1/POLICY_CONTRACT_V1.json",
+    "sources": [
+      "dk",
+      "sleeper"
+    ],
+    "view": "W0 historical baseline uses actual serialized lean. W1 and compatible frozen point products apply strict original binary64 gap > +margin or < -margin (0.30 rec, 0.15 pass_td). Equality/in-band abstains. Candidate missing => unavailable for native-only and literal archived W0 fallback for separately named complete counterfactual. No conversion of standalone probability laws to point margins. No change to original raw grades.",
+    "comparisons": "Select before grades for each week and side. Rank eligible Over or Under by descending absolute gap within category/game, stable canonical case ID. Match per-game capacity to the smaller own list. Compare same-case W0 and W1 decisions with explicit baseline abstain/unavailable/unknown; compare own matched lists both whole board and common availability. Keep memberships private. This ranking is only a matched-capacity diagnostic. Full historical website Top Picks requires decision-batch clocks, eligibility, all categories and each arm's own carried slots.",
+    "uncertainty": "Reuse saved game/week bootstrap and canonical grader. Six exposed weeks, sparse games, unclassified line tier, primary quote timing unknown, B native horizons differ. No overall ranking."
+  },
+  "matchup": {
+    "id": "WEBSITE-CORRECTED-MATCHUP-STRENGTH-v1",
+    "implementation_and_first_replay": "Original Website owner",
+    "independent_checker": "B",
+    "coordinator": "C",
+    "views": [
+      "ORIGINAL_PUBLISHED",
+      "CORRECTED_ALPHA_1",
+      "RAW_PROVIDER_WHERE_PRESENT",
+      "CORRECTED_ALPHA_0",
+      "CORRECTED_ALPHA_0_5"
+    ],
+    "alpha_values": [
+      1,
+      0,
+      0.5
+    ],
+    "operator": "f_alpha = round(min(1.25,max(0.75,1+alpha*(f_v-1))),3); point = round(b_v*f_alpha,2). Use website's actual Python rounding, exact corrected base and clipped/rounded f_v. Require alpha=1 identical to qualified corrected control. Bind raw provider at its source and scoring precision; on provider-base rows check equality with alpha=0. Fallback has no raw-provider twin. Never divide original point by factor.",
+    "unchanged": "Original peer identity/eligibility, n/(n+8), caps, recency, roles, book, line and eligibility/settlement. Fixed-membership zero-only repair, changed roster and other coverage deltas have separate versions. Record base, clipping, rounding, factor sample and distinct games for every issued row. Exclude anytime-TD; exact PPR/provider PPR remain distinct.",
+    "chronology": "W12 and all already inspected earlier weeks are exposed development. No historical repair is an original forecast. W13–16 consecutive predeclared opportunities only after version qualification, no post-outcome arm replacement. Close at fixed renewal; incomplete support inconclusive.",
+    "endpoints": "Primary numerical comparison for pass_int is paired MAE of corrected alpha=.5 vs corrected alpha=1. Alpha=0 and raw-provider coverage are secondary, by-category (no scaled total). Bias, signed errors and direction on same valid offers reported separately. Website's full selector and ordered first six are separate products. Use method's own earlier frozen slots in chronological batch replay.",
+    "uncertainty_and_decision": "Game-block 95% paired intervals, week sensitivity, number of games/weeks and explicit unknowns. One primary numerical contrast. Secondary categories/settings descriptive. Lower paired primary MAE with retained coverage can be reported as observed; recommend strength change only under preexisting exact-product rule, strongest comparable control and judged uncertainty. Overlapping or sparse evidence stays shadow. No categorywise historical tuning, no deployment threshold added."
+  },
+  "grading": {
+    "cadence": "After each game's final and qualified player outcomes, first immutable supported grading pass on the next existing owner update. Reconcile weekly on Tuesday 18:00 UTC/12:00 Chicago after Monday games; append missing outcomes at remaining owner refreshes for up to seven days. Preserve original unknowns/revisions.",
+    "numeric": "Per-category bias, MAE on compatible statistical appearance, with issued/gradeable/full counts, roles and fallback. Do not pool units or publish an overall numerical winner.",
+    "direction": "Existing canonical case/outcome grader on same exact non-synthetic offers with W0/W1 abstentions and game/week uncertainty. Full system and common-support own matched-capacity comparisons. Genuine forecasts without offers receive only numerical/event grades.",
+    "authority": "C checks published inputs. B checks A/C/website within its access. C reviews B independently within permitted scope. A stays protected. Never treat C running B-authored code as B seeing private rows."
+  },
+  "remaining_contracts": {
+    "anytime_td": "A positive known rushing or receiving TD establishes YES; NO requires both qualified zeros. Does not establish complete TD count or reliable frequency/probability denominator.",
+    "ppr": "All separately required scoring components or exact sufficient explicit zeros; qualify any provider-total as a new product. Do not replace the inherited chart.",
+    "snap": "Historical participant evidence independent of target value. Require snap numerator/denominator, unit, team, effective position and time.",
+    "aggregate": "Audit true additive identities on compatible rows only. A median need not add. Preserve unknowns and genuine signed yards."
+  }
+}

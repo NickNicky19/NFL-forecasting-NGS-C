@@ -53,8 +53,8 @@
   },
   "common_protocol": {
     "path": "reports/abc-championship/CURRENT_PROTOCOL.json",
-    "bytes": 174512,
-    "SHA256": "d585b8b81b3d593b716161a84ab6cce8b35ca4cf104af41ed72f8fa4e3d0dfe4"
+    "bytes": 200037,
+    "SHA256": "7f9a996363fb39e11b6fadc08d6afe4aa290c0522c17adca22fe54ba4560cbd0"
   },
   "period_continuation_publication": {
     "producer_commit": "ad632a09294c0a7261c216318f70e389a57fb370",
@@ -3493,6 +3493,558 @@
       "path": "reports/shared-game-sim-01/execution-v1/EXECUTION_UNCERTAINTY_ADDENDUM.json",
       "bytes": 1105,
       "SHA256": "eac883ebe0cf2463e645b7f66dcb7ae74d3d8f57b77c400975fcee32b069a0ca"
+    },
+    "superseded_forward_status": "See shared_game_sim_01_followthrough; original snapshot/bindings preserved"
+  },
+  "shared_game_sim_01_followthrough": {
+    "id": "SHARED-GAME-SIM01-FOLLOWTHROUGH-v1",
+    "state": "PR64_MERGED;AB_ADMITTED;STATIC_REPAIRS;NUMERICAL_REQUEST_ONLY",
+    "prior_checkpoint_commit": "f990da3c9812e2e14d5deb1a58e7dcbc41685090",
+    "merge_commit": "b76e800146ba46dd5adec2d59cdfc578a1680539",
+    "actual_simulator_complete_games": 0,
+    "actual_simulator_retained_trajectories": 0,
+    "A": "COMPLETED_CLOSED_ADMITTED_PUBLIC_AGGREGATES",
+    "B": "EXISTING_BINDINGS_RETRIEVED_AND_SECONDARY_DIAGNOSTICS_GRADED;NO_JOIN_REPEAT",
+    "numerical_restart": false,
+    "activation": false,
+    "report": {
+      "path": "reports/shared-game-sim-01/follow-through-v1/README.md",
+      "bytes": 14031,
+      "SHA256": "4eb29f874614ce80ea10e797ab2b59cd5ca0f360c838b8d283a60611a38e6d7b"
+    },
+    "machine": {
+      "path": "reports/shared-game-sim-01/follow-through-v1/COMBINED_COMPARISON.json.gz",
+      "bytes": 52437,
+      "SHA256": "0187f4f5f6c155382b77dd37fd862025bf51e99461bc39ab3ca9c5f0bb7a6804"
+    },
+    "products": {
+      "path": "reports/shared-game-sim-01/follow-through-v1/ALL_OWNER_PRODUCTS.csv",
+      "bytes": 60976,
+      "SHA256": "c0c68f8d10c8d1ef9d2351e7f67d3ae98af1bdd18029b51f3e60b13772fb524c"
+    },
+    "admission": {
+      "path": "reports/shared-game-sim-01/follow-through-v1/ADMISSION_V1.json",
+      "bytes": 2144,
+      "SHA256": "1c2872128bb935cc7c8f779e207e0d84df755d30f32daed0d9b76e19b1948f9e"
+    },
+    "queue": {
+      "path": "reports/shared-game-sim-01/follow-through-v1/FINITE_QUEUE.json",
+      "bytes": 2077,
+      "SHA256": "facf2e3ee8083f90551c21e2b8813a31d01a3f010e31c914589aa8bc972ba31c"
+    },
+    "amendment": {
+      "path": "reports/shared-game-sim-01/follow-through-v1/NUMERICAL_REPAIR_AMENDMENT_REQUEST_V1.json",
+      "bytes": 13614,
+      "SHA256": "b0b697d2ae136c19eb288d2b56baed5128c21879bd167d0d11ddd0509d19c7f4"
+    },
+    "ledger": {
+      "path": "reports/shared-game-sim-01/follow-through-v1/LEDGER_CARRY_V1.json",
+      "bytes": 3344,
+      "SHA256": "63da9b8ff6e9d61ed3ecf6ccbd7d18b2b19e2fed497246f1f26a29e03172395f"
+    },
+    "merge": {
+      "path": "reports/shared-game-sim-01/follow-through-v1/PR64_MERGE_RECEIPT.json",
+      "bytes": 2023,
+      "SHA256": "80366edaff723ba700ff7ae3494ee599d3340beb168a1132237314ad810d70d3"
+    },
+    "handoff": {
+      "path": "reports/shared-game-sim-01/follow-through-v1/OWNER_HANDOFF_V1.json",
+      "bytes": 5570,
+      "SHA256": "a01b25bcb35ad1f6d186c6c8e7ff08c8fb64f28f6de68177a9b3a96d7664a19b"
+    }
+  },
+  "shared_game_sim_01_numerical_repair": {
+    "id": "SHARED-GAME-SIM01-NUMERICAL-REPAIR-RESULT-v1",
+    "state": "CLOSED_FIRST_FIXED_CANARY_COUNT_CORE_500_ITERATION_FAILURE",
+    "scientific_accuracy": "NOT_MEASURED_RUNTIME_INCOMPLETE",
+    "actual_games": 0,
+    "actual_trajectories": 0,
+    "all_old_records_preserved": true,
+    "PR65": "DRAFT_NO_MERGE_AUTHORIZATION",
+    "activation": false,
+    "report": {
+      "path": "reports/shared-game-sim-01/numerical-repair-v1/README.md",
+      "bytes": 8488,
+      "SHA256": "3bba76461ef766a5924caa8f405d9efc028ec06c62aad3917050ca00bf41b56d"
+    },
+    "machine": {
+      "path": "reports/shared-game-sim-01/numerical-repair-v1/RESULTS.json.gz",
+      "bytes": 140429,
+      "SHA256": "99d8f4516cb93f8ea4aa9f4005b66c605a16c65adf3e9b54a52b969d7c5c0ba5"
+    },
+    "ledger": {
+      "path": "reports/shared-game-sim-01/numerical-repair-v1/LEDGER.json",
+      "bytes": 8522,
+      "SHA256": "2cf8e1ed9da24a9d37401a02d11c1c5513120b02f171ae655035d44f0f46efe3"
+    },
+    "gate": {
+      "path": "reports/shared-game-sim-01/numerical-repair-v1/FULL_REMAINDER_GATE.json",
+      "bytes": 638,
+      "SHA256": "f8bc1a5c13cb857417b9f5f18e45b2833e6c11e58dc704aa72ccdcc65a0af13b"
+    },
+    "approval": {
+      "path": "reports/shared-game-sim-01/numerical-repair-v1/APPROVAL.json",
+      "bytes": 1153,
+      "SHA256": "106b7454213de257aea85aeb6547325f8b0bf0588e3ccb1711d032330eb89fc9"
+    },
+    "freeze_A": {
+      "path": "reports/shared-game-sim-01/numerical-repair-v1/FREEZE_A.json",
+      "bytes": 7252,
+      "SHA256": "c95be3f058f869918659c8cd12074a3dea9d901722dbb44f8b9b359082d15b37"
+    },
+    "independent_check": {
+      "path": "reports/shared-game-sim-01/numerical-repair-v1/INDEPENDENT_FAILURE_RECORD_CHECK.json",
+      "bytes": 15044,
+      "SHA256": "8204693bd04a87b897a74b7e8535ed91342536cca1359a695889fc8d74e44fc8"
+    },
+    "queue": {
+      "path": "reports/shared-game-sim-01/numerical-repair-v1/FINITE_QUEUE.json",
+      "bytes": 2138,
+      "SHA256": "d9237450a8e7b7f63d07163bb74870386d990ca7471aea6a257cfbbc60c23700"
+    },
+    "handoff": {
+      "path": "reports/shared-game-sim-01/numerical-repair-v1/B_WEBSITE_HANDOFF_V2.json",
+      "bytes": 2046,
+      "SHA256": "efa52a2cbfc68d171b977512c9ff0389ae6a8a099fd22127c2465cf6a1a13e0e"
+    },
+    "remote_readback": {
+      "path": "reports/shared-game-sim-01/numerical-repair-v1/FINAL_PUBLICATION_READBACK.json",
+      "bytes": 1468,
+      "SHA256": "28fe47623481f4801601cade21020f76cc2952ee8cd9eda2bd1be14192e508d8"
+    },
+    "final_accounting": {
+      "path": "reports/shared-game-sim-01/numerical-repair-v1/FINAL_ACCOUNTING.json",
+      "bytes": 1060,
+      "SHA256": "773a2d0ca41977b0bed914baa3bbb2276811882fe08f483d43a3cfe5973453c9"
+    },
+    "actual_GitHub_report_machine_restoration": true
+  },
+  "shared_game_sim_01_saved_method_followthrough": {
+    "id": "C-SAVED-METHOD-FOLLOWTHROUGH-v2",
+    "supersedes_status_at": "6f76b338d1aa8d730d531518c9008f7e93874f7a",
+    "mask_state": "COMPLETE_B_FIXED_SETS_AND_BOTH_ORIGINAL_COMMITMENTS_VERIFIED",
+    "receiving_per_target": {
+      "common": 638,
+      "B_only": 33,
+      "C_only": 0
+    },
+    "C_mean_points": "B_INDEPENDENT_CASE_LEVEL_REPRODUCTION_REC_AND_REC_YD_OWN_SIDES_AND_W0_W1_PAIRS",
+    "limits": "Fit, original source clocks, median/law, resampling of intervals and full selector membership remain outside the two-mean verification.",
+    "B_grading_state": "B_AND_WEBSITE_RECEIVED_C_DIFFERENT_HORIZON_DIAGNOSTIC_GRADES_5338",
+    "A_state": "COMPLETED_CLOSED",
+    "report": {
+      "path": "reports/shared-game-sim-01/saved-method-follow-through-v1/CURRENT_DELIVERY_V2.md",
+      "bytes": 7387,
+      "SHA256": "f8c5d4e67609d0d95a8ec66a94c2f3cafc158f12572bed61adcdac9f1b008ade"
+    },
+    "mask": {
+      "path": "reports/shared-game-sim-01/saved-method-follow-through-v1/B_VERIFICATION_ADMISSION_V2.json",
+      "bytes": 14190,
+      "SHA256": "b283d3bd21909123823537b723d85430eee12d157626c022ca0bba138ad26799"
+    },
+    "adapter_and_historical_model_bindings": {
+      "path": "reports/shared-game-sim-01/saved-method-follow-through-v1/PRODUCT_DELIVERY_BINDINGS.json",
+      "bytes": 34596,
+      "SHA256": "3adeab2cccc7730d2ca7e2ae1410badd5595a1f3cdd2194a8726e975d4894a6d"
+    },
+    "delivery": {
+      "path": "reports/shared-game-sim-01/saved-method-follow-through-v1/REC_MEAN_CURRENT_DELIVERY_REQUEST_V1.json",
+      "bytes": 20481,
+      "SHA256": "d281fbfff46f3af27d6aebf7f4f4d5dde6cf1e3a2ea7d9e24b219ae256aac0d9"
+    },
+    "consumer": {
+      "path": "reports/shared-game-sim-01/saved-method-follow-through-v1/WEBSITE_CONSUMER_STATUS_V2.json",
+      "bytes": 7752,
+      "SHA256": "55c9d4b9718e075e4f09bb74808248b1d8ff875cada05acea676f1e30c460557"
+    },
+    "first_delivery": "C-M3-v1.1::rec::M3-0::base::MEAN_POINT",
+    "current_producer": "C-CURRENT-REFERENCE-CHALLENGER",
+    "producer_status": "PHI_DAL_CLOSED_UNISSUED;DEN_PIT_CLOSED_UNOPENED",
+    "new_current_feed": false,
+    "website_release": false,
+    "site_decision": "KEEP_INCUMBENT;M3_STRICT_DIRECTION_SHADOW",
+    "SITE_readback": "CURRENT_HELPER_AND_APP_MATCH_4C2DA87;NO_CURRENT_RESEARCH_FEED;LAST_NUMERICAL_POINTER_404",
+    "separate_SIM_allocation": true,
+    "current_reception_delivery": {
+      "id": "C-M3-0-REC-MEAN-CURRENT-DELIVERY-v1/REFRESH-01",
+      "product": "C-M3-v1.1::rec::M3-0::base::MEAN_POINT",
+      "state": "CLOSED_UNISSUED_FIXED_WINDOW_NO_SAFE_COMPLETE_PATH",
+      "receipt": {
+        "path": "reports/shared-game-sim-01/saved-method-follow-through-v1/REC_MEAN_CURRENT_EXECUTION_V1.json",
+        "bytes": 40763,
+        "SHA256": "7349e488cd0ad86893f2574a4cb83df34ae5f553189c7c0b1281aca25a51fdf1"
+      },
+      "report": {
+        "path": "reports/shared-game-sim-01/saved-method-follow-through-v1/CURRENT_DELIVERY_V3.md",
+        "bytes": 3477,
+        "SHA256": "dbecf2e937f9530e73c857466f3a02705f35ec019fbafb7ecedbed9556a18659"
+      }
+    },
+    "next_window_amendment": {
+      "id": "C-M3-0-REC-MEAN-NEXT-WINDOW-AMENDMENT-v1",
+      "state": "APPROVED_ONCE_EVENT_CLOSED_UNOPENED",
+      "artifact": {
+        "path": "reports/shared-game-sim-01/saved-method-follow-through-v1/REC_MEAN_NEXT_WINDOW_AMENDMENT_V1.json",
+        "bytes": 20270,
+        "SHA256": "8fbb66f7cafef7ca6726e201445d6fef44280e4cc458660730efefc24f2e1fde"
+      }
+    },
+    "den_pit_reception_mean_delivery": {
+      "state": "CLOSED_UNOPENED",
+      "product": "C-M3-v1.1::rec::M3-0::base::MEAN_POINT",
+      "terminal": {
+        "path": "reports/shared-game-sim-01/saved-method-follow-through-v1/DEN_PIT_TERMINAL_V1.json",
+        "bytes": 7121,
+        "SHA256": "f304a1062f8fea273d7deed3308d2c5f34abe04171cd413c89062f6d68066650"
+      },
+      "forecasts": 0,
+      "fit_attempts": 0
+    }
+  },
+  "focused_over_policy_v1": {
+    "owner": "C",
+    "report": "reports/shared-game-sim-01/focused-over-policy-v1/README.md",
+    "weekly": "reports/shared-game-sim-01/focused-over-policy-v1/WEEKLY.csv",
+    "comparison": "reports/shared-game-sim-01/focused-over-policy-v1/COMPARISON.json.gz",
+    "A_aggregate": "reports/shared-game-sim-01/focused-over-policy-v1/A_OVER_AVAILABLE.json",
+    "policy_freeze": "reports/shared-game-sim-01/focused-over-policy-v1/POLICY_FREEZE.json",
+    "recovery_manifest": "reports/shared-game-sim-01/focused-over-policy-v1/RECOVERY_MANIFEST.json",
+    "current_producer_state": "reports/shared-game-sim-01/focused-over-policy-v1/PRODUCER_CHECKPOINT.json",
+    "category_status": "reports/shared-game-sim-01/focused-over-policy-v1/CATEGORY_STATUS.json",
+    "producer_entry": "src/m3_reception_producer.py",
+    "active_producer_registration": null,
+    "active_envelope": null,
+    "recovery_readback": "reports/shared-game-sim-01/focused-over-policy-v1/RECOVERY_READBACK.json",
+    "runs": {
+      "C-M3-REC-W13-KC-LA-THU-T30-v2": {
+        "draft": {
+          "commit": "61838aa3a9499886ee7522c76525c327babb8f12",
+          "product": "C-M3-v1.1::rec::M3-0::base::MEAN_POINT",
+          "game_id": "2026_13_KC_LA",
+          "event": "401873096",
+          "run": "C-M3-REC-W13-KC-LA-THU-T30-v2",
+          "files": [
+            {
+              "path": "prospective/runs/C-M3-REC-W13-KC-LA-THU-T30-v2/CURRENT_MODEL.json.gz",
+              "bytes": 124509,
+              "SHA256": "99e6c1db1c31324b29e5efe812e4db2bcf3f6c35553abdf146bfe37e53a57414"
+            },
+            {
+              "path": "prospective/runs/C-M3-REC-W13-KC-LA-THU-T30-v2/QUERY_PROJECTION.json",
+              "bytes": 8424,
+              "SHA256": "82554b7501d5f11a8341586949611e1ea9fb8122ea70846a1060e4f3709ac8be"
+            },
+            {
+              "path": "prospective/runs/C-M3-REC-W13-KC-LA-THU-T30-v2/INPUT_MANIFEST.json",
+              "bytes": 11312,
+              "SHA256": "603998716ef2c0107b5e620a994a6422fff9ea90a168b15ce0bc3d56b31ab35a"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "weekly_forecast_history_repair_v3": {
+    "state": "C_SENSITIVITY_REPRODUCED;W12_WEBSITE_ORIGINALS_GRADED;W13_W16_C_FROZEN;COMMON_OWNER_ADOPTION_AND_PRODUCER_ACCOUNT_PENDING",
+    "freeze": "7e70995646a3e28a32262d025b89e4ec96971ce3",
+    "report": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/README.md",
+      "SHA256": "e46658c821e670133a12dc7c7b6aad7d7ca52ae25861bfa86a63226738c1246f"
+    },
+    "data": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/CHECKPOINT.json",
+      "SHA256": "d7e930ef9b8537d86797760e47d10f8be548427a1bf744a37621a27f87517749"
+    },
+    "analysis_registration": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/PROTOCOL.json",
+      "SHA256": "257e2425712460be3f8693213940b53d9da19665b1e5a0c099502caa1cf94cbf"
+    },
+    "registry": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/WEEKLY_ROSTER.json",
+      "SHA256": "fa49339528cd43b33d1a5aed227ec9e06ea5d9f3ad174a258a8d278f900d4565"
+    },
+    "capture": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/CAPTURE_CONTRACT.json",
+      "SHA256": "5b97fc4be1aeb27ee176883088447caa6cb4ba42fe1aca94d8cfa8879171fcaf"
+    },
+    "origins": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/ORIGINS.json",
+      "SHA256": "649998e07e60db65671680b66581082e35e2d4bb2267e4ac5a0cbeb98a9adf68"
+    },
+    "expected": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/EXPECTED.csv.gz",
+      "SHA256": "ac8241bdf0d8c282315c63413a9a4cee8a1c06d9fa66f2c52ee9d9a9e06da19c"
+    },
+    "history_repair": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/HISTORY_REPAIR_EVIDENCE.json",
+      "SHA256": "dda556b8169360f8a0921a2b870edc2c668dc0b46d678df756c7494c32bac76f"
+    },
+    "website_handoff": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/WEBSITE_REPAIR_HANDOFF.json",
+      "SHA256": "33aaddd9816ea83558b007e4f4d68b9408f43b4836e27be6ec491fb9a0dc80fd"
+    },
+    "source_receipts": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/SOURCE_RECEIPTS.json",
+      "SHA256": "6e3dbdf66102b7a4f1ac417cfc39048ce657287252c676e5f8019488ac6ab856"
+    },
+    "week12": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/WEEK12_ORIGINALS.json",
+      "SHA256": "5183bdb1d9369c5267faf6b4ec15ecc6bfd09ceec3032af34a1c01de582c9628"
+    },
+    "week12_search": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/WEEK12_SCOPE.json",
+      "SHA256": "e403bd06b41b2462724dbc663411276e4cc83741f6257a2f26fb9c6246bd0e9a"
+    },
+    "margins": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/SAVED_MARGIN_RESULTS.json.gz",
+      "SHA256": "695bca1eb1ab51a0faa7808eb093374369645145b8aa44249b266d98c7dc4168"
+    },
+    "margin_weeks": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/SAVED_MARGIN_WEEKLY.csv",
+      "SHA256": "0caa8f482a0740f98d9879f789a37a1b31bf4f6cebc3df4b208424c55131231d"
+    },
+    "historical_b_check": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/B_VERIFICATION_INPUTS.json",
+      "SHA256": "4ac20955696ca7e83b5bc8e9b21f64e3cb238f05ef8385baa443d80ad2091869"
+    },
+    "full_selector_scope": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/SELECTOR_BINDING.json",
+      "SHA256": "b0bc3963e0ebdf97046bc100265aa838ccdc7296efcea274ae900bcf6e637a52"
+    },
+    "producer": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/PRODUCER_READINESS.json",
+      "SHA256": "0a0744465687fffe612dffde0310d3b6138f7e63b46d75107f4686e95c4b5c8f"
+    },
+    "recovery": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/PRODUCER_RECOVERY.json",
+      "SHA256": "1e93af3940ed2772c49f87e719622766b932b492844c86db92d979a53d1bc267"
+    },
+    "actual_accounts": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/ACCOUNTING.json",
+      "SHA256": "7419a5b7bd293b54f11134154abd5285adb2aeae7323f1f25ade3d4aa0549158"
+    },
+    "single_uncovered_request": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/REMAINING_DECISION.json",
+      "SHA256": "2274dfcfb2aa260c0b402840d8df23f34ba65766ff076c6c85d01d74a8f79e11"
+    },
+    "original_site": "KEEP_INCUMBENT;CORRECTED_FEATURE_RELEASE_UNOBSERVED",
+    "first_corrected_future_packet": null,
+    "C_current_M3_original": null,
+    "simulator": "CLOSED_BEFORE_SAMPLING",
+    "superseded_for_current_execution_by": "weekly_forecast_owner_binding_v2",
+    "scope_of_supersession": "Historical forecast and grade files preserved. For current owner roster, A private requests, B 13-fit package, Wednesday/Thursday, Website release and first-six use weekly_forecast_owner_binding_v2."
+  },
+  "weekly_forecast_owner_binding_v2": {
+    "state": "OWNER_PRODUCTS_RECEIVED;W13_THURSDAY_CLOCK_COHORT_CONDITIONALLY_ADOPTED_BY_ALL_FOUR;A_PRIVATE_RECURRING_RECEIPT_COMPLETE_ACCOUNT_UNOPENED;PRODUCT_ISSUANCE_REQUIRES_OWN_ACCOUNT_AND_PACKET",
+    "report": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/README.md",
+      "bytes": 13986,
+      "SHA256": "6ea950bd69c5370a7aaa8ae758e91f4c0f749a688ff147d67c4ae24eef0d619e"
+    },
+    "registry": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/WEEKLY_ROSTER.json",
+      "bytes": 81307,
+      "SHA256": "4cbf3373dddaeeb99db767c2e6077436697b997d4192d5fd14e8fcb7ac4ffc6c"
+    },
+    "origins": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/ORIGINS.json",
+      "bytes": 10594,
+      "SHA256": "4614c1906153ec3b956360e4b28137aa84bcfa4c4d1d56b581f93329ce85f389"
+    },
+    "origin_adoptions": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/ORIGIN_ADOPTIONS.json",
+      "bytes": 10689,
+      "SHA256": "b86e4fc985cb8554c6c318c503d66e0edbcf4d64ff84f4035b7f0982efdbeb17"
+    },
+    "owner_acknowledgments": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/C_OWNER_ACKNOWLEDGMENTS.json",
+      "bytes": 10114,
+      "SHA256": "8b0c3337d9d64dd4d64bb30e3d4d6eb28ee0a1ffe8627484d36770e008bcbb4a"
+    },
+    "initial_handoff": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/OWNER_ORIGIN_HANDOFF.json",
+      "bytes": 7233,
+      "SHA256": "3fe57b2370c1e88524edd9c7e2f40fec0e09e2feede16fa736df7daafb7eb6c6"
+    },
+    "expected": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/EXPECTED.csv.gz",
+      "bytes": 2498,
+      "SHA256": "fa4524032169aa03dc677c2c2043dab3ff3e783ee2b78529c9d78a5f530a46db"
+    },
+    "actual_status": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/W13_STATUS.csv",
+      "bytes": 6425,
+      "SHA256": "e65d11041faa4068f99c8762938350800502da638395b0c1e7ff0f92d8f30f55"
+    },
+    "sources": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/SOURCE_RECEIPTS.json",
+      "bytes": 59146,
+      "SHA256": "5d02e011b4f534e34f758c8e873f24a8c6faa2abcff844defc8feb858be0e3ed"
+    },
+    "originals": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/ORIGINAL_EVIDENCE.json",
+      "bytes": 26165,
+      "SHA256": "185d327b5e7bb925bdab75cd4e105e9c95f778fcc59502bc4f59bf7a7a8553f6"
+    },
+    "decision": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/EXECUTION_DECISION.json",
+      "bytes": 41032,
+      "SHA256": "7fbf18aadd1df42d6420602a77c5c381421d428d82aff7dfc12587581937a4b1"
+    },
+    "accounting": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/ACCOUNTING.json",
+      "bytes": 6540,
+      "SHA256": "5698373dcb73bbc832567807b0e7d26b2885c2cf657e5b15ec4fa5a32c3de081"
+    },
+    "current_website_version": "sleeper-matchup-classic-verified-history-v3",
+    "current_website_packet_commit": "446a20316363bdf851902d607c35121e6bfd9b6c",
+    "current_M3_packet": null,
+    "grant": null,
+    "execution_gate": "Each independently authorized original keeps its native clock. An all-four comparison and each future producer require their own actual bindings.",
+    "evidence_scope": "Website native W13 v2 1689 and v3 1692 overlap. No W13 research original graded. Original W12 hosted Under first six 6/6, venue settlement unknown.",
+    "December_2_clock_receipt": "B accepts W13\u201314 Thursday conditionally. W13 has four clock/cohort returns. W14 has C and B. See current hashed origin adoptions and the W1\u201312 coordination receipts. The original December 1 decisions retain their original timestamp and scope.",
+    "A_recurring_body_acknowledgment": "Received the exact private recurring request and execution binding. Conditional timing accepted. Named zero-fit account unopened.",
+    "A_public_return": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7355074765",
+    "W13_readiness": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/W13_READINESS_20261202.json",
+      "bytes": 4717,
+      "SHA256": "a7607d3e4cbe82aad80c1308ffc5ec2b4da34a8ce2e9707e3b42d60b07c74a1f"
+    },
+    "W13_Thursday_result": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/cycles/2026-W13-THU-T30/THURSDAY_HANDOFF_V1.json",
+      "SHA256": "56043925b09f8ffb2f928d6281d2805de269ac991491f16e1228ec021b5975ad",
+      "bytes": 8498,
+      "B_review": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/cycles/2026-W13-THU-T30/B-REVIEW.json"
+    }
+  },
+  "website_w1w12_matchup_strength_2026_v1": {
+    "experiment_id": "WEBSITE-W1W12-MATCHUP-STRENGTH-2026-V1",
+    "owner": "Website",
+    "independent_reviewer": "B",
+    "coordinator": "C",
+    "state": "FINAL_NATIVE_AND_PROVIDER_RESULTS_RECEIVED;W6_W12_COMMON;SCOPED_SEQUENTIAL_PREFIXES",
+    "B_review": "B_PROVIDER_AND_HOSTED_NATIVE_LISTS_AND_PREFIXES_REVIEWED;SIX_W6_PROXY_ADDITIONS_OUTSIDE_ORIGINAL_REVIEW",
+    "registration": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-w1w12-matchup-strength-v1/REGISTRATION.json",
+      "bytes": 6893,
+      "SHA256": "1e4e49b049ab83af4c1414cf0f2db52ed6ad43dd8bae52f470d3fd9820e13a80"
+    },
+    "report": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-w1w12-matchup-strength-v1/README.md",
+      "bytes": 7518,
+      "SHA256": "33c5c76792ee9baea568c4b4ec9ae25b8bd423eadf7aa60bcd479d17d2e5ae54"
+    },
+    "weekly_coverage": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-w1w12-matchup-strength-v1/WEEK_COVERAGE.json",
+      "bytes": 35773,
+      "SHA256": "d53a2d5995b52031879dbb4d8ac6ee87370337fe7a1638f33a105ec14d257876"
+    },
+    "receipts": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-w1w12-matchup-strength-v1/RECEIPTS.json",
+      "bytes": 46383,
+      "SHA256": "c9650f8db01fc0c05d2a3fca7d9b8e48f5d505e9b3cbd69b6c332ce78380e360"
+    },
+    "provider_results": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-w1w12-matchup-strength-v1/PROVIDER_STATUS.json",
+      "bytes": 162945,
+      "SHA256": "dd7b4416ea1dc331dc020772c237ca2075d37c4677a34fe13fa742b0e5772d3e"
+    },
+    "native_results": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-w1w12-matchup-strength-v1/NATIVE_STATUS.json",
+      "bytes": 217305,
+      "SHA256": "3ca9ac5b297cd6d874c89db48897a474481a2457c064d143a38c1c52556b7511"
+    }
+  },
+  "website_context_opportunity_shadow_2026_v1": {
+    "experiment_id": "WEBSITE-CONTEXT-OPPORTUNITY-SHADOW-2026-V1",
+    "owner": "Website",
+    "independent_reviewer": "B",
+    "coordinator": "C",
+    "state": "HISTORICAL_GRADES_AND_W13_COMPANIONS_RECEIVED;B_REVIEW_COMPLETE_IN_SCOPE;O1_SHADOW",
+    "report": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-context-opportunity-shadow-v1/README.md",
+      "bytes": 6006,
+      "SHA256": "875d9d7fdb7b75857d9d0e63ddce5010cc29a01d143e770362528a136eeabea4"
+    },
+    "registration": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-context-opportunity-shadow-v1/REGISTRATION.json",
+      "bytes": 11003,
+      "SHA256": "2bc469d6ad95bc7ed9534266b92dc402aa0425ccacdb94093ff442e0f3294d10"
+    },
+    "handoff": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-context-opportunity-shadow-v1/HANDOFF_RECEIPT.json",
+      "bytes": 7445,
+      "SHA256": "597d8579bbb81885256bcc9273c157d1499b8fd3ab3530f2cb6230eaf9393902"
+    },
+    "actual_forecast_receipt": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-context-opportunity-shadow-v1/FORECAST_RECEIPT.json",
+      "bytes": 8011,
+      "SHA256": "add020dd58ec5b6071d5c81206d7e8bdd9939c5b3d96c384eb0cc45a68bae73b"
+    },
+    "independent_result": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/website-context-opportunity-shadow-v1/INDEPENDENT_RESULT_RECEIPT.json",
+      "bytes": 10834,
+      "SHA256": "93f06c9cff15910899bfbf9b559729df99d1bb213aa943ddefab06d711fa96b7"
+    }
+  },
+  "probability_first_2026_v1": {
+    "experiment_id": "NFL-PROBABILITY-FIRST-2026-V1",
+    "coordinator": "C",
+    "executor": "C",
+    "review": "B with separate non-B review of B-origin arms",
+    "state": "HISTORICAL_H1_H2_SCORED;PRE_GRADE_BYTES_HOSTED_AND_REOPENED;SHADOW;INDEPENDENT_RESULT_REVIEW_PENDING",
+    "report": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/README.md",
+      "bytes": 9289,
+      "SHA256": "9ef254c0ddb37453d2d6df4f2595d35878698288ffc8fc11cb7c5e56cd9c3b51"
+    },
+    "protocol": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/PROTOCOL.md",
+      "bytes": 17620,
+      "SHA256": "e94e4ccf4f86fdf4498f7e9061421dec89a4b1e551fd8b1d9193f57eb7819210"
+    },
+    "inventory": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/INVENTORY.json.gz",
+      "bytes": 467101,
+      "SHA256": "b56c72f5b2b613f10f5d687055948775dac546686a298278da787fdec494a8d7"
+    },
+    "roster": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/CANDIDATES.json",
+      "bytes": 20816,
+      "SHA256": "a3792316c38390e9acb50aa204edd1961ad5f8fc8fdeb70b8de9c95144c72120"
+    },
+    "readiness": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/PANEL_READINESS.json",
+      "bytes": 27664,
+      "SHA256": "7fb3cf7c6b5ee8e693f77113acf126e9a163dd4383523e904df473d01feb9829"
+    },
+    "results": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/historical/README.md",
+      "bytes": 10614,
+      "SHA256": "e7b3a9cf296d489a0088e6e85b44edeb83c7c72076358d40d0be6dcd795169de"
+    },
+    "review_bodies": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/historical/REVIEW.json",
+      "bytes": 12513,
+      "SHA256": "8a73f46ab70228db892836b9605a665762abc42d0da4ac60aa2df747101da13d"
+    },
+    "forecast_freeze": "121de616ada5c0298e387044fd49f40118c9bc4d",
+    "closeout": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/probability-first-v1/historical/CLOSEOUT.json",
+      "bytes": 8757,
+      "SHA256": "44fd9fa6ff0201d5d791369d347164ccc68863e141c05913b660c332ca433666"
+    },
+    "returned_for_review": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7360843649"
+  },
+  "cross_project_predictive_value_v1": {
+    "scope": "Registered labels-only probability sensitivity, three fixed research rankings and admitted Lab predictive results",
+    "report": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/cross-project-value-v1/README.md",
+      "SHA256": "381b30def791709f43896bc8a1e415526054f55233872f75581deb4d52060856"
+    },
+    "protocol": {
+      "path": "reports/abc-championship/weekly-forecast-20261201/cross-project-value-v1/REGISTRATION.json",
+      "SHA256": "25a3aa28a4d02a84c62f4f914637dc653f888cd2a7c16932b3ca066c511856ff"
     }
   }
 }

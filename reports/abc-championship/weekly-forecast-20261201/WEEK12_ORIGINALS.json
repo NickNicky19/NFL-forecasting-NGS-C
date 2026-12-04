@@ -1,0 +1,1058 @@
+{
+  "season": 2026,
+  "week": 12,
+  "website_original_snapshots": [
+    {
+      "commit": "9e15a823bc0731027d8b9bd68d6c652c105c74f4",
+      "archive_sha256": "c0d2807a1bdfa5d8362b1ae7fcb7a62f42d7593cdf12070eb3ac44bc63db4030",
+      "saved_UTC": "2026-11-24T23:27:28Z",
+      "proof_run": 45509968908,
+      "server_persistence_upper_bound_UTC": "2026-11-24T23:28:22Z",
+      "games": 16,
+      "final_games": 16,
+      "players": 836,
+      "counts": {
+        "prop_records": 2387
+      },
+      "issued_numeric": 1677,
+      "native_numerical": {
+        "rush_yd": {
+          "issued": 181,
+          "graded": 97,
+          "unknown": 84,
+          "native_provider": 140,
+          "fallback": 41,
+          "sum_abs_error": 2149.03,
+          "sum_signed_error": -617.27,
+          "MAE": 22.15494845360825,
+          "bias": -6.36360824742268
+        },
+        "rush_att": {
+          "issued": 129,
+          "graded": 69,
+          "unknown": 60,
+          "native_provider": 108,
+          "fallback": 21,
+          "sum_abs_error": 280.54000000000013,
+          "sum_signed_error": -99.83999999999997,
+          "MAE": 4.065797101449277,
+          "bias": -1.44695652173913
+        },
+        "rec": {
+          "issued": 443,
+          "graded": 208,
+          "unknown": 235,
+          "native_provider": 387,
+          "fallback": 56,
+          "sum_abs_error": 284.96999999999997,
+          "sum_signed_error": -91.82999999999997,
+          "MAE": 1.3700480769230767,
+          "bias": -0.4414903846153845
+        },
+        "rec_yd": {
+          "issued": 443,
+          "graded": 206,
+          "unknown": 237,
+          "native_provider": 387,
+          "fallback": 56,
+          "sum_abs_error": 3905.800000000001,
+          "sum_signed_error": -1391.0199999999995,
+          "MAE": 18.960194174757287,
+          "bias": -6.752524271844658
+        },
+        "rush_rec_yd": {
+          "issued": 241,
+          "graded": 58,
+          "unknown": 183,
+          "native_provider": 219,
+          "fallback": 22,
+          "sum_abs_error": 1990.7699999999998,
+          "sum_signed_error": -1098.35,
+          "MAE": 34.323620689655165,
+          "bias": -18.93706896551724
+        },
+        "pass_yd": {
+          "issued": 51,
+          "graded": 28,
+          "unknown": 23,
+          "native_provider": 32,
+          "fallback": 19,
+          "sum_abs_error": 1469.46,
+          "sum_signed_error": 92.2000000000001,
+          "MAE": 52.480714285714285,
+          "bias": 3.2928571428571467
+        },
+        "pass_td": {
+          "issued": 43,
+          "graded": 20,
+          "unknown": 23,
+          "native_provider": 32,
+          "fallback": 11,
+          "sum_abs_error": 10.739999999999998,
+          "sum_signed_error": 1.4200000000000002,
+          "MAE": 0.5369999999999999,
+          "bias": 0.07100000000000001
+        },
+        "pass_cmp": {
+          "issued": 51,
+          "graded": 28,
+          "unknown": 23,
+          "native_provider": 32,
+          "fallback": 19,
+          "sum_abs_error": 136.94,
+          "sum_signed_error": 35.540000000000006,
+          "MAE": 4.890714285714286,
+          "bias": 1.2692857142857146
+        },
+        "pass_att": {
+          "issued": 53,
+          "graded": 30,
+          "unknown": 23,
+          "native_provider": 32,
+          "fallback": 21,
+          "sum_abs_error": 214.98999999999998,
+          "sum_signed_error": 56.510000000000005,
+          "MAE": 7.166333333333332,
+          "bias": 1.8836666666666668
+        },
+        "pass_int": {
+          "issued": 42,
+          "graded": 17,
+          "unknown": 25,
+          "native_provider": 32,
+          "fallback": 10,
+          "sum_abs_error": 14.55,
+          "sum_signed_error": -13.290000000000003,
+          "MAE": 0.8558823529411765,
+          "bias": -0.7817647058823531
+        }
+      },
+      "numerical_by_source": {
+        "rush_yd/PROVIDER_BASE": {
+          "issued": 140,
+          "ungradeable": 47,
+          "scores": {
+            "n": 93,
+            "MAE": 22.519032258064517,
+            "bias": -6.796021505376342,
+            "RMSE": 34.47949814706006
+          }
+        },
+        "rush_att/PROVIDER_BASE": {
+          "issued": 108,
+          "ungradeable": 40,
+          "scores": {
+            "n": 68,
+            "MAE": 4.0735294117647065,
+            "bias": -1.5202941176470592,
+            "RMSE": 5.502185661973206
+          }
+        },
+        "rec/PROVIDER_BASE": {
+          "issued": 387,
+          "ungradeable": 179,
+          "scores": {
+            "n": 208,
+            "MAE": 1.370048076923077,
+            "bias": -0.44149038461538453,
+            "RMSE": 1.763390664207845
+          }
+        },
+        "rec_yd/PROVIDER_BASE": {
+          "issued": 387,
+          "ungradeable": 181,
+          "scores": {
+            "n": 206,
+            "MAE": 18.960194174757284,
+            "bias": -6.75252427184466,
+            "RMSE": 27.032574937785526
+          }
+        },
+        "rush_rec_yd/PROVIDER_BASE": {
+          "issued": 219,
+          "ungradeable": 161,
+          "scores": {
+            "n": 58,
+            "MAE": 34.32362068965517,
+            "bias": -18.93706896551724,
+            "RMSE": 48.93893853745107
+          }
+        },
+        "pass_yd/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 4,
+          "scores": {
+            "n": 28,
+            "MAE": 52.480714285714285,
+            "bias": 3.2928571428571436,
+            "RMSE": 66.480766391491
+          }
+        },
+        "pass_td/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 12,
+          "scores": {
+            "n": 20,
+            "MAE": 0.5369999999999999,
+            "bias": 0.07099999999999997,
+            "RMSE": 0.718644557483044
+          }
+        },
+        "pass_cmp/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 4,
+          "scores": {
+            "n": 28,
+            "MAE": 4.890714285714287,
+            "bias": 1.2692857142857146,
+            "RMSE": 6.015693167517297
+          }
+        },
+        "pass_att/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 4,
+          "scores": {
+            "n": 28,
+            "MAE": 6.844999999999999,
+            "bias": 2.1135714285714284,
+            "RMSE": 8.379221324204297
+          }
+        },
+        "pass_int/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 15,
+          "scores": {
+            "n": 17,
+            "MAE": 0.8558823529411765,
+            "bias": -0.7817647058823529,
+            "RMSE": 1.0308905344980364
+          }
+        },
+        "rush_rec_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 22,
+          "ungradeable": 22,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "rec/HISTORY_FALLBACK_BASE": {
+          "issued": 56,
+          "ungradeable": 56,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "rec_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 56,
+          "ungradeable": 56,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "pass_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 19,
+          "ungradeable": 19,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "pass_cmp/HISTORY_FALLBACK_BASE": {
+          "issued": 19,
+          "ungradeable": 19,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "pass_att/HISTORY_FALLBACK_BASE": {
+          "issued": 21,
+          "ungradeable": 19,
+          "scores": {
+            "n": 2,
+            "MAE": 11.665,
+            "bias": -1.335,
+            "RMSE": 11.741143470718685
+          }
+        },
+        "pass_int/HISTORY_FALLBACK_BASE": {
+          "issued": 10,
+          "ungradeable": 10,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "rush_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 41,
+          "ungradeable": 37,
+          "scores": {
+            "n": 4,
+            "MAE": 13.690000000000001,
+            "bias": 3.6900000000000013,
+            "RMSE": 15.25178678057099
+          }
+        },
+        "rush_att/HISTORY_FALLBACK_BASE": {
+          "issued": 21,
+          "ungradeable": 20,
+          "scores": {
+            "n": 1,
+            "MAE": 3.539999999999999,
+            "bias": 3.539999999999999,
+            "RMSE": 3.539999999999999
+          }
+        },
+        "pass_td/HISTORY_FALLBACK_BASE": {
+          "issued": 11,
+          "ungradeable": 11,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        }
+      },
+      "owner_grader_on_this_snapshot": {
+        "season": 2026,
+        "week": 12,
+        "grading_version": "statistical-presence-verified-int-v7-20261112",
+        "top_over": {
+          "hit": 8,
+          "miss": 2,
+          "push": 0,
+          "dnp": 0,
+          "unresolved": 2,
+          "n_decided": 10,
+          "pct": 80.0
+        },
+        "top_under": {
+          "hit": 8,
+          "miss": 2,
+          "push": 0,
+          "dnp": 0,
+          "unresolved": 2,
+          "n_decided": 10,
+          "pct": 80.0
+        },
+        "leans": {
+          "hit": 133,
+          "miss": 86,
+          "push": 0,
+          "dnp": 0,
+          "unresolved": 41,
+          "n_decided": 219,
+          "pct": 60.7,
+          "by_category": {
+            "pass_att": {
+              "hit": 7,
+              "miss": 3,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 2,
+              "n_decided": 10,
+              "pct": 70.0
+            },
+            "pass_cmp": {
+              "hit": 7,
+              "miss": 5,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 0,
+              "n_decided": 12,
+              "pct": 58.3
+            },
+            "pass_int": {
+              "hit": 3,
+              "miss": 2,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 2,
+              "n_decided": 5,
+              "pct": 60.0
+            },
+            "pass_td": {
+              "hit": 4,
+              "miss": 5,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 4,
+              "n_decided": 9,
+              "pct": 44.4
+            },
+            "pass_yd": {
+              "hit": 10,
+              "miss": 5,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 2,
+              "n_decided": 15,
+              "pct": 66.7
+            },
+            "rec": {
+              "hit": 39,
+              "miss": 14,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 11,
+              "n_decided": 53,
+              "pct": 73.6
+            },
+            "rec_yd": {
+              "hit": 30,
+              "miss": 24,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 12,
+              "n_decided": 54,
+              "pct": 55.6
+            },
+            "rush_att": {
+              "hit": 9,
+              "miss": 7,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 0,
+              "n_decided": 16,
+              "pct": 56.2
+            },
+            "rush_rec_yd": {
+              "hit": 8,
+              "miss": 9,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 3,
+              "n_decided": 17,
+              "pct": 47.1
+            },
+            "rush_yd": {
+              "hit": 16,
+              "miss": 12,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 5,
+              "n_decided": 28,
+              "pct": 57.1
+            }
+          }
+        },
+        "by_venue": {
+          "dk": {
+            "hit": 124,
+            "miss": 82,
+            "push": 0,
+            "dnp": 0,
+            "unresolved": 41,
+            "n_decided": 206,
+            "pct": 60.2
+          },
+          "sleeper": {
+            "hit": 9,
+            "miss": 4,
+            "push": 0,
+            "dnp": 0,
+            "unresolved": 0,
+            "n_decided": 13,
+            "pct": 69.2
+          }
+        },
+        "dk_leans": {
+          "over": {
+            "hit": 73,
+            "miss": 49,
+            "push": 0,
+            "dnp": 0,
+            "unresolved": 29,
+            "n_decided": 122,
+            "pct": 59.8
+          },
+          "under": {
+            "hit": 60,
+            "miss": 37,
+            "push": 0,
+            "dnp": 0,
+            "unresolved": 12,
+            "n_decided": 97,
+            "pct": 61.9
+          }
+        },
+        "dk_leans_scope": "all_real_line_sources_use_by_venue_for_book_breakdown",
+        "ppr": {
+          "n": 0,
+          "proj_mae": null,
+          "average_mae": null,
+          "adjusted_mae": null,
+          "proj_bias": null,
+          "sums": {
+            "raw_abs": 0,
+            "adjusted_abs": 0,
+            "bias": 0
+          }
+        },
+        "matchup": {
+          "soft": {
+            "n": 0,
+            "vs_line": null
+          },
+          "neutral": {
+            "n": 0,
+            "vs_line": null
+          },
+          "tough": {
+            "n": 0,
+            "vs_line": null
+          }
+        },
+        "games_complete": true,
+        "complete": false
+      }
+    },
+    {
+      "commit": "6815eaa3e3b57eacc4833f43a5710c7bc09d49a5",
+      "archive_sha256": "3afa2fa8570028ec1c56c6e9c6a366f29e57acd491dc6f037d402ac22eb88e9d",
+      "saved_UTC": "2026-11-25T23:02:15Z",
+      "proof_run": 45718019312,
+      "server_persistence_upper_bound_UTC": "2026-11-25T23:03:00Z",
+      "games": 16,
+      "final_games": 16,
+      "players": 837,
+      "counts": {
+        "prop_records": 2383
+      },
+      "issued_numeric": 1671,
+      "native_numerical": {
+        "rush_yd": {
+          "issued": 179,
+          "graded": 97,
+          "unknown": 82,
+          "native_provider": 135,
+          "fallback": 44,
+          "sum_abs_error": 2060.26,
+          "sum_signed_error": -466.28000000000003,
+          "MAE": 21.239793814432993,
+          "bias": -4.8070103092783505
+        },
+        "rush_att": {
+          "issued": 127,
+          "graded": 69,
+          "unknown": 58,
+          "native_provider": 103,
+          "fallback": 24,
+          "sum_abs_error": 262.1600000000001,
+          "sum_signed_error": -66.97999999999999,
+          "MAE": 3.7994202898550737,
+          "bias": -0.9707246376811592
+        },
+        "rec": {
+          "issued": 443,
+          "graded": 208,
+          "unknown": 235,
+          "native_provider": 383,
+          "fallback": 60,
+          "sum_abs_error": 279.55000000000007,
+          "sum_signed_error": -93.40999999999997,
+          "MAE": 1.343990384615385,
+          "bias": -0.4490865384615383
+        },
+        "rec_yd": {
+          "issued": 443,
+          "graded": 206,
+          "unknown": 237,
+          "native_provider": 383,
+          "fallback": 60,
+          "sum_abs_error": 3894.4300000000007,
+          "sum_signed_error": -1405.7899999999997,
+          "MAE": 18.905000000000005,
+          "bias": -6.824223300970872
+        },
+        "rush_rec_yd": {
+          "issued": 239,
+          "graded": 58,
+          "unknown": 181,
+          "native_provider": 214,
+          "fallback": 25,
+          "sum_abs_error": 1881.3400000000006,
+          "sum_signed_error": -989.2399999999999,
+          "MAE": 32.436896551724146,
+          "bias": -17.055862068965517
+        },
+        "pass_yd": {
+          "issued": 51,
+          "graded": 29,
+          "unknown": 22,
+          "native_provider": 32,
+          "fallback": 19,
+          "sum_abs_error": 1441.37,
+          "sum_signed_error": 42.16999999999982,
+          "MAE": 49.702413793103446,
+          "bias": 1.4541379310344764
+        },
+        "pass_td": {
+          "issued": 44,
+          "graded": 21,
+          "unknown": 23,
+          "native_provider": 32,
+          "fallback": 12,
+          "sum_abs_error": 10.620000000000001,
+          "sum_signed_error": 1.3799999999999988,
+          "MAE": 0.5057142857142858,
+          "bias": 0.06571428571428566
+        },
+        "pass_cmp": {
+          "issued": 51,
+          "graded": 29,
+          "unknown": 22,
+          "native_provider": 32,
+          "fallback": 19,
+          "sum_abs_error": 144.38000000000002,
+          "sum_signed_error": 37.12,
+          "MAE": 4.978620689655173,
+          "bias": 1.2799999999999998
+        },
+        "pass_att": {
+          "issued": 52,
+          "graded": 30,
+          "unknown": 22,
+          "native_provider": 32,
+          "fallback": 20,
+          "sum_abs_error": 214.91,
+          "sum_signed_error": 70.07,
+          "MAE": 7.163666666666667,
+          "bias": 2.3356666666666666
+        },
+        "pass_int": {
+          "issued": 42,
+          "graded": 17,
+          "unknown": 25,
+          "native_provider": 32,
+          "fallback": 10,
+          "sum_abs_error": 14.24,
+          "sum_signed_error": -13.799999999999999,
+          "MAE": 0.8376470588235294,
+          "bias": -0.8117647058823528
+        }
+      },
+      "numerical_by_source": {
+        "rush_yd/PROVIDER_BASE": {
+          "issued": 135,
+          "ungradeable": 42,
+          "scores": {
+            "n": 93,
+            "MAE": 21.56451612903226,
+            "bias": -5.17247311827957,
+            "RMSE": 33.564780600715885
+          }
+        },
+        "rush_att/PROVIDER_BASE": {
+          "issued": 103,
+          "ungradeable": 35,
+          "scores": {
+            "n": 68,
+            "MAE": 3.803235294117648,
+            "bias": -1.0370588235294118,
+            "RMSE": 5.162512783063507
+          }
+        },
+        "rec/PROVIDER_BASE": {
+          "issued": 383,
+          "ungradeable": 175,
+          "scores": {
+            "n": 208,
+            "MAE": 1.3439903846153844,
+            "bias": -0.44908653846153856,
+            "RMSE": 1.7449621166264724
+          }
+        },
+        "rec_yd/PROVIDER_BASE": {
+          "issued": 383,
+          "ungradeable": 177,
+          "scores": {
+            "n": 206,
+            "MAE": 18.904999999999998,
+            "bias": -6.824223300970874,
+            "RMSE": 26.960138743485004
+          }
+        },
+        "rush_rec_yd/PROVIDER_BASE": {
+          "issued": 214,
+          "ungradeable": 156,
+          "scores": {
+            "n": 58,
+            "MAE": 32.43689655172414,
+            "bias": -17.055862068965517,
+            "RMSE": 47.10084891979673
+          }
+        },
+        "pass_yd/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 3,
+          "scores": {
+            "n": 29,
+            "MAE": 49.70241379310345,
+            "bias": 1.4541379310344784,
+            "RMSE": 63.032660636344325
+          }
+        },
+        "pass_td/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 11,
+          "scores": {
+            "n": 21,
+            "MAE": 0.5057142857142858,
+            "bias": 0.0657142857142857,
+            "RMSE": 0.6991082755570706
+          }
+        },
+        "pass_cmp/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 3,
+          "scores": {
+            "n": 29,
+            "MAE": 4.978620689655172,
+            "bias": 1.2799999999999998,
+            "RMSE": 6.082730217307992
+          }
+        },
+        "pass_att/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 3,
+          "scores": {
+            "n": 29,
+            "MAE": 7.054482758620689,
+            "bias": 2.0599999999999996,
+            "RMSE": 8.479588474074385
+          }
+        },
+        "pass_int/PROVIDER_BASE": {
+          "issued": 32,
+          "ungradeable": 15,
+          "scores": {
+            "n": 17,
+            "MAE": 0.8376470588235294,
+            "bias": -0.8117647058823529,
+            "RMSE": 1.0328088485518794
+          }
+        },
+        "rush_rec_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 25,
+          "ungradeable": 25,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "rec/HISTORY_FALLBACK_BASE": {
+          "issued": 60,
+          "ungradeable": 60,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "rec_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 60,
+          "ungradeable": 60,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "rush_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 44,
+          "ungradeable": 40,
+          "scores": {
+            "n": 4,
+            "MAE": 13.690000000000001,
+            "bias": 3.6900000000000013,
+            "RMSE": 15.25178678057099
+          }
+        },
+        "rush_att/HISTORY_FALLBACK_BASE": {
+          "issued": 24,
+          "ungradeable": 23,
+          "scores": {
+            "n": 1,
+            "MAE": 3.539999999999999,
+            "bias": 3.539999999999999,
+            "RMSE": 3.539999999999999
+          }
+        },
+        "pass_yd/HISTORY_FALLBACK_BASE": {
+          "issued": 19,
+          "ungradeable": 19,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "pass_cmp/HISTORY_FALLBACK_BASE": {
+          "issued": 19,
+          "ungradeable": 19,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "pass_att/HISTORY_FALLBACK_BASE": {
+          "issued": 20,
+          "ungradeable": 19,
+          "scores": {
+            "n": 1,
+            "MAE": 10.33,
+            "bias": 10.33,
+            "RMSE": 10.33
+          }
+        },
+        "pass_int/HISTORY_FALLBACK_BASE": {
+          "issued": 10,
+          "ungradeable": 10,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        },
+        "pass_td/HISTORY_FALLBACK_BASE": {
+          "issued": 12,
+          "ungradeable": 12,
+          "scores": {
+            "n": 0,
+            "MAE": null,
+            "bias": null,
+            "RMSE": null
+          }
+        }
+      },
+      "owner_grader_on_this_snapshot": {
+        "season": 2026,
+        "week": 12,
+        "grading_version": "statistical-presence-verified-int-v7-20261112",
+        "top_over": {
+          "hit": 5,
+          "miss": 5,
+          "push": 0,
+          "dnp": 0,
+          "unresolved": 2,
+          "n_decided": 10,
+          "pct": 50.0
+        },
+        "top_under": {
+          "hit": 11,
+          "miss": 0,
+          "push": 0,
+          "dnp": 0,
+          "unresolved": 1,
+          "n_decided": 11,
+          "pct": 100.0
+        },
+        "leans": {
+          "hit": 216,
+          "miss": 137,
+          "push": 0,
+          "dnp": 0,
+          "unresolved": 57,
+          "n_decided": 353,
+          "pct": 61.2,
+          "by_category": {
+            "pass_att": {
+              "hit": 10,
+              "miss": 7,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 0,
+              "n_decided": 17,
+              "pct": 58.8
+            },
+            "pass_cmp": {
+              "hit": 11,
+              "miss": 10,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 0,
+              "n_decided": 21,
+              "pct": 52.4
+            },
+            "pass_int": {
+              "hit": 6,
+              "miss": 2,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 3,
+              "n_decided": 8,
+              "pct": 75.0
+            },
+            "pass_td": {
+              "hit": 12,
+              "miss": 5,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 6,
+              "n_decided": 17,
+              "pct": 70.6
+            },
+            "pass_yd": {
+              "hit": 15,
+              "miss": 7,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 1,
+              "n_decided": 22,
+              "pct": 68.2
+            },
+            "rec": {
+              "hit": 61,
+              "miss": 27,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 17,
+              "n_decided": 88,
+              "pct": 69.3
+            },
+            "rec_yd": {
+              "hit": 51,
+              "miss": 33,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 20,
+              "n_decided": 84,
+              "pct": 60.7
+            },
+            "rush_att": {
+              "hit": 13,
+              "miss": 15,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 0,
+              "n_decided": 28,
+              "pct": 46.4
+            },
+            "rush_rec_yd": {
+              "hit": 11,
+              "miss": 10,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 3,
+              "n_decided": 21,
+              "pct": 52.4
+            },
+            "rush_yd": {
+              "hit": 26,
+              "miss": 21,
+              "push": 0,
+              "dnp": 0,
+              "unresolved": 7,
+              "n_decided": 47,
+              "pct": 55.3
+            }
+          }
+        },
+        "by_venue": {
+          "dk": {
+            "hit": 208,
+            "miss": 130,
+            "push": 0,
+            "dnp": 0,
+            "unresolved": 55,
+            "n_decided": 338,
+            "pct": 61.5
+          },
+          "sleeper": {
+            "hit": 8,
+            "miss": 7,
+            "push": 0,
+            "dnp": 0,
+            "unresolved": 2,
+            "n_decided": 15,
+            "pct": 53.3
+          }
+        },
+        "dk_leans": {
+          "over": {
+            "hit": 119,
+            "miss": 82,
+            "push": 0,
+            "dnp": 0,
+            "unresolved": 47,
+            "n_decided": 201,
+            "pct": 59.2
+          },
+          "under": {
+            "hit": 97,
+            "miss": 55,
+            "push": 0,
+            "dnp": 0,
+            "unresolved": 10,
+            "n_decided": 152,
+            "pct": 63.8
+          }
+        },
+        "dk_leans_scope": "all_real_line_sources_use_by_venue_for_book_breakdown",
+        "ppr": {
+          "n": 0,
+          "proj_mae": null,
+          "average_mae": null,
+          "adjusted_mae": null,
+          "proj_bias": null,
+          "sums": {
+            "raw_abs": 0,
+            "adjusted_abs": 0,
+            "bias": 0
+          }
+        },
+        "matchup": {
+          "soft": {
+            "n": 0,
+            "vs_line": null
+          },
+          "neutral": {
+            "n": 0,
+            "vs_line": null
+          },
+          "tough": {
+            "n": 0,
+            "vs_line": null
+          }
+        },
+        "games_complete": true,
+        "complete": false
+      }
+    }
+  ],
+  "primary_descriptive_snapshot": "6815eaa3e3b57eacc4833f43a5710c7bc09d49a5",
+  "scope": "Two distinct pre-slate native refreshes, latest pre-slate shown separately; never sum snapshots. Quote observation unavailable. Unknown outcome and participation preserved. Archived site fpts and anytime fields do not certify the inherited exact PPR or a complete binary market. The two signed lists each contain up to 12 legs; there is no authenticated first-six ticket here.",
+  "labels": {
+    "source_commit": "ab10cbe2dd3e1d3dbd20fb6d54e45902a1e5cd6f",
+    "source_sha256": "7045a8ced4e918414d55bdeba1f79b18b120ae153c226640da8c1fdd90b58b33",
+    "grader_sha256": "59b1c6b0044c8571f5695b178ede5469b34e6db77c46a75eb98b7780cd184d1e"
+  },
+  "A_B_C": "MISSING_WEEK12_FORECAST_EVIDENCE",
+  "four_owner_overall": "NOT_ESTABLISHED",
+  "search": "Examined A/B/C discovery, prospective packet paths, research branch trees and alternate branch heads. A 99 heads, B 2, C 62. Earlier-season W12 fits, reconstructed designs and the closed zero-forecast DEN\u2013PIT do not qualify. Private unsubmitted originals are outside this scope."
+}
